@@ -1,39 +1,39 @@
 {
   "channel": "The Daily Archive",
   "brand_key": "history_unsealed",
-  "updated_utc": "2026-11-28T22:42:12Z",
+  "updated_utc": "2026-11-28T22:57:42Z",
   "videos_analyzed": 10,
   "top_winner": {
     "id": "bU53ZBgVAsg",
     "title": "The Speech That Saved America #Shorts",
-    "views": 1133,
-    "views_per_day": 1008.6
+    "views": 1135,
+    "views_per_day": 1000.8
   },
-  "top_winner_summary": "الفيديو الفائز هو \"The Speech That Saved America\" لأنه يجمع قصة تاريخية قوية مع hook جذاب في صيغة Shorts قصيرة",
   "winning_hooks": [
-    "ما الذي لو حدث؟",
-    "لن تصدق ما حدث في 60 ثانية!",
-    "اكتشف الحقيقة المذهلة خلال دقيقة واحدة"
+    "What if you could change history in 60 seconds?",
+    "The secret behind the most pivotal moment you never heard about",
+    "You won’t believe what happened next!"
   ],
   "winning_title_patterns": [
-    "The [Event] That Changed [Outcome] | #Shorts",
-    "[Number] Shocking Facts About [Topic] #Shorts",
-    "How [Person] Did [Action] in [Time] | #Shorts"
+    "The [Event] That Changed [Outcome] in [Year] #Shorts",
+    "How [Person] [Action] and What It Means #Shorts",
+    "Why [Topic] Is the Most Shocking Story You've Never Heard #Shorts"
   ],
   "winning_topics": [
-    "لحظات غير معروفة من الحرب العالمية الثانية",
-    "قرارات عسكرية سرية أثرت على التاريخ",
-    "خطابات أيقونية وتأثيرها",
-    "إنقاذات طيران درامية"
+    "Untold WWII espionage missions",
+    "Cold War covert operations",
+    "Hidden political scandals of US presidents",
+    "Forgotten military tech breakthroughs"
   ],
   "avoid_patterns": [
-    "عناوين عامة بدون أرقام أو عنصر مفاجئ",
-    "فيديوهات طويلة فوق 10 دقائق في صيغة Shorts"
+    "Clickbait generic 'Top 10' lists without a specific hook",
+    "Overly long titles with irrelevant emojis"
   ],
   "next_week_angles": [
-    "The Secret Code That Turned the Tide at Midway – كشف خلال 60 ثانية",
-    "كيف أنقذ طيار واحد مئات من الأرواح في 1943 – قصة الإنقاذ المذهلة",
-    "الأمر الخفي وراء هجوم تيت 1968 – ما لا تعرفه التاريخ"
+    "The Secret Code That Saved the D‑Day Invasion #Shorts",
+    "How a Forgotten Navy Admiral Stopped a Soviet Submarine Threat #Shorts",
+    "The Hidden Treaty That Delayed the Korean War by Two Years #Shorts"
   ],
-  "prompt_injection": "Focus on concise, high‑impact hooks that promise a surprising fact or dramatic outcome within the first 5 seconds. Use the proven title patterns and keep videos under 60 seconds to maximize Shorts performance."
+  "prompt_injection": "Focus on concise, fact‑driven scripts under 60 seconds, embed a clear hook in the first 3 seconds, and end with a compelling call‑to‑action.",
+  "top_winner_summary": "الفيديو الفائز هو 'The Speech That Saved America' لأنه يجذب المشاهدين ببدء قوي وموضوع تاريخي ملهم."
 }
