@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+     xmlns:atom="http://www.w3.org/2005/Atom"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>History Unsealed — The Secret Archives Podcast</title>
+    <link>https://wailbouaicda2525-commits.github.io/history-unsealed-v15/</link>
+    <atom:link href="https://wailbouaicda2525-commits.github.io/history-unsealed-v15/podcast/feed.xml" rel="self" type="application/rss+xml"/>
+    <language>en-us</language>
+    <copyright>&#xA9; 2026 History Unsealed</copyright>
+    <lastBuildDate>Sat, 28 Nov 2026 22:32:58 +0000</lastBuildDate>
+    <description>Step into the sealed vaults of world history. Every episode investigates suppressed empires, forgotten battles, declassified files, and hidden turning points that reshaped civilization. Produced by History Unsealed (YouTube &amp; Collector&apos;s History Books).</description>
+    <itunes:subtitle>Forbidden history, lost civilizations, and declassified mysteries narrated in cinema audio.</itunes:subtitle>
+    <itunes:author>History Unsealed</itunes:author>
+    <itunes:summary>Step into the sealed vaults of world history. Every episode investigates suppressed empires, forgotten battles, declassified files, and hidden turning points that reshaped civilization. Produced by History Unsealed (YouTube &amp; Collector&apos;s History Books).</itunes:summary>
+    <itunes:type>episodic</itunes:type>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:owner>
+      <itunes:name>History Unsealed</itunes:name>
+      <itunes:email>historyunsealed.archives@gmail.com</itunes:email>
+    </itunes:owner>
+    <itunes:image href="https://wailbouaicda2525-commits.github.io/history-unsealed-v15/podcast/cover.jpg"/>
+    <image>
+      <url>https://wailbouaicda2525-commits.github.io/history-unsealed-v15/podcast/cover.jpg</url>
+      <title>History Unsealed — The Secret Archives Podcast</title>
+      <link>https://wailbouaicda2525-commits.github.io/history-unsealed-v15/</link>
+    </image>
+    <itunes:category text="History"/>
+    <item>
+      <title>Episode 00 — Official Trailer: Welcome to History Unsealed</title>
+      <description><![CDATA[Welcome to History Unsealed — The Secret Archives Podcast. Every 48 hours we investigate ancient empires, forgotten mysteries, and declassified chronicles in cinema-grade audio.]]></description>
+      <link>https://www.youtube.com/channel/UCsY737TSMuh7KhpfzG3lFgw</link>
+      <guid isPermaLink="false">history-unsealed-v15-trailer-00</guid>
+      <pubDate>Sat, 28 Nov 2026 22:32:58 +0000</pubDate>
+      <enclosure url="https://wailbouaicda2525-commits.github.io/history-unsealed-v15/podcast/episodes/00-official-trailer.mp3" length="115632" type="audio/mpeg"/>
+      <itunes:title>Episode 00 — Official Trailer: Welcome to History Unsealed</itunes:title>
+      <itunes:author>History Unsealed</itunes:author>
+      <itunes:summary>Welcome to History Unsealed — The Secret Archives Podcast. Every 48 hours we investigate ancient empires, forgotten mysteries, and declassified chronicles in cinema-grade audio.</itunes:summary>
+      <itunes:duration>00:19</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>trailer</itunes:episodeType>
+    </item>
+  </channel>
+</rss>
