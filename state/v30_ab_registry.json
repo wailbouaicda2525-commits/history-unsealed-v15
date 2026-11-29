@@ -30,9 +30,9 @@
     "published_utc": "2026-11-27T02:37:53Z",
     "original_title": "Why The 'Unsinkable' Titanic Sank: The Fatal 14",
     "titles": [
-      "Why The 'Unsinkable' Titanic Sank: The Fatal 14",
-      "The Truth Behind Why The 'Unsinkable' Titanic Sank: T",
-      "How Why The 'Unsinkable' Titanic Sank: The Fatal 14 Ch"
+      "The 14 Minutes That Doomed the Unsinkable Titanic",
+      "How a Tiny Iceberg Ignored a Fatal Flaw",
+      "What Went Wrong in Titanic’s Last 14 Minutes?"
     ],
     "thumbs": {
       "A": "state/v30_ab/n3U2rHCqLts/thumb_A.jpg",
@@ -43,22 +43,22 @@
     "debate_comment_posted": false,
     "swap_history": [
       {
-        "ts": "2026-11-29T08:28:59Z",
+        "ts": "2026-11-29T08:30:57Z",
         "from": "PRE_V30",
         "to": "A",
         "views_at_swap": 10,
-        "new_title": "Why The 'Unsinkable' Titanic Sank: The Fatal 14"
+        "new_title": "The 14 Minutes That Doomed the Unsinkable Titanic"
       }
     ]
   },
   "kNAYEIgYFxg": {
     "brand": "history_unsealed",
     "published_utc": "2026-11-26T14:38:19Z",
-    "original_title": "The 1202 Alarm: How Apollo 11 Nearly Aborted",
+    "original_title": "Variant A title: The 1202 Alarm: Moon Landing Almost",
     "titles": [
-      "Variant A title: The 1202 Alarm: Moon Landing Almost",
-      "Variant B title: What If Apollo 11 Had Crashed? The",
-      "Variant C title: 1202 Alarm: 2 Seconds From Disaster?"
+      "The 1202 Alarm That Almost Ended Apollo 11",
+      "One Mistake That Could've Lost The Moonwalk",
+      "What Saved Apollo 11 in 1969?"
     ],
     "thumbs": {
       "A": "state/v30_ab/kNAYEIgYFxg/thumb_A.jpg",
@@ -69,18 +69,18 @@
     "debate_comment_posted": true,
     "swap_history": [
       {
-        "ts": "2026-11-29T08:29:06Z",
+        "ts": "2026-11-29T08:31:04Z",
         "from": "PRE_V30",
         "to": "A",
         "views_at_swap": 50,
-        "new_title": "Variant A title: The 1202 Alarm: Moon Landing Almost"
+        "new_title": "The 1202 Alarm That Almost Ended Apollo 11"
       }
     ]
   },
   "YncrLOYQhDA": {
     "brand": "history_unsealed",
     "published_utc": "2026-11-26T11:26:21Z",
-    "original_title": "Minute by Minute: The Morning That Dragged America Into WWII (1941 Full Documentary)",
+    "original_title": "The Truth Behind Minute by Minute: The Morning That D",
     "titles": [
       "Minute by Minute: The Morning That Dragged America",
       "The Truth Behind Minute by Minute: The Morning That D",
@@ -91,22 +91,15 @@
       "B": "state/v30_ab/YncrLOYQhDA/thumb_B.jpg",
       "C": "state/v30_ab/YncrLOYQhDA/thumb_C.jpg"
     },
-    "active_variant": 1,
+    "active_variant": 0,
     "debate_comment_posted": true,
     "swap_history": [
       {
-        "ts": "2026-11-29T08:24:06Z",
+        "ts": "2026-11-29T08:31:08Z",
         "from": "PRE_V30",
         "to": "A",
         "views_at_swap": 56,
         "new_title": "Minute by Minute: The Morning That Dragged America"
-      },
-      {
-        "ts": "2026-11-29T08:29:10Z",
-        "from": "A",
-        "to": "B",
-        "views_at_swap": 56,
-        "new_title": "The Truth Behind Minute by Minute: The Morning That D"
       }
     ]
   }
