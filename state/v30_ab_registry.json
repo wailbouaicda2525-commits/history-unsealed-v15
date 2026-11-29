@@ -39,7 +39,7 @@
       "B": "state/v30_ab/n3U2rHCqLts/thumb_B.jpg",
       "C": "state/v30_ab/n3U2rHCqLts/thumb_C.jpg"
     },
-    "active_variant": 0,
+    "active_variant": 1,
     "debate_comment_posted": false,
     "swap_history": [
       {
@@ -48,6 +48,13 @@
         "to": "A",
         "views_at_swap": 10,
         "new_title": "The 14 Minutes That Doomed the Unsinkable Titanic"
+      },
+      {
+        "ts": "2026-11-29T09:36:03Z",
+        "from": "A",
+        "to": "B",
+        "views_at_swap": 10,
+        "new_title": "How a Tiny Iceberg Ignored a Fatal Flaw"
       }
     ]
   },
@@ -65,7 +72,7 @@
       "B": "state/v30_ab/kNAYEIgYFxg/thumb_B.jpg",
       "C": "state/v30_ab/kNAYEIgYFxg/thumb_C.jpg"
     },
-    "active_variant": 0,
+    "active_variant": 1,
     "debate_comment_posted": true,
     "swap_history": [
       {
@@ -74,6 +81,13 @@
         "to": "A",
         "views_at_swap": 50,
         "new_title": "The 1202 Alarm That Almost Ended Apollo 11"
+      },
+      {
+        "ts": "2026-11-29T09:36:07Z",
+        "from": "A",
+        "to": "B",
+        "views_at_swap": 51,
+        "new_title": "One Mistake That Could've Lost The Moonwalk"
       }
     ]
   },
@@ -91,7 +105,7 @@
       "B": "state/v30_ab/YncrLOYQhDA/thumb_B.jpg",
       "C": "state/v30_ab/YncrLOYQhDA/thumb_C.jpg"
     },
-    "active_variant": 0,
+    "active_variant": 1,
     "debate_comment_posted": true,
     "swap_history": [
       {
@@ -100,6 +114,13 @@
         "to": "A",
         "views_at_swap": 56,
         "new_title": "Minute by Minute: The Morning That Dragged America"
+      },
+      {
+        "ts": "2026-11-29T09:36:10Z",
+        "from": "A",
+        "to": "B",
+        "views_at_swap": 56,
+        "new_title": "The Truth Behind Minute by Minute: The Morning That D"
       }
     ]
   }
