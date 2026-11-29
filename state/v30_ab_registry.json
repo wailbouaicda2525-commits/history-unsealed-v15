@@ -39,7 +39,7 @@
       "B": "state/v30_ab/n3U2rHCqLts/thumb_B.jpg",
       "C": "state/v30_ab/n3U2rHCqLts/thumb_C.jpg"
     },
-    "active_variant": 1,
+    "active_variant": 2,
     "debate_comment_posted": false,
     "swap_history": [
       {
@@ -55,6 +55,13 @@
         "to": "B",
         "views_at_swap": 10,
         "new_title": "How a Tiny Iceberg Ignored a Fatal Flaw"
+      },
+      {
+        "ts": "2026-11-29T09:37:24Z",
+        "from": "B",
+        "to": "C",
+        "views_at_swap": 10,
+        "new_title": "What Went Wrong in Titanic’s Last 14 Minutes?"
       }
     ]
   },
@@ -72,7 +79,7 @@
       "B": "state/v30_ab/kNAYEIgYFxg/thumb_B.jpg",
       "C": "state/v30_ab/kNAYEIgYFxg/thumb_C.jpg"
     },
-    "active_variant": 1,
+    "active_variant": 2,
     "debate_comment_posted": true,
     "swap_history": [
       {
@@ -88,6 +95,13 @@
         "to": "B",
         "views_at_swap": 51,
         "new_title": "One Mistake That Could've Lost The Moonwalk"
+      },
+      {
+        "ts": "2026-11-29T09:37:28Z",
+        "from": "B",
+        "to": "C",
+        "views_at_swap": 52,
+        "new_title": "What Saved Apollo 11 in 1969?"
       }
     ]
   },
@@ -96,31 +110,22 @@
     "published_utc": "2026-11-26T11:26:21Z",
     "original_title": "The Truth Behind Minute by Minute: The Morning That D",
     "titles": [
-      "Minute by Minute: The Morning That Dragged America",
-      "The Truth Behind Minute by Minute: The Morning That D",
-      "How Minute by Minute: The Morning That Dragged Ameri C"
+      "The Secret Timeline That Dragged America Into WWII",
+      "How One Morning Changed the Fate of a Nation",
+      "What Happened on December 7, 1941?"
     ],
     "thumbs": {
-      "A": "state/v30_ab/YncrLOYQhDA/thumb_A.jpg",
-      "B": "state/v30_ab/YncrLOYQhDA/thumb_B.jpg",
-      "C": "state/v30_ab/YncrLOYQhDA/thumb_C.jpg"
+      "A": "thumbs_v40/YncrLOYQhDA.jpg"
     },
-    "active_variant": 1,
+    "active_variant": 0,
     "debate_comment_posted": true,
     "swap_history": [
       {
-        "ts": "2026-11-29T08:31:08Z",
+        "ts": "2026-11-29T09:37:32Z",
         "from": "PRE_V30",
         "to": "A",
         "views_at_swap": 56,
-        "new_title": "Minute by Minute: The Morning That Dragged America"
-      },
-      {
-        "ts": "2026-11-29T09:36:10Z",
-        "from": "A",
-        "to": "B",
-        "views_at_swap": 56,
-        "new_title": "The Truth Behind Minute by Minute: The Morning That D"
+        "new_title": "The Secret Timeline That Dragged America Into WWII"
       }
     ]
   }
