@@ -60,7 +60,10 @@ DAILY_ARCHIVE_LONGFORM_CATALOG = [
     ("Sinking of the Titanic", "1912", "NORTH ATLANTIC OCEAN", 41.732, -49.947, "The Fatal Chain of Mistakes That Sank the Unsinkable Titanic"),
     ("Normandy landings", "1944", "NORMANDY, FRANCE", 49.370, -0.880, "D-Day Declassified: The Logistics and Deception Behind June 6, 1944"),
     ("Year Without a Summer", "1816", "NEW ENGLAND, USA", 42.360, -71.058, "The Terrifying 1816 Summer When Snow Fell in July and Starved the World"),
-    ("Great Stink", "1858", "LONDON, ENGLAND", 51.507, -0.127, "Why Everyday Life in Victorian London Was Far More Terrifying Than You Think"),
+    ("Great Stink", "1858", "LONDON, ENGLAND", 51.507, -0.127, "What Daily Life Was Really Like in Victorian London (1837–1901)"),
+    ("Great Depression in the United States", "1932", "CHICAGO & DUST BOWL, USA", 41.878, -87.630, "What Ordinary Americans Really Ate During the Great Depression (1929–1939)"),
+    ("Rationing in the United Kingdom", "1942", "LONDON, ENGLAND", 51.507, -0.127, "What Families Really Ate and Endured in Britain During World War II (1939–1954)"),
+    ("Dust Bowl", "1935", "OKLAHOMA PANHANDLE, USA", 36.733, -101.481, "What Daily Survival Was Really Like Inside the 1930s Dust Bowl (1931–1939)"),
     ("Ghost Army", "1944", "NORMANDY, FRANCE", 49.182, -0.370, "Inside the Secret Inflatable Tank Army That Fooled Hitler's Best Generals"),
     ("Cuban Missile Crisis", "1962", "WASHINGTON & HAVANA", 23.114, -82.367, "The 13 Terrifying Days Humanity Nearly Ended in Nuclear Fire"),
     ("Watergate scandal", "1972", "WASHINGTON, D.C.", 38.900, -77.055, "The Midnight Break-In That Brought Down an American President"),
@@ -106,7 +109,7 @@ VIRAL CTR THUMBNAIL + TITLE SYNERGY RULES:
 
 Return ONLY valid JSON:
 {
-  "video_title": "Ultra-CTR US YouTube Browse Title 40-54 chars STRICT MAX — MUST use vivid concrete stakes or everyday-life shock (e.g. 'What Life Was ACTUALLY Like Inside...', 'Why Surviving ... Was Nearly Impossible', 'The Terrifying Truth About...'). STRICTLY FORBID vague clichés ('Changed the Fate of a Nation') or boring textbook quiz questions ('1956: How Deep Was...')!",
+  "video_title": "Ultra-CTR US YouTube Browse Title 40-54 chars STRICT MAX — MUST use proven Warnoctis-tier human/everyday-life documentary hooks (e.g. 'What Daily Life Was Really Like in ... (1945–1958)', 'What Ordinary People Really Ate in ...', 'Why Surviving ... Was Nearly Impossible'). STRICTLY FORBID vague clichés ('Changed the Fate of a Nation') or boring textbook quiz questions ('1956: How Deep Was...')!",
   "thumb_white": "FIRST 1-3 SHORT WHITE WORDS <= 16 chars (ALL CAPS, e.g. 'THE CIA STOLE A' or '3 SECONDS TO')",
   "thumb_red": "1-2 EXPLOSIVE POWER WORDS <= 13 chars (ALL CAPS, e.g. 'SOVIET SUB' or 'EXTINCTION')",
   "thumb_stamp": "SHORT ARCHIVAL STAMP <= 16 chars (ALL CAPS, e.g. 'CIA ARCHIVE' or 'DECLASSIFIED')",
@@ -710,6 +713,16 @@ def main():
     os.makedirs(args.work_dir, exist_ok=True)
 
     print(f"=== {cfg['channel_name']} [V20.5 CINEMA BEAST ADAPTIVE DOCUMENTARY — 16:9 1080p] (workers={workers}, dry_run={dry}) ===")
+    # Same-day UTC dedupe guard on scheduled runs (prevents cron-job.org + GitHub schedule double-upload!)
+    today_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if (not dry) and (not (args.topic or "").strip()) and os.environ.get("GITHUB_EVENT_NAME") == "schedule":
+        try:
+            _hist = json.load(open("state/longform_log.json")) if os.path.exists("state/longform_log.json") else []
+            if any(str(x.get("date", "")).startswith(today_utc) for x in _hist):
+                print(f"[DAILY GUARD] Already published a Long-Form documentary today ({today_utc}) -> skipping duplicate cleanly.")
+                return
+        except Exception:
+            pass
     topic_override_eff = args.topic or None
     if not topic_override_eff and os.path.exists("state/v30_next_longform_brief.json"):
         try:
