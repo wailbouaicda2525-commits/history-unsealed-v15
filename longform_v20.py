@@ -48,8 +48,9 @@ from renderer_v20_cinema import (
 )
 from uploader_v15 import upload_video_to_youtube, send_telegram, pick_us_prime_publish_at
 from publisher_facebook_v21 import upload_fb_long_video
-from supernova_core import force_dry_run, scheduled_build_is_held, write_build_manifest
-from supernova_renderer import render_supernova_chapter
+from supernova_core import force_dry_run, scheduled_build_is_held
+from living_chronicle_core import write_living_chronicle_manifest
+from living_chronicle_renderer import render_living_chronicle_chapter
 from v100_living_archive import (
     build_episode_plan,
     release_gate_allows,
@@ -672,32 +673,32 @@ def _render_chapter_v20_job(job):
         ch["narration"], voice_mp3,
         voice=cfg["voice"], rate=cfg.get("voice_rate", "+2%"), pitch=cfg.get("voice_pitch", "-2Hz"),
     )
-    # SUPERNOVA gives the archive/title a two-second breath before narration begins.
+    # LIVING CHRONICLE gives the evidence page a two-second breath before narration begins.
     speech_off = 2.0
     outro_len = 4.2 if is_final else 0.0
     raw_d = speech_off + v_dur + (outro_len + 0.35 if is_final else 1.2)
     # Snap strictly to exact 24fps frame boundary so audio & video match to 0.000ms across 14 chapters!
     tot_d = round(round(raw_d * 24) / 24.0, 4)
     b = [0.0, 0.22, 0.44, 0.64, 0.82, 1.0]
+    # History Unsealed has its own tactile museum sound language: paper, camera, seal, quiet emphasis.
     sfx_plan = [
-        (0.28, "braaam", 0.38, 0.50),
-        (tot_d * 0.09, "dive", 0.28, 0.50),
-        (tot_d * 0.14, "radar", 0.18, 0.45),
-        (tot_d * b[1] - 0.14, "whip", 0.22, 0.62),
-        (tot_d * (b[1] + 0.09), "shutter", 0.34, 0.50),
-        (tot_d * (b[1] + 0.14), "stamp", 0.38, 0.58),
-        (tot_d * b[2] - 0.14, "whip", 0.22, 0.38),
-        (tot_d * b[3] - 0.12, "laser", 0.30, 0.50),
+        (0.24, "paper_rip", 0.13, 0.50),
+        (tot_d * 0.13, "stamp", 0.16, 0.52),
+        (tot_d * b[1] - 0.10, "paper_rip", 0.10, 0.44),
+        (tot_d * (b[1] + 0.10), "shutter", 0.17, 0.48),
+        (tot_d * b[2] - 0.10, "highlight", 0.10, 0.55),
+        (tot_d * b[3] - 0.10, "stamp", 0.14, 0.50),
+        (tot_d * b[4] - 0.08, "paper_rip", 0.08, 0.46),
     ]
     if is_final:
-        sfx_plan.append((tot_d - outro_len - 0.2, "drop", 0.44, 0.50))
+        sfx_plan.append((tot_d - outro_len - 0.2, "stamp", 0.18, 0.50))
 
     env30, spec30 = mix_cinema_audio_v15(voice_mp3, tot_d, speech_off, audio_m4a, seed=ch_ev["year"] + idx * 19, sfx_plan=sfx_plan)
-    # SUPERNOVA approved visual language: full-screen archive, English captions, tiny voice mark, no expert/PIP.
-    actual_d = render_supernova_chapter(
+    # HISTORY UNSEALED LIVING CHRONICLE: timeline, evidence window, source margin, serif captions.
+    actual_d = render_living_chronicle_chapter(
         ch_ev, ch, v_dur, words, audio_m4a, ch_mp4,
         video_clips=ch_videos, show_outro=is_final, show_midroll_ad=show_banner,
-        qa_out=os.path.join(cdir, "supernova_qa.jpg"), speech_off=speech_off,
+        qa_out=os.path.join(cdir, "living_chronicle_qa.jpg"), speech_off=speech_off,
     )
     for tmpf in (voice_mp3, audio_m4a):
         try:
@@ -723,7 +724,7 @@ def main():
     dry = force_dry_run(requested_dry)
     privacy = os.environ.get("PRIVACY_STATUS", "public").strip() or "public"
     if scheduled_build_is_held():
-        print("[SUPERNOVA BUILD LOCK] Scheduled production is paused. Manual QA builds only; zero publishing.", flush=True)
+        print("[LIVING CHRONICLE BUILD LOCK] Scheduled production is paused. Manual QA builds only; zero publishing.", flush=True)
         return
     forced_ch = args.chapters or int(os.environ.get("TARGET_CHAPTERS", "0") or "0")
     workers = args.workers if args.workers > 0 else min(3, max(1, (os.cpu_count() or 2) - 1))
@@ -733,9 +734,9 @@ def main():
         print("[V100] Production held cleanly; the next scheduled run will start after the release gate.")
         return
 
-    print(f"=== {cfg['channel_name']} [SUPERNOVA — ARCHIVE / VOICE / ENGLISH TYPE] (workers={workers}, dry_run={dry}) ===")
-    write_build_manifest(
-        "state/supernova_build_manifest.json", cfg["channel_name"],
+    print(f"=== {cfg['channel_name']} [LIVING CHRONICLE — TIMELINE / EVIDENCE / ENGLISH SERIF] (workers={workers}, dry_run={dry}) ===")
+    write_living_chronicle_manifest(
+        "state/living_chronicle_build_manifest.json", cfg["channel_name"],
         {"mode": "manual_qa" if dry else "production", "publish_locked": dry},
     )
     # Same-day UTC dedupe guard on scheduled runs (prevents cron-job.org + GitHub schedule double-upload!)

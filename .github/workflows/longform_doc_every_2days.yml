@@ -1,4 +1,4 @@
-name: History Unsealed — SUPERNOVA Living Archive (BUILD LOCKED)
+name: History Unsealed — LIVING CHRONICLE (BUILD LOCKED)
 
 on:
   schedule:
@@ -63,7 +63,7 @@ jobs:
           pip install -q --upgrade pip
           pip install -q -r requirements.txt
 
-      - name: Build SUPERNOVA Living Archive Documentary (QA only, 32–45 min)
+      - name: Build LIVING CHRONICLE Documentary (QA only, 32–45 min)
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
@@ -87,11 +87,11 @@ jobs:
       - name: Save updated long-form state
         if: ${{ (github.event.inputs.dry_run || 'false') != 'true' }}
         run: |
-          git config user.name "SUPERNOVA Build Studio"
+          git config user.name "Living Chronicle Build Studio"
           git config user.email "autopilot@historyunsealed.local"
           git add state/ docs/ thumbs_v40/
           if ! git diff --staged --quiet; then
-            git commit -m "chore(history-unsealed): log SUPERNOVA QA build [skip ci]"
+            git commit -m "chore(history-unsealed): log LIVING CHRONICLE QA build [skip ci]"
             git pull --rebase origin main || git pull --rebase origin master || true
             git push
           fi
