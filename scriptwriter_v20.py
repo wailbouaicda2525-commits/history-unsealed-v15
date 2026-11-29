@@ -317,13 +317,18 @@ def write_script_v20(ev):
     out["climax_stat_sub"] = _trim_words(out["climax_stat_sub"], 38).upper()
     out["narration"] = re.sub(r"\[[^\]]*\]|\([^)]*\)", "", str(out["narration"])).strip()
     out["narration"] = re.sub(r"\s+", " ", out["narration"])
-    # Ensure narration fits cleanly inside ~45-49s so the 4.2s 3D Book Collector Outro NEVER gets clipped!
+    # Ensure narration fits cleanly inside ~45-49s & ends with spoken Amazon book outro!
     n_words = out["narration"].split()
-    if len(n_words) > 122:
-        # Cut cleanly at last sentence boundary <= 122 words
-        clipped = " ".join(n_words[:122])
+    book_cta = "Our official illustrated book, History Unsealed, is available now on Amazon — link in the description."
+    tail_low = " ".join(n_words[-28:]).lower()
+    need_cta = ("amazon" not in tail_low)
+    story_cap = 104 if need_cta else 122
+    if len(n_words) > story_cap:
+        clipped = " ".join(n_words[:story_cap])
         last_dot = max(clipped.rfind("."), clipped.rfind("!"), clipped.rfind("?"))
-        out["narration"] = clipped[:last_dot + 1] if last_dot > 350 else (clipped.rstrip(",;:") + ".")
+        out["narration"] = clipped[:last_dot + 1] if last_dot > 280 else (clipped.rstrip(",;:") + ".")
+    if need_cta:
+        out["narration"] = (out["narration"].rstrip() + " " + book_cta).strip()
     out["source"] = src
     print(f"[SCRIPT-V20] Generated via {src} | words={len(out['narration'].split())} | title={out['title']}")
     return out
