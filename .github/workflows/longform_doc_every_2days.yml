@@ -3,7 +3,7 @@ name: History Unsealed — V20.5 CINEMA Adaptive Documentary (Every 2 Days)
 on:
   schedule:
     # Daily 22:00 UTC (23:00 DZ start -> Live ~00:10 DZ / 6:10 PM EST — Warnoctis US Prime Evening)
-    - cron: '0 22 * * *'
+    - cron: '45 13 * * *'  # Daily 13:45 UTC pre-render -> rotating US/EU Prime publishAt (15:15-23:15 UTC, Warnoctis-style)
   workflow_dispatch:
     inputs:
       topic:
