@@ -2,11 +2,11 @@
   "nDiaYZusdWs": {
     "brand": "history_unsealed",
     "published_utc": "2026-11-28T19:47:50Z",
-    "original_title": "The Greatest Deception in History: D-Day's Hidden Truth (1944)",
+    "original_title": "The Greatest Deception in History: D-Day's Hidden",
     "titles": [
-      "The Greatest Deception in History: D-Day's Hidden",
-      "The Truth Behind The Greatest Deception in History: D",
-      "How The Greatest Deception in History: D-Day's Hidde C"
+      "The D-Day Lie You've Never Heard About",
+      "What If D-Day Was a Massive Scam?",
+      "1944: The Secret That Saved D-Day?"
     ],
     "thumbs": {
       "A": "state/v30_ab/nDiaYZusdWs/thumb_A.jpg",
@@ -17,18 +17,18 @@
     "debate_comment_posted": true,
     "swap_history": [
       {
-        "ts": "2026-11-29T08:23:46Z",
+        "ts": "2026-11-29T08:28:54Z",
         "from": "PRE_V30",
         "to": "A",
         "views_at_swap": 8,
-        "new_title": "The Greatest Deception in History: D-Day's Hidden"
+        "new_title": "The D-Day Lie You've Never Heard About"
       }
     ]
   },
   "n3U2rHCqLts": {
     "brand": "history_unsealed",
     "published_utc": "2026-11-27T02:37:53Z",
-    "original_title": "Why The 'Unsinkable' Titanic Sank: The Fatal 14 Minutes (1912)",
+    "original_title": "Why The 'Unsinkable' Titanic Sank: The Fatal 14",
     "titles": [
       "Why The 'Unsinkable' Titanic Sank: The Fatal 14",
       "The Truth Behind Why The 'Unsinkable' Titanic Sank: T",
@@ -43,7 +43,7 @@
     "debate_comment_posted": false,
     "swap_history": [
       {
-        "ts": "2026-11-29T08:23:54Z",
+        "ts": "2026-11-29T08:28:59Z",
         "from": "PRE_V30",
         "to": "A",
         "views_at_swap": 10,
@@ -54,11 +54,11 @@
   "kNAYEIgYFxg": {
     "brand": "history_unsealed",
     "published_utc": "2026-11-26T14:38:19Z",
-    "original_title": "The 1202 Alarm: How Apollo 11 Nearly Aborted Seconds Before Landing",
+    "original_title": "The 1202 Alarm: How Apollo 11 Nearly Aborted",
     "titles": [
-      "The 1202 Alarm: How Apollo 11 Nearly Aborted",
-      "The Truth Behind The 1202 Alarm: How Apollo 11 Nearly",
-      "How The 1202 Alarm: How Apollo 11 Nearly Aborted Chang"
+      "Variant A title: The 1202 Alarm: Moon Landing Almost",
+      "Variant B title: What If Apollo 11 Had Crashed? The",
+      "Variant C title: 1202 Alarm: 2 Seconds From Disaster?"
     ],
     "thumbs": {
       "A": "state/v30_ab/kNAYEIgYFxg/thumb_A.jpg",
@@ -69,11 +69,11 @@
     "debate_comment_posted": true,
     "swap_history": [
       {
-        "ts": "2026-11-29T08:24:00Z",
+        "ts": "2026-11-29T08:29:06Z",
         "from": "PRE_V30",
         "to": "A",
         "views_at_swap": 50,
-        "new_title": "The 1202 Alarm: How Apollo 11 Nearly Aborted"
+        "new_title": "Variant A title: The 1202 Alarm: Moon Landing Almost"
       }
     ]
   },
@@ -91,7 +91,7 @@
       "B": "state/v30_ab/YncrLOYQhDA/thumb_B.jpg",
       "C": "state/v30_ab/YncrLOYQhDA/thumb_C.jpg"
     },
-    "active_variant": 0,
+    "active_variant": 1,
     "debate_comment_posted": true,
     "swap_history": [
       {
@@ -100,6 +100,13 @@
         "to": "A",
         "views_at_swap": 56,
         "new_title": "Minute by Minute: The Morning That Dragged America"
+      },
+      {
+        "ts": "2026-11-29T08:29:10Z",
+        "from": "A",
+        "to": "B",
+        "views_at_swap": 56,
+        "new_title": "The Truth Behind Minute by Minute: The Morning That D"
       }
     ]
   }
