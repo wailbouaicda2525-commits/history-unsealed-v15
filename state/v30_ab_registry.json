@@ -34,7 +34,7 @@
     "titles": [
       "The 14 Minutes That Doomed the Unsinkable Titanic",
       "How a Tiny Iceberg Ignored a Fatal Flaw",
-      "What Went Wrong in Titanic’s Last 14 Minutes?"
+      "What Went Wrong in Titanic\u2019s Last 14 Minutes?"
     ],
     "thumbs": {
       "A": "thumbs_v40/n3U2rHCqLts.jpg",
@@ -63,7 +63,7 @@
         "from": "B",
         "to": "C",
         "views_at_swap": 10,
-        "new_title": "What Went Wrong in Titanic’s Last 14 Minutes?"
+        "new_title": "What Went Wrong in Titanic\u2019s Last 14 Minutes?"
       }
     ],
     "locked_v40": true,
@@ -150,17 +150,16 @@
     "original_title": "When July Snow Fell: The Terrifying 1816 Summer That",
     "titles": [
       "When July Snow Fell: The Terrifying 1816 Summer That",
-      "Inside 1816’s Frozen Summer: Villagers’ Daily Struggle",
-      "Why Surviving 1816’s Summer Freeze Killed Europe"
+      "Inside 1816\u2019s Frozen Summer: Villagers\u2019 Daily Struggle",
+      "Why Surviving 1816\u2019s Summer Freeze Killed Europe"
     ],
     "thumbs": {
-      "A": "state/v30_ab/i3yVE2W8bXg/thumb_A.jpg",
-      "B": "state/v30_ab/i3yVE2W8bXg/thumb_B.jpg",
-      "C": "state/v30_ab/i3yVE2W8bXg/thumb_C.jpg"
+      "A": "thumbs_v40/i3yVE2W8bXg.jpg"
     },
     "locked_v40": false,
     "active_variant": 0,
     "debate_comment_posted": true,
-    "swap_history": []
+    "swap_history": [],
+    "v40_thumb_sig": ""
   }
 }
