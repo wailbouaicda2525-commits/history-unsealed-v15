@@ -9,7 +9,7 @@
       "1944: The Secret That Saved D-Day?"
     ],
     "thumbs": {
-      "A": "state/v30_ab/nDiaYZusdWs/thumb_A.jpg",
+      "A": "thumbs_v40/nDiaYZusdWs.jpg",
       "B": "state/v30_ab/nDiaYZusdWs/thumb_B.jpg",
       "C": "state/v30_ab/nDiaYZusdWs/thumb_C.jpg"
     },
@@ -23,7 +23,9 @@
         "views_at_swap": 8,
         "new_title": "The D-Day Lie You've Never Heard About"
       }
-    ]
+    ],
+    "locked_v40": true,
+    "v40_thumb_sig": "v40_idea1:424243"
   },
   "n3U2rHCqLts": {
     "brand": "history_unsealed",
@@ -35,7 +37,7 @@
       "What Went Wrong in Titanic’s Last 14 Minutes?"
     ],
     "thumbs": {
-      "A": "state/v30_ab/n3U2rHCqLts/thumb_A.jpg",
+      "A": "thumbs_v40/n3U2rHCqLts.jpg",
       "B": "state/v30_ab/n3U2rHCqLts/thumb_B.jpg",
       "C": "state/v30_ab/n3U2rHCqLts/thumb_C.jpg"
     },
@@ -63,7 +65,9 @@
         "views_at_swap": 10,
         "new_title": "What Went Wrong in Titanic’s Last 14 Minutes?"
       }
-    ]
+    ],
+    "locked_v40": true,
+    "v40_thumb_sig": "v40_idea1:312430"
   },
   "kNAYEIgYFxg": {
     "brand": "history_unsealed",
@@ -75,7 +79,7 @@
       "What Saved Apollo 11 in 1969?"
     ],
     "thumbs": {
-      "A": "state/v30_ab/kNAYEIgYFxg/thumb_A.jpg",
+      "A": "thumbs_v40/kNAYEIgYFxg.jpg",
       "B": "state/v30_ab/kNAYEIgYFxg/thumb_B.jpg",
       "C": "state/v30_ab/kNAYEIgYFxg/thumb_C.jpg"
     },
@@ -103,7 +107,9 @@
         "views_at_swap": 52,
         "new_title": "What Saved Apollo 11 in 1969?"
       }
-    ]
+    ],
+    "locked_v40": true,
+    "v40_thumb_sig": "v40_idea1:367705"
   },
   "YncrLOYQhDA": {
     "brand": "history_unsealed",
@@ -117,7 +123,7 @@
     "thumbs": {
       "A": "thumbs_v40/YncrLOYQhDA.jpg"
     },
-    "active_variant": 0,
+    "active_variant": 1,
     "debate_comment_posted": true,
     "swap_history": [
       {
@@ -126,7 +132,16 @@
         "to": "A",
         "views_at_swap": 56,
         "new_title": "The Secret Timeline That Dragged America Into WWII"
+      },
+      {
+        "ts": "2026-11-29T09:38:48Z",
+        "from": "A",
+        "to": "B",
+        "views_at_swap": 56,
+        "new_title": "How One Morning Changed the Fate of a Nation"
       }
-    ]
+    ],
+    "locked_v40": true,
+    "v40_thumb_sig": "v40_idea1:430359"
   }
 }
