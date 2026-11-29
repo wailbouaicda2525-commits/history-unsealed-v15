@@ -24,8 +24,13 @@
         "new_title": "The D-Day Lie You've Never Heard About"
       }
     ],
-    "locked_v40": true,
-    "v40_thumb_sig": "v40_idea1:424243"
+    "locked_v40": false,
+    "v40_thumb_sig": "v40_idea1:424243",
+    "ab_version": "v31",
+    "ab_status": "TESTING",
+    "ab_results": {},
+    "variant_started_utc": "2026-11-28T19:47:50Z",
+    "variant_start_views": 11
   },
   "n3U2rHCqLts": {
     "brand": "history_unsealed",
@@ -38,10 +43,10 @@
     ],
     "thumbs": {
       "A": "thumbs_v40/n3U2rHCqLts.jpg",
-      "B": "state/v30_ab/n3U2rHCqLts/thumb_B.jpg",
+      "B": "state/v30_ab/n3U2rHCqLts/thumb_B_v31.jpg",
       "C": "state/v30_ab/n3U2rHCqLts/thumb_C.jpg"
     },
-    "active_variant": 2,
+    "active_variant": 1,
     "debate_comment_posted": false,
     "swap_history": [
       {
@@ -64,10 +69,32 @@
         "to": "C",
         "views_at_swap": 10,
         "new_title": "What Went Wrong in Titanic’s Last 14 Minutes?"
+      },
+      {
+        "ts": "2026-11-29T17:35:08Z",
+        "from": "A",
+        "to": "B",
+        "views_at_swap": 10,
+        "prev_vph": 0.048,
+        "new_title": "How a Tiny Iceberg Ignored a Fatal Flaw",
+        "new_thumb": "state/v30_ab/n3U2rHCqLts/thumb_B_v31.jpg"
       }
     ],
-    "locked_v40": true,
-    "v40_thumb_sig": "v40_idea1:312430"
+    "locked_v40": false,
+    "v40_thumb_sig": "v40_idea1:312430",
+    "ab_version": "v31",
+    "ab_status": "TESTING",
+    "ab_results": {
+      "A": {
+        "title": "The 14 Minutes That Doomed the Unsinkable Titanic",
+        "views_gained": 3,
+        "hours": 62.95,
+        "vph": 0.048,
+        "ended_utc": "2026-11-29T17:35:01Z"
+      }
+    },
+    "variant_started_utc": "2026-11-29T17:35:08Z",
+    "variant_start_views": 10
   },
   "kNAYEIgYFxg": {
     "brand": "history_unsealed",
@@ -80,10 +107,10 @@
     ],
     "thumbs": {
       "A": "thumbs_v40/kNAYEIgYFxg.jpg",
-      "B": "state/v30_ab/kNAYEIgYFxg/thumb_B.jpg",
+      "B": "state/v30_ab/kNAYEIgYFxg/thumb_B_v31.jpg",
       "C": "state/v30_ab/kNAYEIgYFxg/thumb_C.jpg"
     },
-    "active_variant": 2,
+    "active_variant": 1,
     "debate_comment_posted": true,
     "swap_history": [
       {
@@ -106,10 +133,32 @@
         "to": "C",
         "views_at_swap": 52,
         "new_title": "What Saved Apollo 11 in 1969?"
+      },
+      {
+        "ts": "2026-11-29T17:35:15Z",
+        "from": "A",
+        "to": "B",
+        "views_at_swap": 56,
+        "prev_vph": 0.24,
+        "new_title": "One Mistake That Could've Lost The Moonwalk",
+        "new_thumb": "state/v30_ab/kNAYEIgYFxg/thumb_B_v31.jpg"
       }
     ],
-    "locked_v40": true,
-    "v40_thumb_sig": "v40_idea1:367705"
+    "locked_v40": false,
+    "v40_thumb_sig": "v40_idea1:367705",
+    "ab_version": "v31",
+    "ab_status": "TESTING",
+    "ab_results": {
+      "A": {
+        "title": "The 1202 Alarm That Almost Ended Apollo 11",
+        "views_gained": 18,
+        "hours": 74.94,
+        "vph": 0.24,
+        "ended_utc": "2026-11-29T17:35:08Z"
+      }
+    },
+    "variant_started_utc": "2026-11-29T17:35:15Z",
+    "variant_start_views": 56
   },
   "YncrLOYQhDA": {
     "brand": "history_unsealed",
@@ -121,9 +170,10 @@
       "What Happened on December 7, 1941?"
     ],
     "thumbs": {
-      "A": "thumbs_v40/YncrLOYQhDA.jpg"
+      "A": "thumbs_v40/YncrLOYQhDA.jpg",
+      "B": "state/v30_ab/YncrLOYQhDA/thumb_B_v31.jpg"
     },
-    "active_variant": 2,
+    "active_variant": 1,
     "debate_comment_posted": true,
     "swap_history": [
       {
@@ -146,27 +196,54 @@
         "to": "C",
         "views_at_swap": 56,
         "new_title": "What Happened on December 7, 1941?"
+      },
+      {
+        "ts": "2026-11-29T17:35:23Z",
+        "from": "A",
+        "to": "B",
+        "views_at_swap": 56,
+        "prev_vph": 0.23,
+        "new_title": "How One Morning Changed the Fate of a Nation",
+        "new_thumb": "state/v30_ab/YncrLOYQhDA/thumb_B_v31.jpg"
       }
     ],
-    "locked_v40": true,
-    "v40_thumb_sig": "v40_idea1:430359"
+    "locked_v40": false,
+    "v40_thumb_sig": "v40_idea1:430359",
+    "ab_version": "v31",
+    "ab_status": "TESTING",
+    "ab_results": {
+      "A": {
+        "title": "The Secret Timeline That Dragged America Into WWII",
+        "views_gained": 18,
+        "hours": 78.14,
+        "vph": 0.23,
+        "ended_utc": "2026-11-29T17:35:16Z"
+      }
+    },
+    "variant_started_utc": "2026-11-29T17:35:23Z",
+    "variant_start_views": 56
   },
   "i3yVE2W8bXg": {
     "brand": "history_unsealed",
     "published_utc": "2026-11-29T15:20:18Z",
     "original_title": "When July Snow Fell: The Terrifying 1816 Summer That",
     "titles": [
-      "When July Snow Fell: The Terrifying 1816 Summer That",
       "Inside 1816’s Frozen Summer: Villagers’ Daily Struggle",
-      "Why Surviving 1816’s Summer Freeze Killed Europe"
+      "Why Surviving 1816’s Summer Freeze Killed Europe",
+      "When July Snow Fell: The Terrifying 1816 Summer That"
     ],
     "thumbs": {
       "A": "thumbs_v40/i3yVE2W8bXg.jpg"
     },
-    "locked_v40": true,
+    "locked_v40": false,
     "active_variant": 0,
     "debate_comment_posted": true,
     "swap_history": [],
-    "v40_thumb_sig": "v40_idea1:382594"
+    "v40_thumb_sig": "v40_idea1:382594",
+    "ab_version": "v31",
+    "ab_status": "TESTING",
+    "ab_results": {},
+    "variant_started_utc": "2026-11-29T15:20:18Z",
+    "variant_start_views": 2
   }
 }
