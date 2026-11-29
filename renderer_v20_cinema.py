@@ -588,6 +588,21 @@ def render_v20_cinema(ev, script, voice_dur, words, audio_m4a, env30, spec30, ou
 
     # 🔥 V21 VIRAL COLD-OPEN HOOK CARD (Pre-built once -> instant Frame-0 clarity + zero per-frame PIL lag!)
     hook_card_v21 = _build_v21_hook_overlay(W, H, ev, script, is_btc, vertical=vertical)
+    _v40_frame0_bgr = None
+    if vertical:
+        try:
+            from thumbnail_v40_idea1 import render_idea1_vertical_9x16, split_idea1_headline
+            _h_w = str(script.get('thumb_white') or script.get('hook_top') or ev.get('title', ''))
+            _h_r = str(script.get('thumb_red') or script.get('hook_sub') or '')
+            _l0, _r0 = split_idea1_headline(_h_w, _h_r, fallback_title=str(ev.get('title', '')))
+            _bg0 = ev['images'][0] if ev.get('images') else None
+            _rgba0 = render_idea1_vertical_9x16(_bg0, _l0, _r0, left_color=(255, 255, 255), box_bg=(224, 24, 24), scrim_alpha=0.68)
+            if _rgba0.size != (W, H):
+                _rgba0 = _rgba0.resize((W, H), Image.Resampling.LANCZOS)
+            _v40_frame0_bgr = cv2.cvtColor(np.asarray(_rgba0.convert('RGB')), cv2.COLOR_RGB2BGR)
+            print(f'[V40-IDEA1 TIKTOK/REELS FRAME-0 LOCKED] {_l0} [{_r0}]', flush=True)
+        except Exception as _f0_exc:
+            print(f'[V40-IDEA1 FRAME-0 WARN] {_f0_exc}', flush=True)
 
     cues = build_subtitle_cues(words, speech_off, vertical=vertical)
     sub_cache = SubCacheV20(cues, vertical=vertical)
@@ -608,6 +623,11 @@ def render_v20_cinema(ev, script, voice_dur, words, audio_m4a, env30, spec30, ou
                     fr = draw_archival_film_overlay(fr, vertical=vertical)
                 # Frame-0 (t < 0.08s) is 100% CRISP & VISIBLE (alpha=1.0, scale=1.0) so YouTube Shorts
                 # auto-frame picker ALWAYS captures a viral cover miniature! Then smooth punch-in & exit!
+                if vertical and (_v40_frame0_bgr is not None) and t < 0.36:
+                    if t < 0.22:
+                        return _v40_frame0_bgr.copy()
+                    _bl = max(0.0, min(1.0, (t - 0.22) / 0.14))
+                    return cv2.addWeighted(_v40_frame0_bgr, 1.0 - _bl, fr, _bl, 0)
                 if t < 0.08:
                     pa = 1.0
                     sc_k = 1.0
@@ -635,7 +655,7 @@ def render_v20_cinema(ev, script, voice_dur, words, audio_m4a, env30, spec30, ou
                 return fr
             elif p < 0.70:
                 if _v40_act0_mode == 1:
-                    q_m = (p - hook_p_end) / max(0.10, 0.70 - hook_p_end)
+                    q_m = (p - 0.45) / 0.25
                     fr, meta = get_real_video_or_photo(b1 if q_m < 0.5 else b2, fi, q_m, darken=0.96, micro_zoom=0.09)
                     if meta.get('is_archival'):
                         fr = draw_archival_film_overlay(fr, vertical=vertical)
