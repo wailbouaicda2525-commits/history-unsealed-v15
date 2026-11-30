@@ -1,0 +1,35 @@
+{
+  "version": "V100-LIVING-ARCHIVE",
+  "episode_plan": {
+    "version": "V100-LIVING-ARCHIVE",
+    "topic": "Great Stink",
+    "year": 1858,
+    "channel_key": "history_unsealed",
+    "architecture_id": "disaster_clock",
+    "architecture_name": "Disaster Clock",
+    "opening_direction": "Start immediately before the first irreversible failure with the exact documented time.",
+    "middle_direction": "Move minute by minute only where sources support the clock; widen to causes between critical beats.",
+    "climax_direction": "Let the final minute play with restrained narration and authentic sound.",
+    "asset_policy": {
+      "authentic_archive_and_primary_sources_target_pct": 65,
+      "maps_data_and_documents_target_pct": 25,
+      "labeled_reconstruction_max_pct": 10,
+      "stock_atmosphere_max_pct": 10,
+      "unlabeled_ai_archive_allowed": false,
+      "wrong_event_lookalike_allowed": false,
+      "repeat_visual_template_allowed": false
+    },
+    "source_rules": [
+      "Use authentic event footage first; never substitute unrelated vintage film.",
+      "Preserve original aspect ratio inside a cinematic field instead of stretching 4:3 footage.",
+      "Every moving archive clip and primary document must retain source identity in the ledger.",
+      "If no real footage exists, use verified stills/documents/maps before reconstruction.",
+      "Every generated reconstruction must carry an on-screen DRAMATIC RECONSTRUCTION label."
+    ],
+    "created_at_utc": "2026-11-30T19:09:47.316307+00:00"
+  },
+  "clip_count": 0,
+  "exact_archival_clip_count": 0,
+  "exact_archival_clip_share": 0.0,
+  "clips": []
+}
