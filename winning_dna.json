@@ -1,39 +1,39 @@
 {
-  "channel": "The Daily Archive",
+  "channel": "History unsealed archives",
   "brand_key": "history_unsealed",
-  "updated_utc": "2026-11-28T22:57:42Z",
-  "videos_analyzed": 10,
+  "updated_utc": "2026-11-30T02:26:47Z",
+  "videos_analyzed": 5,
   "top_winner": {
     "id": "bU53ZBgVAsg",
     "title": "The Speech That Saved America #Shorts",
-    "views": 1135,
-    "views_per_day": 1000.8
+    "views": 1199,
+    "views_per_day": 526.0
   },
   "winning_hooks": [
-    "What if you could change history in 60 seconds?",
-    "The secret behind the most pivotal moment you never heard about",
-    "You won’t believe what happened next!"
+    "What if a single speech could save a nation?",
+    "The secret they don’t want you to hear about history’s turning points",
+    "How one tiny mistake changed the course of an entire era"
   ],
   "winning_title_patterns": [
-    "The [Event] That Changed [Outcome] in [Year] #Shorts",
-    "How [Person] [Action] and What It Means #Shorts",
-    "Why [Topic] Is the Most Shocking Story You've Never Heard #Shorts"
+    "The [Event] That Changed [Outcome] – You Won’t Believe Why",
+    "[Number] Shocking Facts About [Historical Moment]",
+    "Why [Person/Action] Almost Destroyed [Result] – The Truth Revealed"
   ],
   "winning_topics": [
-    "Untold WWII espionage missions",
-    "Cold War covert operations",
-    "Hidden political scandals of US presidents",
-    "Forgotten military tech breakthroughs"
+    "Iconic speeches that altered wars",
+    "Space race blunders and near‑misses",
+    "Little‑known turning‑point mornings in history",
+    "Myth‑busting D‑Day and WWII legends"
   ],
   "avoid_patterns": [
-    "Clickbait generic 'Top 10' lists without a specific hook",
-    "Overly long titles with irrelevant emojis"
+    "Generic “Top 10” list without a hook",
+    "Overly sensational titles that don’t match the content"
   ],
   "next_week_angles": [
-    "The Secret Code That Saved the D‑Day Invasion #Shorts",
-    "How a Forgotten Navy Admiral Stopped a Soviet Submarine Threat #Shorts",
-    "The Hidden Treaty That Delayed the Korean War by Two Years #Shorts"
+    "The Untold Speech That Stopped a Civil War – The words that turned battlefields into peace talks",
+    "The One Decision That Almost Halted Apollo 11 – Inside the mission’s closest‑call moment",
+    "How a 19th‑Century Snowstorm Shaped Modern Climate Policy – The forgotten weather event that changed legislation"
   ],
-  "prompt_injection": "Focus on concise, fact‑driven scripts under 60 seconds, embed a clear hook in the first 3 seconds, and end with a compelling call‑to‑action.",
-  "top_winner_summary": "الفيديو الفائز هو 'The Speech That Saved America' لأنه يجذب المشاهدين ببدء قوي وموضوع تاريخي ملهم."
+  "prompt_injection": "Focus every script on a single, dramatic hook that ties a historic moment to a clear, emotional payoff. Keep pacing tight and end with a compelling call‑to‑action.",
+  "top_winner_summary": "الفيديو الفائز هو \"The Speech That Saved America\" لأنه يجذب المشاهدين بموضوع حاسم وعنوان جذاب يبرز الأهمية التاريخية."
 }
