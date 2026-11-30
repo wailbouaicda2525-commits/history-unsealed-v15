@@ -10,7 +10,7 @@
     ],
     "thumbs": {
       "A": "thumbs_v40/nDiaYZusdWs.jpg",
-      "B": "state/v30_ab/nDiaYZusdWs/thumb_B.jpg",
+      "B": "state/v30_ab/nDiaYZusdWs/thumb_B_v31.jpg",
       "C": "state/v30_ab/nDiaYZusdWs/thumb_C.jpg"
     },
     "active_variant": 0,
@@ -28,7 +28,15 @@
     "v40_thumb_sig": "v40_idea1:424243",
     "ab_version": "v31",
     "ab_status": "TESTING",
-    "ab_results": {},
+    "ab_results": {
+      "A": {
+        "title": "The D-Day Lie You've Never Heard About",
+        "views_gained": 2,
+        "hours": 30.92,
+        "vph": 0.065,
+        "ended_utc": "2026-11-30T02:42:48Z"
+      }
+    },
     "variant_started_utc": "2026-11-28T19:47:50Z",
     "variant_start_views": 11
   },
