@@ -61,15 +61,25 @@ jobs:
           echo "$HOME/.deno/bin" >> "$GITHUB_PATH"
           export PATH="$HOME/.deno/bin:$PATH"
           deno --version || echo "deno not available"
-          # PO token provider server (generates BotGuard attestation tokens, no cookies needed)
-          docker run -d --name bgutil -p 4416:4416 brainicism/bgutil-ytdlp-pot-provider || \
-            echo "docker provider failed to start"
-          # give the server time to boot
-          for i in $(seq 1 30); do
-            if curl -s -o /dev/null http://127.0.0.1:4416/; then echo "provider responding"; break; fi
-            sleep 2
-          done
-          docker logs bgutil 2>&1 | tail -15 || true
+          mkdir -p ref_download
+          {
+            echo "=== docker pull (official image, --init, loopback bind) ==="
+            docker pull brainicism/bgutil-ytdlp-pot-provider:latest 2>&1 | tail -6
+            echo "=== docker run ==="
+            docker run --name bgutil-provider -d --init \
+              -p 127.0.0.1:4416:4416 brainicism/bgutil-ytdlp-pot-provider:latest 2>&1
+            echo "=== wait for provider (up to 80s) ==="
+            up=0
+            for i in $(seq 1 40); do
+              code=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:4416/ || echo 000)
+              if [ "$code" != "000" ]; then echo "provider HTTP $code after $((i*2))s"; up=1; break; fi
+              sleep 2
+            done
+            echo "provider_up=$up"
+            echo "=== docker ps ==="; docker ps -a
+            echo "=== docker logs ==="; docker logs bgutil-provider 2>&1 | tail -30
+            echo "=== yt-dlp plugin detection ==="; yt-dlp --verbose --simulate --skip-download "https://youtu.be/3LcZVcXQDxk" 2>&1 | grep -iE "plugin|pot|bgutil|provider" | head -20 || true
+          } | tee ref_download/provider_log.txt
 
       - name: Download reference video (PO token + several player clients)
         id: dl
@@ -84,7 +94,7 @@ jobs:
           # With the PO token provider running, web/mweb/tv clients get valid attestation.
           for CLIENT in mweb web tv web_safari android; do
             echo "================ player_client=$CLIENT ================" >> ref_download/dl_log.txt
-            if yt-dlp --no-playlist --ffmpeg-location "$FFLOC" \
+            if yt-dlp --verbose --no-playlist --ffmpeg-location "$FFLOC" \
                  -f "b[height<=$H]/bv*[height<=$H]+ba/b" --merge-output-format mp4 \
                  --extractor-args "youtube:player_client=$CLIENT" \
                  --retries 2 --fragment-retries 2 --socket-timeout 30 \
@@ -120,6 +130,7 @@ jobs:
             cp "ref_analysis/$f" docs/reference_analysis/ 2>/dev/null || true
           done
           cp ref_download/dl_log.txt docs/reference_analysis/ 2>/dev/null || true
+          cp ref_download/provider_log.txt docs/reference_analysis/ 2>/dev/null || true
           if [ ! -f ref_analysis/stats.json ]; then
             printf 'Download/analysis did not complete. See dl_log.txt for the exact yt-dlp error.\n' > docs/reference_analysis/FAILURE.md
           fi
