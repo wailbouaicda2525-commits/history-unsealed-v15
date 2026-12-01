@@ -1,0 +1,36 @@
+# Credentials & local secrets — NEVER commit
+.env
+.env.*
+*refresh_token*.json
+*client_secret*.json
+*credentials*.json
+token.json
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Local scratch / tooling
+image-search/
+.cache/
+*.log
+
+# Render work dirs (never commit video masters)
+/tmp/
+work/
+*_work/
+*.mp4
+*.m4a
+*.mp3
+*.wav
+rawvideo/
+
+# OS
+.DS_Store
+Thumbs.db
