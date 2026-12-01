@@ -657,8 +657,9 @@ def plan_chapter_beats(words: Sequence[Dict[str, Any]], speech_off: float, voice
             card = None
             label_ent = _realign_label(best, ents, label_ent)
             # MID-BEAT SECOND SHOT: same idea, a DIFFERENT fresh photo — the owner wants the
-            # picture to change even while the narration stays on one subject.
-            if span >= 12.0:
+            # picture to change even while the narration stays on one subject. Threshold 10.5s
+            # so nearly every 10–15s beat swaps at its midpoint (a new picture every ~5–7s).
+            if span >= 10.5:
                 remaining = len(beats) - bi
                 supply = [a for a in fresh_candidates() if a["path"] != path]
                 if len(supply) > remaining:

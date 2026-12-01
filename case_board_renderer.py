@@ -410,10 +410,11 @@ class BoardCaptions:
                     d.text((x, y), tokens[i], font=f, fill=(*INK, 245))
                 x += tw + gap
             y += line_h
-        self.cache[key] = _rgba(im)
+        out = _rgba(im)
         if len(self.cache) > 220:
             self.cache.clear()
-        return self.cache[key]
+        self.cache[key] = out
+        return out
 
 
 # ---------------------------------------------------------------- evidence content
@@ -871,12 +872,18 @@ def render_case_board_chapter(ev: Dict[str, Any], script: Dict[str, Any], voice_
                 _paste(frame, _fade(opening, max(0.0, a)), CX - opening.shape[1] // 2, 300)
             if fi in qa_targets:
                 qa.append(frame.copy())
-            proc.stdin.write(frame.tobytes())
+            try:
+                proc.stdin.write(frame.tobytes())
+            except BrokenPipeError:
+                break  # ffmpeg finalized via -shortest at the audio tail; the mux is complete
     finally:
         if cap is not None:
             cap.release()
         if proc.stdin:
-            proc.stdin.close()
+            try:
+                proc.stdin.close()
+            except BrokenPipeError:
+                pass
     rc = proc.wait()
     if rc:
         raise RuntimeError(f"Case-board FFmpeg failed rc={rc}")
@@ -982,10 +989,16 @@ def render_case_board_cold_open(dossier: Dict[str, Any], doc_script: Dict[str, A
                 _paste(frame, _fade(stamp_ov, a), 1210, 700)
             if fi in qa_targets:
                 qa.append(frame.copy())
-            proc.stdin.write(frame.tobytes())
+            try:
+                proc.stdin.write(frame.tobytes())
+            except BrokenPipeError:
+                break
     finally:
         if proc.stdin:
-            proc.stdin.close()
+            try:
+                proc.stdin.close()
+            except BrokenPipeError:
+                pass
     rc = proc.wait()
     if rc:
         raise RuntimeError(f"Case-board cold open FFmpeg failed rc={rc}")
@@ -1048,10 +1061,16 @@ def render_case_board_book_ad(mode: str, brand: str, voice_mp3: str, voice_dur: 
                 _draw_pin_cv(frame, *pins[2], r=8)
             if fi in qa_targets:
                 qa.append(frame.copy())
-            proc.stdin.write(frame.tobytes())
+            try:
+                proc.stdin.write(frame.tobytes())
+            except BrokenPipeError:
+                break
     finally:
         if proc.stdin:
-            proc.stdin.close()
+            try:
+                proc.stdin.close()
+            except BrokenPipeError:
+                pass
     rc = proc.wait()
     if rc:
         raise RuntimeError(f"Case-board book ad FFmpeg failed rc={rc}")
