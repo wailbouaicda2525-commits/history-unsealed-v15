@@ -76,5 +76,17 @@
       "facebook_reels"
     ],
     "format": "shorts_only"
+  },
+  {
+    "id": "ww:battle_of_thermopylae",
+    "date": "2026-12-01",
+    "title": "How 300 Spartans Stopped a Million-Strong Army",
+    "video_id": "6q2p-5JMpkk",
+    "facebook_reel_id": "1838706754063138",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only"
   }
 ]
