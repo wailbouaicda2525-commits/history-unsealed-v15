@@ -441,7 +441,8 @@ def scout_world_war(used_ids: set, work_dir: str, channel_name: str = "HISTORY U
                 print(f"[WORLD WARS LIVE SKIP] {live[0]}: {e}", flush=True)
             used_ids.add(f"ww:{re.sub(r'[^a-z0-9]+', '_', live[0].lower())}")
     # Last resort: one more unbounded sweep before giving up. The channel is designed
-    # never to run dry — ~18,200 battle/siege articles plus a growing category tree.
+    # never to run dry — 39 title families across 12 Wikipedias (11 languages measured),
+    # a self-expanding category tree, and a reserve-angle ladder behind all of it.
     try:
         from world_wars_infinite import load_index, pick_infinite_title, save_index
         idx = load_index()

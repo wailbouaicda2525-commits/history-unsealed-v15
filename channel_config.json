@@ -125,20 +125,86 @@
     "curated_wars": 104,
     "live_wikipedia_categories": 50,
     "diversity": "Era + continent rotation so the feed never runs the same war or region twice in a row.",
-    "supply": "UNBOUNDED — four independent generators feed one validation gate; the discovered index compounds every run.",
+    "supply": "UNBOUNDED — regenerative, never exhausted",
     "curated_role": "safety floor only, NOT the catalogue",
     "infinite_engine": "world_wars_infinite.py",
     "measured_reachable_pages": {
-      "Battle of": 14947,
-      "Siege of": 3251,
-      "note": "live Wikipedia title-sweep counts; the recursive category crawl and era/region search reach further"
+      "english_families": {
+        "intitle:battle": 18209,
+        "intitle:war": 17320,
+        "intitle:operation": 6998,
+        "intitle:attack": 4843,
+        "intitle:campaign": 3806,
+        "intitle:siege": 3664,
+        "intitle:defense": 2991,
+        "intitle:front": 2845,
+        "intitle:incident": 2823,
+        "intitle:invasion": 1974,
+        "intitle:expedition": 1563,
+        "intitle:rebellion": 1253,
+        "intitle:raid": 1250,
+        "intitle:offensive": 1242,
+        "intitle:uprising": 1070,
+        "intitle:revolt": 948,
+        "intitle:conquest": 830
+      },
+      "language_wikis": {
+        "ar": 3312,
+        "fr": 8155,
+        "de": 3064,
+        "es": 5379,
+        "it": 5096,
+        "pl": 4290,
+        "ru": 2199,
+        "tr": 1805,
+        "fa": 1948,
+        "zh": 2234,
+        "ja": 2607
+      }
     },
     "generators": [
-      "recursive category crawl (11 roots, auto-expanding)",
-      "title sweep with uniform random offset (~18,200 battle/siege pages)",
-      "era + region search (29 eras x 43 regions)",
-      "random page sampling with battle-category test"
+      "recursive_category_crawl",
+      "title_family_sweep",
+      "era_region_search",
+      "random_page_sampler",
+      "cross_language_discovery",
+      "reserve_angle_ladder"
     ],
-    "index": "state/world_wars_index.json (persists and grows every run)"
+    "index": "state/world_wars_index.json",
+    "endurance": {
+      "target_years": 20,
+      "videos_per_day": 6,
+      "measured_pages": 113718,
+      "distinct_battles": 46087,
+      "tier1_years": 21.0,
+      "with_reserve_angles_years": 105.2,
+      "reserve_angles": [
+        "commanders_decision",
+        "decisive_terrain_or_weapon",
+        "one_soldiers_story",
+        "aftermath_and_cost"
+      ],
+      "discounts": {
+        "overlap_factor": 0.72,
+        "cross_language_novelty": 0.32,
+        "gate_yield": 0.7
+      },
+      "note": "Tier 1 = one episode per distinct battle (crawl excluded). Reserve angles unlock only if tier 1 drains."
+    },
+    "title_families": 39,
+    "language_wikis": {
+      "ar": "Arabic",
+      "fr": "French",
+      "de": "German",
+      "es": "Spanish",
+      "it": "Italian",
+      "pl": "Polish",
+      "ru": "Russian",
+      "tr": "Turkish",
+      "fa": "Persian",
+      "zh": "Chinese",
+      "ja": "Japanese"
+    },
+    "capacity_report": "state/world_wars_capacity.json"
   }
 }
