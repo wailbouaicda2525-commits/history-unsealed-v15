@@ -183,6 +183,24 @@ jobs:
           else:
               print("[AUDIT] no delivery report produced")
           PY
+          # Keep the 8-language manifest in the repo so every language is auditable.
+          python3 - <<'PY3' || true
+          import json, os, shutil
+          src = "/tmp/v20_daily_work/dubbing/dub_manifest.json"
+          if os.path.exists(src):
+              os.makedirs("state/delivery_audit", exist_ok=True)
+              shutil.copy(src, "state/delivery_audit/last_dub_manifest.json")
+              m = json.load(open(src))
+              dubs = {k: v.get("ok") for k, v in (m.get("dubs") or {}).items()}
+              print(f"[SEO-DUB AUDIT] SEO={len(m.get('seo') or {})} "
+                    f"subtitles={len(m.get('subtitles') or {})} dubs_ok={sum(1 for v in dubs.values() if v)}")
+              print(f"[SEO-DUB AUDIT] pushed_localizations={m.get('pushed_localizations')} "
+                    f"pushed_captions={m.get('pushed_captions')}")
+              for k, v in (m.get("dubs") or {}).items():
+                  print(f"  {k}: ok={v.get('ok')} {v.get('fitted_seconds')}s atempo={v.get('atempo')} {v.get('error','')}")
+          else:
+              print("[SEO-DUB AUDIT] no dubbing manifest produced")
+          PY3
           git config user.name "Shorts Autopilot"
           git config user.email "autopilot@historyunsealed.local"
           git add state/delivery_audit/ state/world_wars_index.json state/world_wars_capacity.json || true
@@ -195,6 +213,24 @@ jobs:
       - name: Save updated state (prevents duplicate topics)
         if: ${{ (github.event.inputs.dry_run || 'false') != 'true' }}
         run: |
+          # Keep the 8-language manifest in the repo so every language is auditable.
+          python3 - <<'PY3' || true
+          import json, os, shutil
+          src = "/tmp/v20_daily_work/dubbing/dub_manifest.json"
+          if os.path.exists(src):
+              os.makedirs("state/delivery_audit", exist_ok=True)
+              shutil.copy(src, "state/delivery_audit/last_dub_manifest.json")
+              m = json.load(open(src))
+              dubs = {k: v.get("ok") for k, v in (m.get("dubs") or {}).items()}
+              print(f"[SEO-DUB AUDIT] SEO={len(m.get('seo') or {})} "
+                    f"subtitles={len(m.get('subtitles') or {})} dubs_ok={sum(1 for v in dubs.values() if v)}")
+              print(f"[SEO-DUB AUDIT] pushed_localizations={m.get('pushed_localizations')} "
+                    f"pushed_captions={m.get('pushed_captions')}")
+              for k, v in (m.get("dubs") or {}).items():
+                  print(f"  {k}: ok={v.get('ok')} {v.get('fitted_seconds')}s atempo={v.get('atempo')} {v.get('error','')}")
+          else:
+              print("[SEO-DUB AUDIT] no dubbing manifest produced")
+          PY3
           git config user.name "Shorts Autopilot"
           git config user.email "autopilot@historyunsealed.local"
           git add state/

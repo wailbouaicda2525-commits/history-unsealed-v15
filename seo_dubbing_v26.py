@@ -186,13 +186,17 @@ def _llm_json(prompt: str, system: str, groq_key: str = "", gemini_key: str = ""
                 json={"model": os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b"),
                       "messages": [{"role": "system", "content": system},
                                    {"role": "user", "content": prompt}],
-                      "temperature": 0.5, "max_tokens": 4000},
-                timeout=90)
+                      "temperature": 0.5, "max_tokens": 8000},
+                timeout=150)
             if r.status_code < 400:
                 raw = r.json()["choices"][0]["message"]["content"]
                 got = _extract_json_block(raw)
                 if got:
                     return got
+                print(f"[SEO-DUB] Groq returned {len(raw)} chars but no valid JSON "
+                      f"(finish={r.json()['choices'][0].get('finish_reason')})", flush=True)
+            else:
+                print(f"[SEO-DUB] Groq HTTP {r.status_code}: {r.text[:180]}", flush=True)
         except Exception as e:
             print(f"[SEO-DUB] Groq warn: {e}", flush=True)
     gmk = (gemini_key or os.environ.get("GEMINI_API_KEY") or "").strip()
@@ -204,8 +208,8 @@ def _llm_json(prompt: str, system: str, groq_key: str = "", gemini_key: str = ""
                 f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={gmk}",
                 headers={"Content-Type": "application/json"},
                 json={"contents": [{"parts": [{"text": system + "\n\n" + prompt}]}],
-                      "generationConfig": {"temperature": 0.5, "maxOutputTokens": 4000}},
-                timeout=90)
+                      "generationConfig": {"temperature": 0.5, "maxOutputTokens": 8000}},
+                timeout=150)
             if r.status_code < 400:
                 raw = r.json()["candidates"][0]["content"]["parts"][0]["text"]
                 got = _extract_json_block(raw)
@@ -243,10 +247,30 @@ def seo_prompt(title: str, description: str, narration: str, langs: tuple) -> st
 
 
 def translate_all(title: str, description: str, narration: str, langs: tuple = TARGET_LANGS,
-                  groq_key: str = "", gemini_key: str = "") -> dict:
-    """Return {lang: {title, description, tags, narration}} — clipped to the SEO limits."""
-    data = _llm_json(seo_prompt(title, description, narration, langs), SEO_SYSTEM,
-                     groq_key=groq_key, gemini_key=gemini_key) or {}
+                  groq_key: str = "", gemini_key: str = "", batch_size: int = 2) -> dict:
+    """Return {lang: {title, description, tags, narration}} — clipped to the SEO limits.
+
+    Translated in SMALL BATCHES: asking for 8 full narrations in one response truncates the
+    JSON and loses every language. Two languages per call keeps each answer well inside the
+    token budget, and any language still missing gets one individual retry."""
+    data: dict = {}
+    batches = [tuple(langs[i:i + batch_size]) for i in range(0, len(langs), batch_size)]
+    for group in batches:
+        got = _llm_json(seo_prompt(title, description, narration, group), SEO_SYSTEM,
+                        groq_key=groq_key, gemini_key=gemini_key) or {}
+        if isinstance(got, dict):
+            data.update({k: v for k, v in got.items() if k in group})
+        print(f"[SEO] batch {'+'.join(group)} -> {sum(1 for c in group if data.get(c))}/{len(group)}",
+              flush=True)
+    missing = tuple(c for c in langs if not data.get(c))
+    for c in missing:
+        got = _llm_json(seo_prompt(title, description, narration, (c,)), SEO_SYSTEM,
+                        groq_key=groq_key, gemini_key=gemini_key) or {}
+        if isinstance(got, dict) and got.get(c):
+            data[c] = got[c]
+            print(f"[SEO] retry {c} -> ok", flush=True)
+        else:
+            print(f"[SEO] retry {c} -> still missing", flush=True)
     out = {}
     for c in langs:
         row = data.get(c) or {}

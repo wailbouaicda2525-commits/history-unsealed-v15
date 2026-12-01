@@ -64,6 +64,39 @@ def main():
     check("title cap leaves room for #Shorts", sd.TITLE_MAX <= 92)
     check("description cap fits all languages", sd.DESC_MAX <= 400)
     check("tags capped", sd.TAGS_MAX == 12)
+    # batching: 8 languages must never be requested in one truncatable response
+    calls = []
+    real_llm = sd._llm_json
+    def counting_llm(prompt, system, **k):
+        import re as _re
+        codes = _re.findall(r'^  "(\w+)" =', prompt, _re.M)
+        calls.append(tuple(codes))
+        return {c: {"title": f"t {c}", "description": "d", "tags": ["x"],
+                    "narration": f"n {c} 1796"} for c in codes}
+    sd._llm_json = counting_llm
+    try:
+        got = sd.translate_all("T", "D", "N")
+        check("translation runs in small batches", all(len(c) <= 2 for c in calls),
+              str([len(c) for c in calls]))
+        check("4 batches cover all 8 languages", len(calls) == 4 and len(got) == 8,
+              f"{len(calls)} batches, {len(got)} languages")
+        # a failed batch is retried per language
+        calls.clear()
+        def flaky(prompt, system, **k):
+            import re as _re
+            codes = _re.findall(r'^  "(\w+)" =', prompt, _re.M)
+            calls.append(tuple(codes))
+            if len(codes) > 1:
+                return {}
+            return {c: {"title": f"t {c}", "description": "d", "tags": [],
+                        "narration": f"n {c}"} for c in codes}
+        sd._llm_json = flaky
+        got2 = sd.translate_all("T", "D", "N")
+        check("failed batches recovered by per-language retry", len(got2) == 8, str(len(got2)))
+        check("retry calls are single-language",
+              sum(1 for c in calls if len(c) == 1) == 8, str(sum(1 for c in calls if len(c) == 1)))
+    finally:
+        sd._llm_json = real_llm
 
     # ---- translation parsing with a stubbed LLM ----
     stub = {c: {"title": f"T-{c} " + "x" * 120, "description": "D " * 300,
