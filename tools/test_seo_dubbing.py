@@ -81,10 +81,10 @@ def main():
     sd._llm_json = counting_llm
     try:
         got = sd.translate_all("T", "D", "N")
-        check("translation runs in small batches", all(len(c) <= 2 for c in calls),
+        check("translation runs one language per call", all(len(c) == 1 for c in calls),
               str([len(c) for c in calls]))
-        check("4 batches cover all 8 languages", len(calls) == 4 and len(got) == 8,
-              f"{len(calls)} batches, {len(got)} languages")
+        check("8 calls cover all 8 languages", len(calls) == 8 and len(got) == 8,
+              f"{len(calls)} calls, {len(got)} languages")
         # a failed batch is retried per language
         calls.clear()
         def flaky(prompt, system, **k):
@@ -93,13 +93,16 @@ def main():
             calls.append(tuple(codes))
             if len(codes) > 1:
                 return {}
+            if len(calls) <= 8:       # whole first pass fails, retries succeed
+                return {}
             return {c: {"title": f"t {c}", "description": "d", "tags": [],
                         "narration": f"n {c}"} for c in codes}
         sd._llm_json = flaky
         got2 = sd.translate_all("T", "D", "N")
         check("failed batches recovered by per-language retry", len(got2) == 8, str(len(got2)))
-        check("retry calls are single-language",
-              sum(1 for c in calls if len(c) == 1) == 8, str(sum(1 for c in calls if len(c) == 1)))
+        check("every call is single-language", all(len(c) == 1 for c in calls),
+              str(len(calls)))
+        check("8 retries recovered the 8 lost languages", len(calls) == 16, str(len(calls)))
     finally:
         sd._llm_json = real_llm
 
