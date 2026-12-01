@@ -68,17 +68,20 @@ jobs:
             echo "=== docker run ==="
             docker run --name bgutil-provider -d --init \
               -p 127.0.0.1:4416:4416 brainicism/bgutil-ytdlp-pot-provider:latest 2>&1
-            echo "=== wait for provider (up to 80s) ==="
+            echo "=== wait for provider to LISTEN (up to 90s) ==="
             up=0
-            for i in $(seq 1 40); do
-              code=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:4416/ || echo 000)
-              if [ "$code" != "000" ]; then echo "provider HTTP $code after $((i*2))s"; up=1; break; fi
+            for i in $(seq 1 45); do
+              code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 3 http://127.0.0.1:4416/ 2>/dev/null)
+              if [ -n "$code" ] && [ "$code" != "000" ]; then echo "provider HTTP $code after $((i*2))s"; up=1; break; fi
               sleep 2
             done
             echo "provider_up=$up"
+            echo "=== test real token generation (/get_pot) ==="
+            curl -s --max-time 45 -X POST http://127.0.0.1:4416/get_pot \
+              -H 'Content-Type: application/json' -d '{"content_binding":"youtube_test_binding"}' | head -c 500
+            echo ""
             echo "=== docker ps ==="; docker ps -a
-            echo "=== docker logs ==="; docker logs bgutil-provider 2>&1 | tail -30
-            echo "=== yt-dlp plugin detection ==="; yt-dlp --verbose --simulate --skip-download "https://youtu.be/3LcZVcXQDxk" 2>&1 | grep -iE "plugin|pot|bgutil|provider" | head -20 || true
+            echo "=== docker logs (after wait) ==="; docker logs bgutil-provider 2>&1 | tail -40
           } | tee ref_download/provider_log.txt
 
       - name: Download reference video (PO token + several player clients)
