@@ -1,8 +1,8 @@
 {
-  "title": "THE SIEGE OF",
-  "kicker": "DEC 1870",
-  "subject": "/tmp/v20_daily_work/images/arch_03.jpg",
-  "seed": 1870032,
+  "title": "STOPPED IMAGAWA",
+  "kicker": "1548",
+  "subject": "/tmp/v20_daily_work/images/arch_01.jpg",
+  "seed": 1548032,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
