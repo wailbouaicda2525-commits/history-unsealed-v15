@@ -1,10 +1,24 @@
 === docker pull (official image, --init, loopback bind) ===
-5984c3385461: Pull complete
+bd76fb316050: Pull complete
 373f441cdf9d: Pull complete
 2b505a294b4b: Pull complete
 Digest: sha256:d7d34108b76e52c7d3b575fe9e797e4bf41c1b2a08f80c5292eff6f851ce8472
 Status: Downloaded newer image for brainicism/bgutil-ytdlp-pot-provider:latest
 docker.io/brainicism/bgutil-ytdlp-pot-provider:latest
 === docker run ===
-c640b76a88fa8cf5c8170a7ce49596b93a315c2b8029e87b9e50f57a42dabebb
-=== wait for provider to LISTEN (up to 90s) ===
+b4732f32ed1fa1556afc73bb897d1776a4a47b50643a6f02f62b6370db0fed83
+=== wait for provider to LISTEN (up to 120s) ===
+provider HTTP 400 after 4s
+provider_up=1
+=== test real token generation (/get_pot) ===
+{"contentBinding":"youtube_test_binding","poToken":"MmPwacV4qi2QCPAq31JXvNXhTl390CR6yChXBJpOpiA3qDJfLn1xk6fWu6fXUGmq0FFFfWmOPMoDQ5-Lg-U3YmItZD4dFZuaRpgWQ_dcC0r2kHTJwUMOLzNUNbf5xlO5Pw8zkfg=","expiresAt":"2026-12-01T18:50:57.407Z"}
+=== docker ps ===
+CONTAINER ID   IMAGE                                         COMMAND                  CREATED         STATUS         PORTS                      NAMES
+b4732f32ed1f   brainicism/bgutil-ytdlp-pot-provider:latest   "/usr/local/bin/node…"   6 seconds ago   Up 3 seconds   127.0.0.1:4416->4416/tcp   bgutil-provider
+=== docker logs (after wait) ===
+Started POT server (v2.0.2) on address 0.0.0.0:4416
+Using challenge from the homepage (patched)
+Using challenge from the webpage
+Generated IntegrityToken: {"integrityToken":"Gir9kUXpvjQ4qI5XWCCnbV82DA2noMI26wXbvjfeS84SKMOHQFm1FKz2lueTS2/iRp2dT/IllFfYbTG31pDmKjIkoQ==","estimatedTtlSecs":43200,"mintRefreshThreshold":100}
+Generating POT for youtube_test_binding
+poToken: MmPwacV4qi2QCPAq31JXvNXhTl390CR6yChXBJpOpiA3qDJfLn1xk6fWu6fXUGmq0FFFfWmOPMoDQ5-Lg-U3YmItZD4dFZuaRpgWQ_dcC0r2kHTJwUMOLzNUNbf5xlO5Pw8zkfg=
