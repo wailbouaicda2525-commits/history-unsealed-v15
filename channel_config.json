@@ -1,6 +1,6 @@
 {
   "channel_name": "HISTORY UNSEALED",
-  "mode": "daily_archive",
+  "mode": "world_wars",
   "voice": "en-US-ChristopherNeural",
   "voice_rate": "+3%",
   "voice_pitch": "-2Hz",
@@ -31,19 +31,23 @@
     "fetch_missing_visuals": true,
     "fetch_budget_per_chapter": 6
   },
-  "hashtags": "#Shorts #USHistory #HistoryUnsealed #OnThisDay #HistoryDocumentary #AmericanHistory #UntoldHistory",
-  "description_footer": "📚 OFFICIAL ILLUSTRATED COLLECTOR'S BOOKS — AVAILABLE NOW ON AMAZON:\n📘 Book 1 — HISTORY UNSEALED (86 Full-Color Pages • 25 Hidden Turning Points That Rewrote History):\n👉 Amazon Kindle ($8.99 • FREE with Kindle Unlimited): https://www.amazon.com/dp/B0GYB2WDDW\n📕 Book 2 — THE DECLASSIFIED VAULT (86 Full-Color Pages • 25 Secret Cold War, CIA & KGB Operations):\n👉 Full-Color Paperback ($22.99) & Kindle ($8.99 • FREE with Kindle Unlimited): https://www.amazon.com/dp/B0HT8718HT\n👉 Direct Amazon Kindle Edition: https://www.amazon.com/dp/B0H5BZFQQS\n\nEvery day on History Unsealed (@historyUnsealed-Docs), we break open verified archival dossiers to uncover the turning points, mysteries, and forgotten truths that shaped American and world history — using real archival photography and live satellite cartography.\n\nSubscribe for full-length illustrated documentaries every day.",
-  "weekly_title_template": "7 Days That Shook History — Full Weekly Documentary ({week})",
-  "weekly_description_intro": "Every week on History Unsealed, we bring together unforgettable true historical turning points in full 1080p widescreen documentary format.",
-  "weekly_hashtags": "#HistoryUnsealed #HistoryDocumentary #USHistory #FullDocumentary #UntoldHistory",
+  "hashtags": "#Shorts #WarHistory #MilitaryHistory #Battles #WorldHistory #HistoryUnsealed #UntoldHistory",
+  "description_footer": "📚 OFFICIAL ILLUSTRATED COLLECTOR'S BOOKS — AVAILABLE NOW ON AMAZON:\n📘 Book 1 — HISTORY UNSEALED (86 Full-Color Pages • 25 Hidden Turning Points That Rewrote History):\n👉 Amazon Kindle ($8.99 • FREE with Kindle Unlimited): https://www.amazon.com/dp/B0GYB2WDDW\n📕 Book 2 — THE DECLASSIFIED VAULT (86 Full-Color Pages • 25 Secret Cold War, CIA & KGB Operations):\n👉 Full-Color Paperback ($22.99) & Kindle ($8.99 • FREE with Kindle Unlimited): https://www.amazon.com/dp/B0HT8718HT\n👉 Direct Amazon Kindle Edition: https://www.amazon.com/dp/B0H5BZFQQS\n\nEvery day on History Unsealed (@historyUnsealed-Docs) we open the files on the wars that shaped the world — from Kadesh and Cannae to Stalingrad, Adwa, Sekigahara and the Falklands. Real archival photography, verified sources and live satellite cartography of the actual battlefield.\n\nBattles, sieges, campaigns and naval actions from every continent and every era. New Short every 4 hours.",
+  "weekly_title_template": "7 Battles That Changed the World — Weekly War History ({week})",
+  "weekly_description_intro": "Every week on History Unsealed we bring together the battles, sieges and campaigns that redrew the map — from every continent and every era of world history.",
+  "weekly_hashtags": "#WarHistory #MilitaryHistory #Battles #WorldHistory #HistoryUnsealed",
   "weekly_tags": [
-    "history unsealed",
-    "us history documentary",
-    "full history documentary",
-    "on this day in history",
-    "american history",
-    "historical mysteries",
-    "world history documentary"
+    "war history",
+    "military history",
+    "battles",
+    "world history",
+    "battle documentary",
+    "ancient battles",
+    "world war 2",
+    "world war 1",
+    "naval battles",
+    "sieges",
+    "history unsealed"
   ],
   "publishing": {
     "mode": "shorts_only",
@@ -111,5 +115,15 @@
       "docs/design_reference/thumbnail_style_ref.png",
       "docs/design_reference/poster_style_ref_red.png"
     ]
+  },
+  "niche": {
+    "owner_decision_utc": "2026-12-01",
+    "this_channel": "HISTORY UNSEALED — EVERY WAR IN WORLD HISTORY: battles, sieges, campaigns and naval actions across every continent and every era, antiquity to the modern day.",
+    "other_channel": "BEHIND THE CURTAIN — ordinary everyday life across the Soviet Union and the Eastern Bloc, 1945–1991.",
+    "separation": "Hard-filtered: world_wars_scout.belongs_to_other_channel() rejects civilian-life and espionage-only dossiers, so the two channels never overlap.",
+    "scout_module": "world_wars_scout.py",
+    "curated_wars": 104,
+    "live_wikipedia_categories": 50,
+    "diversity": "Era + continent rotation so the feed never runs the same war or region twice in a row."
   }
 }
