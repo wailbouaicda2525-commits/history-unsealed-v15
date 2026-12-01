@@ -206,5 +206,15 @@
       "ja": "Japanese"
     },
     "capacity_report": "state/world_wars_capacity.json"
+  },
+  "content_language": "en",
+  "english_only": true,
+  "localizations_enabled": false,
+  "language_policy": {
+    "content": "English only — narration, on-screen captions, poster copy, title, description, tags",
+    "voice_must_start_with": "en-",
+    "discovery_languages": "11 foreign Wikipedias are a SEARCH technique only; every hit is resolved to its English article via langlinks",
+    "metadata_localizations": "disabled (owner: English content is what matters)",
+    "enforced_by": "english_only.py — hard gate in scriptwriter_v20, run_daily_v20, uploader_v15, publisher_facebook_v21, world_wars_infinite"
   }
 }

@@ -492,7 +492,13 @@ def write_script_v20(ev, target_mode="short"):
         last_dot = max(clipped.rfind("."), clipped.rfind("!"), clipped.rfind("?"))
         out["narration"] = clipped[:last_dot + 1] if last_dot > 650 else (clipped.rstrip(",;:") + ".")
     out["source"] = src
-    print(f"[SCRIPT-V20] Generated via {src} | words={len(out['narration'].split())} | title={out['title']}")
+    # HARD GATE — the channel publishes ENGLISH content only. Discovery may read foreign
+    # Wikipedias, but nothing non-English may reach narration, captions or poster copy.
+    from english_only import assert_english_script
+    assert_english_script(out)
+    out["language"] = "en"
+    print(f"[SCRIPT-V20] Generated via {src} | words={len(out['narration'].split())} | "
+          f"title={out['title']} | language=en (verified)")
     return out
 
 

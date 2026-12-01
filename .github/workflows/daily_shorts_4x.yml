@@ -86,6 +86,11 @@ jobs:
       - name: Print official platform measurements
         run: python3 platform_specs.py
 
+      - name: Verify ENGLISH-ONLY content policy
+        run: |
+          python3 english_only.py
+          python3 tools/test_english_only.py
+
       - name: Measure world-war supply endurance (20+ year target)
         run: python3 world_wars_infinite.py
 

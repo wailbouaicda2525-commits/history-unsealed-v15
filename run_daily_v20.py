@@ -61,6 +61,11 @@ def main():
     # 🔥 V20: Scout 5 VERIFIED REAL MOVING VIDEO CLIPS (Internet Archive + Wikimedia/NASA + Pixabay HD/4K!)
     video_clips = scout_real_videos_v20(ev, script, work_dir=work_dir, vertical=True, target_clips=5, dur_sec=7.5)
 
+    # ENGLISH-ONLY: the spoken track must be an English voice reading English text.
+    from english_only import assert_english, assert_english_voice
+    assert_english(script["narration"], "narration")
+    assert_english_voice(cfg["voice"])
+
     voice_mp3 = os.path.join(work_dir, "voice_v20.mp3")
     audio_m4a = os.path.join(work_dir, "audio_v20.m4a")
     voice_dur, words = synthesize_voice_v15(
@@ -135,7 +140,12 @@ def main():
         f"{'Source Archive: ' + ev['wiki_url'] + chr(10) if ev.get('wiki_url') else ''}"
         f"{cfg['hashtags']}"
     )
-    tags = list(dict.fromkeys([t.strip() for t in (script.get("tags", []) + ["history", "us history", "shorts", "documentary"]) if t.strip()]))
+    tags = list(dict.fromkeys([t.strip() for t in (script.get("tags", []) + ["history", "war history", "military history", "shorts", "documentary"]) if t.strip()]))
+
+    # ENGLISH-ONLY metadata gate, applied before either platform is touched.
+    from english_only import assert_english_metadata
+    assert_english_metadata(yt_title, yt_desc, tags)
+    print("[ENGLISH ONLY] narration, captions, title, description and tags verified: en", flush=True)
 
     if dry:
         print(f"[DRY RUN] Skipping uploads. Title={yt_title}")
