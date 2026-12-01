@@ -86,6 +86,9 @@ jobs:
       - name: Print official platform measurements
         run: python3 platform_specs.py
 
+      - name: Measure world-war supply endurance (20+ year target)
+        run: python3 world_wars_infinite.py
+
       - name: Produce & Publish SHORT (YouTube Shorts + Facebook Reels)
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
@@ -130,6 +133,17 @@ jobs:
           cp /tmp/v20_daily_work/delivery_report.json state/delivery_audit/last_delivery_report.json 2>/dev/null || true
           cp /tmp/v20_daily_work/poster_manifest.json state/delivery_audit/last_poster_manifest.json 2>/dev/null || true
           # The discovered-war index COMPOUNDS every run: the topic supply is unbounded.
+          python3 - <<'PY2' || true
+          import json, os
+          p = "state/world_wars_capacity.json"
+          if os.path.exists(p):
+              r = json.load(open(p))
+              print(f"[ENDURANCE] tier1 {r['tier1_distinct_battles']:,} distinct battles "
+                    f"= {r['tier1_years']} years at {r['videos_per_day']}/day "
+                    f"| 20-year target {'MET' if r['meets_target'] else 'NOT MET'}")
+              print(f"[ENDURANCE] with reserve angles: {r['estimated_usable_episodes']:,} "
+                    f"episodes = {r['years_of_supply']} years | languages {r['languages']}")
+          PY2
           python3 - <<'PY' || true
           import json, os
           p = "state/world_wars_index.json"
@@ -151,7 +165,7 @@ jobs:
           PY
           git config user.name "Shorts Autopilot"
           git config user.email "autopilot@historyunsealed.local"
-          git add state/delivery_audit/ state/world_wars_index.json || true
+          git add state/delivery_audit/ state/world_wars_index.json state/world_wars_capacity.json || true
           if ! git diff --staged --quiet; then
             git commit -m "chore(audit): delivery measurements + war index for run ${{ github.run_number }} [skip ci]"
             git pull --rebase origin main || true

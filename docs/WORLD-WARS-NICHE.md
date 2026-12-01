@@ -97,3 +97,61 @@ Shorts only, long-form disabled, one video every 4 hours, native 9:16 thumbnails
 .venv/bin/python world_wars_infinite.py       # live reachable-pool counts
 .venv/bin/python tools/test_shorts_only.py      # 55 checks, official measurements
 ```
+
+## Unbounded supply — the 20+ year guarantee
+
+Owner requirement: **keep publishing forever, well past 20 years.** Six videos a day
+(`0 */4 * * *`) means 2,190 episodes a year, 43,800 for twenty years.
+
+Measured live against the Wikipedia APIs on 2026-12-01:
+
+| Source | Measured pages |
+|---|---|
+| 17 English title families (battle, war, operation, attack, campaign, siege, defense, front, incident, invasion, expedition, rebellion, raid, offensive, uprising, revolt, conquest) | **73,629** |
+| 11 foreign-language Wikipedias (ar, fr, de, es, it, pl, ru, tr, fa, zh, ja) | **40,089** |
+| **Gross** | **113,718** |
+
+Pessimistic planning discounts (every one understates the pool):
+
+* cross-family overlap `0.72` — a page matching several families counts once
+* cross-language novelty `0.32` — only foreign hits whose English article we did not already have
+* quality/safety gate `0.7` — summary length, image present, war gate, Behind-The-Curtain separation
+
+| Tier | Episodes | Years at 6/day |
+|---|---|---|
+| **Tier 1 — one episode per distinct battle** | **46,087** | **21.0** |
+| Tier 2 — reserve angles (4 per battle, unlocked only if Tier 1 drains) | 184,348 | — |
+| **Total** | **230,435** | **105.2** |
+
+Tier 1 alone clears the twenty-year requirement **without ever repeating a battle**, and it
+does not count the recursive category crawl at all.
+
+### Why it can never terminate
+
+1. The category frontier expands by itself (11 roots → 199 queued after a few runs, growing every run).
+2. Wikipedia adds new military-history articles continuously (~2/day estimated).
+3. Cross-language discovery reaches battles the English title families never surface; hits are mapped to their English articles through `langlinks`, so the script/visual pipeline is unchanged.
+4. The reserve-angle ladder (commanders_decision, decisive_terrain_or_weapon, one_soldiers_story, aftermath_and_cost) turns every covered battle into further *distinct* episodes, tracked per angle so nothing repeats.
+5. `state/world_wars_index.json` compounds every run and is committed, so the used-topic memory survives forever.
+
+### Six generators
+
+| # | Generator | Never runs dry because |
+|---|---|---|
+| A | Recursive category crawl | discovers its own subcategories |
+| B | Title-family sweep (39 families) | uniform random offset inside the full result set |
+| C | Era × region search (29 × 43) | forces worldwide coverage |
+| D | Random page sampler | keeps only battle-category pages |
+| E | Cross-language discovery (11 languages) | new language = new pool |
+| F | Reserve-angle ladder | untold angles of covered battles |
+
+Verify:
+
+```bash
+.venv/bin/python world_wars_infinite.py            # live measurement + projection
+.venv/bin/python world_wars_infinite.py --offline  # measured constants, no network
+.venv/bin/python tools/test_world_wars_niche.py    # 85 offline checks
+.venv/bin/python tools/make_system_diagram.py      # Arabic system infographic
+```
+
+The workflow prints `[ENDURANCE]` every run and commits `state/world_wars_capacity.json`.
