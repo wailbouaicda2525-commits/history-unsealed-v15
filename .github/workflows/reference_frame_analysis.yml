@@ -1,0 +1,113 @@
+name: "Reference frame analysis — capture every 5s (contact sheets + timestamps)"
+
+# Owner request: run the frame extraction on a GitHub runner (full internet, unlike the
+# sandbox), download the reference video, capture a frame every N seconds, build labeled
+# contact sheets, and publish them as an artifact for review. Manual dispatch only — this
+# never touches the daily publishing pipeline.
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_url:
+        description: 'Reference video URL (YouTube)'
+        required: true
+        default: 'https://youtu.be/3LcZVcXQDxk'
+      interval:
+        description: 'Capture interval in seconds'
+        required: true
+        default: '5'
+      max_height:
+        description: 'Max download height (480/720 plenty for style analysis)'
+        required: true
+        default: '720'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reference-frame-analysis
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install -U yt-dlp imageio-ffmpeg numpy opencv-python-headless pillow
+
+      - name: Download reference video (try several player clients)
+        id: dl
+        run: |
+          mkdir -p ref_download
+          URL="${{ github.event.inputs.video_url }}"
+          H="${{ github.event.inputs.max_height }}"
+          FFLOC=$(python -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())")
+          echo "ffmpeg: $FFLOC"
+          ok=0
+          for CLIENT in tv web_safari android ios web; do
+            echo "::group::yt-dlp player_client=$CLIENT"
+            if yt-dlp --no-playlist --ffmpeg-location "$FFLOC" \
+                 -f "b[height<=$H]/bv*[height<=$H]+ba/b" --merge-output-format mp4 \
+                 --extractor-args "youtube:player_client=$CLIENT" \
+                 --retries 3 --fragment-retries 3 --socket-timeout 30 \
+                 --write-info-json --no-write-comments \
+                 -o "ref_download/reference.%(ext)s" "$URL"; then
+              ok=1; echo "::endgroup::"; echo "Downloaded with client=$CLIENT"; break
+            fi
+            echo "::endgroup::"
+          done
+          if [ "$ok" != "1" ]; then
+            echo "::error::YouTube download failed on the runner (likely bot detection). Upload the file to Google Drive or attach it in chat instead."
+            exit 1
+          fi
+          ls -la ref_download
+          echo "video=$(ls ref_download/reference.mp4 ref_download/reference.mkv ref_download/reference.webm 2>/dev/null | head -1)" >> "$GITHUB_OUTPUT"
+
+      - name: Extract frames every N seconds + build contact sheets
+        run: |
+          VID="${{ steps.dl.outputs.video }}"
+          echo "Analyzing: $VID"
+          python tools/analyze_reference.py "$VID" "${{ github.event.inputs.interval }}" ref_analysis
+          # copy video metadata alongside the analysis
+          cp ref_download/reference.info.json ref_analysis/video_info.json 2>/dev/null || true
+
+      - name: Job summary
+        if: always()
+        run: |
+          {
+            echo "## Reference frame analysis"
+            echo "- URL: ${{ github.event.inputs.video_url }}"
+            echo "- Interval: every ${{ github.event.inputs.interval }}s"
+            echo ""
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ -f ref_analysis/summary.md ]; then
+            cat ref_analysis/summary.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "_Analysis did not complete — see the download step log._" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload analysis artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reference-frames
+          path: |
+            ref_analysis/sheets/
+            ref_analysis/frames/
+            ref_analysis/stats.json
+            ref_analysis/summary.md
+            ref_analysis/probe.txt
+            ref_analysis/video_info.json
+          retention-days: 14
+          if-no-files-found: warn
