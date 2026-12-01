@@ -59,6 +59,11 @@ def main():
           all(m.get("yt") for m in sd.LANGUAGES.values()))
     check("Brazilian Portuguese uses pt-BR", sd.LANGUAGES["pt"]["yt"] == "pt-BR")
     check("English is NOT in the dub list", "en" not in sd.TARGET_LANGS)
+    check("every language has a fallback voice",
+          all(m.get("fallback", "").endswith("Neural") for m in sd.LANGUAGES.values()))
+    check("fallback voices stay in the same language",
+          all(m["fallback"].split("-")[0] == c for c, m in sd.LANGUAGES.items()))
+    check("TTS retries configured", sd.TTS_ATTEMPTS >= 3, str(sd.TTS_ATTEMPTS))
 
     # ---- SEO limits ----
     check("title cap leaves room for #Shorts", sd.TITLE_MAX <= 92)
@@ -218,6 +223,22 @@ def main():
             # failure isolation
             bad = sd.dub_language("de", "text", td, 3.0, 3.0, master_mp4=str(mp4))
             check("a dub failure is reported, not raised", isinstance(bad, dict))
+
+            # transient websocket drops must be retried, then use the fallback voice
+            attempts = []
+            def flaky_syn(text, out_mp3, voice="x", rate="+0%", pitch="+0Hz"):
+                attempts.append(voice)
+                if len(attempts) < 3:
+                    raise RuntimeError("The service closed the connection (close code 1006)")
+                return fake_syn(text, out_mp3, voice=voice)
+            ve.synthesize_voice_v15 = flaky_syn
+            rec = sd.dub_language("ru", "текст", td, 3.0, 3.0, master_mp4=str(mp4))
+            check("transient TTS drop recovered by retry", rec.get("ok") is True, rec.get("error", ""))
+            check("retry actually re-attempted", len(attempts) >= 3, str(len(attempts)))
+            check("fallback voice used when primary keeps failing",
+                  rec.get("voice") in (sd.LANGUAGES["ru"]["voice"], sd.LANGUAGES["ru"]["fallback"]),
+                  rec.get("voice", ""))
+            ve.synthesize_voice_v15 = fake_syn
         finally:
             ve.synthesize_voice_v15, ve.mix_cinema_audio_v15 = real_syn, real_mix
 

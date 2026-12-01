@@ -51,14 +51,14 @@ FFPROBE = os.environ.get("FFPROBE_BIN", "ffprobe")
 # channel_config.json -> seo_dubbing.languages (voices follow automatically).
 # ------------------------------------------------------------------------------------
 LANGUAGES = {
-    "es": {"name": "Spanish",    "native": "Español",   "voice": "es-ES-AlvaroNeural",      "yt": "es"},
-    "pt": {"name": "Portuguese", "native": "Português", "voice": "pt-BR-AntonioNeural",     "yt": "pt-BR"},
-    "fr": {"name": "French",     "native": "Français",  "voice": "fr-FR-HenriNeural",       "yt": "fr"},
-    "de": {"name": "German",     "native": "Deutsch",   "voice": "de-DE-ConradNeural",      "yt": "de"},
-    "ar": {"name": "Arabic",     "native": "العربية",   "voice": "ar-SA-HamedNeural",       "yt": "ar"},
-    "ru": {"name": "Russian",    "native": "Русский",   "voice": "ru-RU-DmitryNeural",      "yt": "ru"},
-    "hi": {"name": "Hindi",      "native": "हिन्दी",      "voice": "hi-IN-MadhurNeural",      "yt": "hi"},
-    "id": {"name": "Indonesian", "native": "Indonesia", "voice": "id-ID-ArdiNeural",        "yt": "id"},
+    "es": {"name": "Spanish",    "native": "Español",   "voice": "es-ES-AlvaroNeural",      "fallback": "es-MX-JorgeNeural",   "yt": "es"},
+    "pt": {"name": "Portuguese", "native": "Português", "voice": "pt-BR-AntonioNeural",     "fallback": "pt-PT-DuarteNeural",  "yt": "pt-BR"},
+    "fr": {"name": "French",     "native": "Français",  "voice": "fr-FR-HenriNeural",       "fallback": "fr-CA-ThierryNeural", "yt": "fr"},
+    "de": {"name": "German",     "native": "Deutsch",   "voice": "de-DE-ConradNeural",      "fallback": "de-AT-JonasNeural",   "yt": "de"},
+    "ar": {"name": "Arabic",     "native": "العربية",   "voice": "ar-SA-HamedNeural",       "fallback": "ar-EG-ShakirNeural",  "yt": "ar"},
+    "ru": {"name": "Russian",    "native": "Русский",   "voice": "ru-RU-DmitryNeural",      "fallback": "ru-RU-SvetlanaNeural","yt": "ru"},
+    "hi": {"name": "Hindi",      "native": "हिन्दी",      "voice": "hi-IN-MadhurNeural",      "fallback": "hi-IN-SwaraNeural",   "yt": "hi"},
+    "id": {"name": "Indonesian", "native": "Indonesia", "voice": "id-ID-ArdiNeural",        "fallback": "id-ID-GadisNeural",   "yt": "id"},
 }
 TARGET_LANGS = tuple(LANGUAGES)          # 8 languages
 ORIGINAL_LANGUAGE = "en"
@@ -67,6 +67,7 @@ TITLE_MAX = 92          # leaves room for " #Shorts" inside YouTube's 100-char l
 DESC_MAX = 380
 TAGS_MAX = 12
 ATEMPO_MIN, ATEMPO_MAX = 0.80, 1.25      # never warp a dub more than this
+TTS_ATTEMPTS = 4                         # retries + a fallback voice per language
 
 
 # ------------------------------------------------------------------ small utilities
@@ -307,8 +308,28 @@ def dub_language(lang: str, narration: str, work_dir: str | Path, english_voice_
     out = {"language": lang, "youtube_language": meta["yt"], "name": meta["name"],
            "voice": meta["voice"], "ok": False}
     try:
-        _, words = synthesize_voice_v15(narration, str(raw_mp3), voice=meta["voice"],
-                                        rate="+2%", pitch="-2Hz")
+        # edge-tts occasionally drops the websocket (close code 1006). Retry with backoff,
+        # then fall back to a second neural voice for the same language.
+        import time as _time
+        voices = [meta["voice"]] + ([meta["fallback"]] if meta.get("fallback") else [])
+        last_err = None
+        for attempt in range(TTS_ATTEMPTS):
+            voice = voices[attempt % len(voices)]
+            try:
+                _, words = synthesize_voice_v15(narration, str(raw_mp3), voice=voice,
+                                                rate="+2%", pitch="-2Hz")
+                if _probe_duration(raw_mp3) > 0.5:
+                    out["voice"] = voice
+                    out["tts_attempts"] = attempt + 1
+                    break
+                last_err = "empty audio"
+            except Exception as e:
+                last_err = str(e)[:160]
+                print(f"[DUB {lang}] attempt {attempt + 1}/{TTS_ATTEMPTS} ({voice}) failed: "
+                      f"{last_err}", flush=True)
+            _time.sleep(min(8, 2 ** attempt))
+        else:
+            raise RuntimeError(f"all {TTS_ATTEMPTS} TTS attempts failed: {last_err}")
         src = _probe_duration(raw_mp3)
         factor = atempo_for(src, max(0.5, english_voice_dur))
         subprocess.run([FFMPEG, "-y", "-v", "error", "-i", str(raw_mp3),
