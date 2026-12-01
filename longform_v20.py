@@ -899,6 +899,16 @@ def _render_chapter_v20_job(job):
 
 def main():
     cfg = json.load(open("channel_config.json"))
+    # OWNER POLICY (2026-12-01): LONG-FORM IS CANCELLED. History Unsealed publishes
+    # SHORTS ONLY (YouTube Shorts + Facebook Reels, each at its official dimensions).
+    # This hard gate keeps the long-form renderer dead even if an old scheduler,
+    # workflow_dispatch or cron-job.org job still fires it.
+    if not cfg.get("youtube_policy", {}).get("longform_enabled", False):
+        print("[LONG-FORM DISABLED] Owner cancelled long-form on 2026-12-01. "
+              "Shorts-only policy is active: run run_daily_v20.py (YouTube Shorts + Facebook Reels). "
+              "Set youtube_policy.longform_enabled=true in channel_config.json to revive this path.",
+              flush=True)
+        return
     ap = argparse.ArgumentParser()
     ap.add_argument("--topic", default="", help="Optional specific topic override")
     ap.add_argument("--chapters", type=int, default=0, help="0 = auto-adaptive (5-19 chapters -> 10-50 min; thin topics stay short, deep topics go long)")

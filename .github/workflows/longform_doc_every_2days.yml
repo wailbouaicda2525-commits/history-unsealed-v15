@@ -1,11 +1,15 @@
-name: History Unsealed — Daily CASE-BOARD Documentary (10–50 min • 19:00 ET)
+name: History Unsealed — LONG-FORM (DISABLED — owner cancelled 2026-12-01)
 
+# ─────────────────────────────────────────────────────────────────────────────
+# OWNER POLICY 2026-12-01: LONG-FORM IS CANCELLED. History Unsealed publishes
+# SHORTS ONLY — YouTube Shorts + Facebook Reels, each at its official dimensions.
+# The daily schedule is REMOVED. This file is kept only as a manual QA harness;
+# longform_v20.py ALSO self-blocks unless youtube_policy.longform_enabled=true.
+# The live pipeline is .github/workflows/daily_shorts_4x.yml.
+# ─────────────────────────────────────────────────────────────────────────────
 on:
-  schedule:
-    # DAILY 12:30 UTC start (≈7:30 AM ET). Render budget ≤5.5h keeps the master ready
-    # hours before the FIXED 19:00 US Eastern native YouTube publishAt (23:00/00:00 UTC).
-    # Topic is picked RANDOMLY among never-covered subjects; duplicate protection stays ON.
-    - cron: '30 12 * * *'
+  # schedule:
+  #   - cron: '30 12 * * *'   # DISABLED — long-form cancelled by the owner
   workflow_dispatch:
     inputs:
       topic:
@@ -34,6 +38,7 @@ concurrency:
 
 jobs:
   publish-v21-case-board-documentary:
+    if: ${{ github.event.inputs.dry_run == 'true' }}   # manual QA only, never publishes
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:

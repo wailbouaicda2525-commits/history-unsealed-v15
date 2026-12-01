@@ -17,17 +17,19 @@ from video_scout_v20 import scout_real_videos_v20
 from voice_engine_v15 import synthesize_voice_v15, mix_cinema_audio_v15
 from renderer_v20_cinema import render_v20_cinema, pick_best_thumb_photos, generate_v21_shorts_thumbnail
 from uploader_v15 import upload_video_to_youtube, send_telegram
+from platform_specs import PUBLISH_PLATFORMS, POSTER_PLATFORMS, spec, clamp_duration
+from shorts_delivery import build_platform_masters, build_platform_posters, verify_delivery
+from poster_ai import subject_path
 
 
 def main():
     cfg = json.load(open("channel_config.json", encoding="utf-8"))
-    # OWNER POLICY (2026-12-01): YouTube publishes LONG-FORM ONLY (daily 10–50 min case-board
-    # documentary at 19:00 ET). The Shorts factory stays parked even if an external scheduler
-    # (cron-job.org) still dispatches it, unless the owner explicitly overrides.
-    if cfg.get("youtube_policy", {}).get("longform_only", False) and os.environ.get("FORCE_SHORT_OVERRIDE", "0") != "1":
-        print("[LONGFORM-ONLY POLICY] YouTube Shorts are parked for History Unsealed. "
-              "The daily 19:00 ET case-board documentary is the only YouTube publication. "
-              "Set FORCE_SHORT_OVERRIDE=1 to override manually.", flush=True)
+    # OWNER POLICY (2026-12-01): LONG-FORM CANCELLED — SHORTS ONLY, on YouTube Shorts AND
+    # Facebook Reels, each delivered at its own official dimensions (platform_specs.py).
+    # The Shorts factory is the DEFAULT path now; it only stops if the owner turns it off.
+    if not cfg.get("youtube_policy", {}).get("shorts_only", True):
+        print("[SHORTS DISABLED] youtube_policy.shorts_only is false in channel_config.json. "
+              "Nothing to publish.", flush=True)
         return
     ap = argparse.ArgumentParser()
     ap.add_argument("--month", type=int, default=0)
@@ -67,7 +69,10 @@ def main():
     )
 
     speech_off = 0.45
-    total_dur = min(59.0, round(speech_off + voice_dur + 4.55, 2))
+    # Runtime is bounded by the TIGHTEST official ceiling among the publish platforms
+    # (Facebook Reels 90 s vs YouTube Shorts 180 s), so one master is legal everywhere.
+    ceiling = min(spec(p).max_seconds for p in PUBLISH_PLATFORMS)
+    total_dur = min(ceiling - 1.0, round(speech_off + voice_dur + 4.55, 2))
     b = [0.0, 0.22, 0.44, 0.64, 0.82, 1.0]
     sfx_plan = [
         (0.10, "braaam", 0.46, 0.50),
@@ -96,21 +101,27 @@ def main():
         show_outro=True, show_midroll_ad=True,
     )
 
-    # 🔥 V21: Generate 9:16 & 3:5 CENTER-SAFE Shorts Viral Miniature (never cropped on Shorts tab + full 16:9!)
-    t_hero, t_sec = pick_best_thumb_photos(ev.get("images", []))
-    short_thumb = os.path.join(work_dir, "short_v21_thumb_1280x720.jpg")
-    if t_hero:
-        generate_v21_shorts_thumbnail(
-            t_hero, t_sec, cfg["channel_name"],
-            script.get("thumb_white", script["hook_top"]),
-            script.get("thumb_red", str(ev["year"])),
-            script.get("thumb_stamp", "CIA ARCHIVE" if cfg["mode"] == "behind_the_curtain" else "UNSEALED"),
-            short_thumb,
-            center_pill=script.get("thumb_pill") or str(ev["year"]),
-            teaser=script.get("hook_teaser") or script.get("hook_sub"),
-        )
-    else:
-        short_thumb = None
+    # 🎨 CONTINUOUS-VALUE POSTER ENGINE (+ AI hero subject) — one poster per official
+    # platform size. No templates: structure, name position, alignment, stripe, hue,
+    # zoom, frame, letter size and decorations are all drawn from continuous ranges.
+    t_hero, _t_sec = pick_best_thumb_photos(ev.get("images", []))
+    hero_subject = subject_path(
+        script["title"], work_dir, era=str(ev.get("year", "")), location=ev.get("location", ""),
+        archival_photo=t_hero, use_ai=cfg.get("poster_engine", {}).get("ai_subject", True),
+    )
+    posters = build_platform_posters(
+        script.get("thumb_white") or script["title"],
+        kicker=script.get("thumb_pill") or str(ev["year"]),
+        subject=hero_subject, work_dir=work_dir,
+        seed=ev["year"] * 1000 + ev["day"] * 31 + now.day,
+        platforms=POSTER_PLATFORMS,
+    )
+
+    # 📐 PER-PLATFORM VIDEO MASTERS — official resolution, fps, codec and duration ceiling.
+    masters = build_platform_masters(args.out_mp4, work_dir, platforms=PUBLISH_PLATFORMS)
+    delivery = verify_delivery(masters, posters)
+    json.dump(delivery, open(os.path.join(work_dir, "delivery_report.json"), "w"), indent=2)
+    print(f"[DELIVERY] official-spec check: {'PASS' if delivery['ok'] else 'FAIL'}", flush=True)
 
     yt_title = f"{script['title']} #Shorts"
     if len(yt_title) > 100:
@@ -127,13 +138,34 @@ def main():
     tags = list(dict.fromkeys([t.strip() for t in (script.get("tags", []) + ["history", "us history", "shorts", "documentary"]) if t.strip()]))
 
     if dry:
-        print(f"[DRY RUN V20] Skipping YouTube upload. Title={yt_title}")
-        print(f"[DRY RUN V20] Real Video Sources: {[c['source'] for c in video_clips]}")
-        print(f"[DRY RUN V20] Output MP4={args.out_mp4} | Thumb={short_thumb} | QA={args.qa_out}")
+        print(f"[DRY RUN] Skipping uploads. Title={yt_title}")
+        print(f"[DRY RUN] Real Video Sources: {[c['source'] for c in video_clips]}")
+        print(f"[DRY RUN] Masters: {masters}")
+        print(f"[DRY RUN] Posters: {posters}")
+        print(f"[DRY RUN] Official-spec check: {'PASS' if delivery['ok'] else 'FAIL'} | QA={args.qa_out}")
         return
 
-    vid = upload_video_to_youtube(args.out_mp4, yt_title, yt_desc, tags, privacy=privacy, thumbnail_path=short_thumb)
-    print("[FACEBOOK ISOLATED] This YouTube job never cross-posts; Facebook uses its dedicated Reels warm-up.", flush=True)
+    # ---- YOUTUBE SHORTS (1080x1920, <=180 s, 1280x720 custom thumbnail) ----
+    vid = upload_video_to_youtube(
+        masters["youtube_shorts"], yt_title, yt_desc, tags, privacy=privacy,
+        thumbnail_path=posters.get("youtube_thumbnail"),
+    )
+
+    # ---- FACEBOOK REELS (1080x1920, <=90 s, native 9:16 cover) ----
+    fb_id = None
+    if "facebook_reels" in masters:
+        try:
+            from publisher_facebook_v21 import upload_fb_reel, fb_is_configured
+            if fb_is_configured():
+                fb_desc = (f"{script['title']}\n{ev['display_date']} • {ev['location']}\n\n"
+                           f"{spec('facebook_reels').hashtags}")
+                fb_id = upload_fb_reel(masters["facebook_reels"], script["title"], fb_desc,
+                                       thumb_path=posters.get("facebook_reels"))
+                print(f"[FACEBOOK REELS] published id={fb_id}", flush=True)
+            else:
+                print("[FACEBOOK REELS] skipped — FB_PAGE_ID / FB_PAGE_ACCESS_TOKEN not set.", flush=True)
+        except Exception as e:
+            print(f"[FACEBOOK REELS] upload failed (YouTube publish is unaffected): {e}", flush=True)
     os.makedirs("state", exist_ok=True)
     hp = "state/history_log.json"
     hist = json.load(open(hp)) if os.path.exists(hp) else []
@@ -142,17 +174,22 @@ def main():
         "date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "title": script["title"],
         "video_id": vid,
+        "facebook_reel_id": fb_id,
+        "platforms": list(masters.keys()),
+        "format": "shorts_only",
     })
     json.dump(hist[-5000:], open(hp, "w"), indent=2)
 
     yt_url = f"https://youtube.com/shorts/{vid}"
     send_telegram(
-        f"🔥 <b>{cfg['channel_name']} — V20.5 CINEMA SHORT LIVE!</b>\n"
+        f"🔥 <b>{cfg['channel_name']} — SHORT LIVE (Shorts-only policy)!</b>\n"
         f"🎬 <b>{script['title']}</b>\n"
+        f"📐 YouTube Shorts 1080×1920 ≤180s • Facebook Reels 1080×1920 ≤90s\n"
         f"🎥 Story-Locked Videos: {len(video_clips)} ({', '.join(set(c['source'] for c in video_clips))})\n"
         f"📍 {ev['display_date']} • {ev['location']}\n"
         f"🧠 Script: {script.get('source', 'v20.5')}\n"
-        f"🔗 {yt_url}"
+        f"🔗 {yt_url}\n"
+        f"{'📘 Facebook Reel: ' + str(fb_id) if fb_id else '📘 Facebook Reel: not published'}"
     )
 
 

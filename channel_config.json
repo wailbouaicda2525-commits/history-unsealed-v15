@@ -4,17 +4,30 @@
   "voice": "en-US-ChristopherNeural",
   "voice_rate": "+3%",
   "voice_pitch": "-2Hz",
-  "design_system": "HAMADA CASE BOARD 2025 — Behance gallery 229543797 (owner-approved montage)",
+  "design_system": "CONTINUOUS-VALUE POSTER ENGINE 2026 — lime-grunge <-> red-cinematic mood axis (owner-approved)",
   "youtube_policy": {
-    "longform_only": true,
+    "shorts_only": true,
+    "longform_enabled": false,
     "daily_publish_et": "19:00",
-    "runtime_minutes": { "min": 10, "max": 50 },
+    "shorts_per_day": 4,
     "random_topic_selection": true,
     "topic_duplicate_protection": true
   },
   "visual_director": {
-    "beat_seconds": { "min": 10, "target": 12, "max": 15 },
-    "entities": ["PERSON", "PLACE", "WEAPON", "DOCUMENT", "DATE", "ORGANIZATION", "NUMBER"],
+    "beat_seconds": {
+      "min": 10,
+      "target": 12,
+      "max": 15
+    },
+    "entities": [
+      "PERSON",
+      "PLACE",
+      "WEAPON",
+      "DOCUMENT",
+      "DATE",
+      "ORGANIZATION",
+      "NUMBER"
+    ],
     "fetch_missing_visuals": true,
     "fetch_budget_per_chapter": 6
   },
@@ -31,5 +44,72 @@
     "american history",
     "historical mysteries",
     "world history documentary"
-  ]
+  ],
+  "publishing": {
+    "mode": "shorts_only",
+    "owner_decision_utc": "2026-12-01",
+    "owner_note": "Long-form CANCELLED. Shorts only, published to YouTube AND Facebook, each at its own official dimensions.",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "poster_platforms": [
+      "youtube_shorts",
+      "youtube_thumbnail",
+      "facebook_reels",
+      "facebook_feed"
+    ],
+    "specs_module": "platform_specs.py",
+    "platform_specs": {
+      "youtube_shorts": {
+        "video": "1080x1920",
+        "aspect": "9:16",
+        "max_seconds": 180,
+        "target_seconds": 58,
+        "fps": 30,
+        "cover": "1080x1920",
+        "thumbnail": "1280x720",
+        "thumbnail_max_mb": 2,
+        "safe_core": "900x1350"
+      },
+      "facebook_reels": {
+        "video": "1080x1920",
+        "aspect": "9:16",
+        "max_seconds": 90,
+        "target_seconds": 58,
+        "fps": 30,
+        "cover": "1080x1920",
+        "thumbnail": "1080x1920",
+        "safe_core": "900x1420"
+      },
+      "facebook_feed": {
+        "poster": "1080x1350",
+        "aspect": "4:5"
+      }
+    }
+  },
+  "poster_engine": {
+    "module": "thumbnail_procedural.py",
+    "mode": "continuous_values",
+    "templates": false,
+    "continuous_parameters": [
+      "structure",
+      "name_position",
+      "alignment",
+      "colored_stripe",
+      "hue",
+      "zoom",
+      "frame",
+      "letter_size",
+      "decorations",
+      "mood",
+      "giant_letters",
+      "accent_block"
+    ],
+    "ai_subject": true,
+    "style_references": [
+      "docs/design_reference/thumbnail_style_ref.png",
+      "docs/design_reference/poster_style_ref_red.png"
+    ]
+  }
 }
