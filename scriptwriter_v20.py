@@ -390,6 +390,13 @@ def write_script_v20(ev, target_mode="short"):
     prompt = (
         f"CHANNEL: {ev.get('channel_name', 'HISTORY UNSEALED')}\n"
         f"MODE: {ev.get('mode', 'daily_archive')}\n"
+        + ("NICHE: This channel covers EVERY WAR IN WORLD HISTORY — battles, sieges, campaigns and\n"
+           "naval actions from every continent and era. Write it as MILITARY history: forces and\n"
+           "commanders, terrain, weapons and tactics, the decisive moment, and the human cost.\n"
+           "Use concrete numbers (troop strength, casualties, distances, times). Never drift into\n"
+           "civilian daily life, espionage or Cold War politics — that is a different channel.\n"
+           if ev.get("mode") == "world_wars" else "")
+        +
         f"TARGET_FORMAT: {'FACEBOOK CINEMA REEL (58-70s / 150-180 words + viral debate question)' if is_fb_reel else ('TIKTOK CREATOR REWARDS (65-75s / 175-198 words STRICTLY OVER 1 MINUTE)' if is_tt_rewards else 'YOUTUBE SHORTS (45s / 110-124 words)')}\n"
         f"EVENT TITLE: {ev_title}\n"
         f"DATE: {ev.get('date_label', ev['display_date'])} (Year {ev['year']})\n"

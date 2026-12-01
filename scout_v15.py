@@ -596,7 +596,9 @@ def _build_catalog_dossier(topic_tuple, work_dir, channel_name="BEHIND THE CURTA
     now = datetime.now(timezone.utc)
     yr_m = re.search(r"\d+", str(year_str))
     yr_int = int(yr_m.group(0)) if yr_m else 1969
-    label_prefix = "CLASSIFIED FILE" if mode == "behind_the_curtain" else "ARCHIVAL FILE"
+    label_prefix = ("CLASSIFIED FILE" if mode == "behind_the_curtain"
+                    else "BATTLE FILE" if mode == "world_wars"
+                    else "ARCHIVAL FILE")
     ev_pkg = {
         "id": ev_id,
         "channel_name": channel_name,
@@ -785,6 +787,16 @@ def scout_event(mode="daily_archive", month=None, day=None, topic_override=None,
             used_ids = {item["id"] for item in json.load(open(history_path))}
         except Exception:
             pass
+
+    # OWNER 2026-12-01: HISTORY UNSEALED specialises in EVERY WAR IN WORLD HISTORY.
+    # Behind The Curtain keeps ordinary Iron-Curtain life — the niches never overlap.
+    if mode == "world_wars":
+        from world_wars_scout import scout_world_war
+        return scout_world_war(
+            used_ids, work_dir,
+            channel_name=channel_name or "HISTORY UNSEALED",
+            topic_override=topic_override, history_path=history_path,
+        )
 
     if mode == "behind_the_curtain":
         cname = channel_name or "BEHIND THE CURTAIN"
