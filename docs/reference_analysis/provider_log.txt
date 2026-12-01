@@ -1,0 +1,26 @@
+=== docker pull (official image, --init, loopback bind) ===
+5984c3385461: Pull complete
+373f441cdf9d: Pull complete
+2b505a294b4b: Pull complete
+Digest: sha256:d7d34108b76e52c7d3b575fe9e797e4bf41c1b2a08f80c5292eff6f851ce8472
+Status: Downloaded newer image for brainicism/bgutil-ytdlp-pot-provider:latest
+docker.io/brainicism/bgutil-ytdlp-pot-provider:latest
+=== docker run ===
+1c2bb854c107aea4557587dd209c37b906634dd14336236884897dfb50ef516b
+=== wait for provider (up to 80s) ===
+provider HTTP 000000 after 2s
+provider_up=1
+=== docker ps ===
+CONTAINER ID   IMAGE                                         COMMAND                  CREATED         STATUS                  PORTS                      NAMES
+1c2bb854c107   brainicism/bgutil-ytdlp-pot-provider:latest   "/usr/local/bin/node…"   3 seconds ago   Up Less than a second   127.0.0.1:4416->4416/tcp   bgutil-provider
+=== docker logs ===
+=== yt-dlp plugin detection ===
+[debug] Plugin directories: /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/yt_dlp_plugins
+[debug] [youtube] [pot:bgutil:script-node] No server_home or script_path passed, defaulting to /home/runner/bgutil-ytdlp-pot-provider/server
+[debug] [youtube] [pot:bgutil:script-node] Script path doesn't exist: /home/runner/bgutil-ytdlp-pot-provider/server/build/generate_once.js
+[debug] [youtube] [pot:bgutil:script-deno] No server_home or script_path passed, defaulting to /home/runner/bgutil-ytdlp-pot-provider/server
+[debug] [youtube] [pot:bgutil:script-deno] Script path doesn't exist: /home/runner/bgutil-ytdlp-pot-provider/server/src/generate_once.ts
+[debug] [youtube] [pot] PO Token Providers: bgutil:http-2.0.2 (external), bgutil:script-node-2.0.2 (external, unavailable), bgutil:script-deno-2.0.2 (external, unavailable)
+[debug] [youtube] [pot] PO Token Cache Providers: memory
+[debug] [youtube] [pot] PO Token Cache Spec Providers: webpo
+[debug] [youtube] [jsc] JS Challenge Providers: bun (unavailable), deno, node (unavailable), quickjs (unavailable)
