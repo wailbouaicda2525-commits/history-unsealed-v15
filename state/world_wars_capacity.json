@@ -58,7 +58,7 @@
   "new_pages_per_day_estimate": 2,
   "languages": 11,
   "note": "Tier 1 = one episode per distinct battle, crawl excluded (extra headroom). Tier 2 = untold angles of already-covered battles, reserve only. The crawl frontier and Wikipedia itself keep growing, so supply never terminates.",
-  "measured_utc": "2026-12-01T20:22:37Z",
+  "measured_utc": "2026-12-01T20:54:44Z",
   "live_measurement": true,
   "title_families": 39,
   "crawl_roots": 11,
@@ -72,8 +72,8 @@
     "cross_language_discovery",
     "reserve_angle_ladder"
   ],
-  "index_titles": 211,
-  "index_categories_seen": 30,
-  "index_frontier": 214,
-  "index_runs": 24
+  "index_titles": 322,
+  "index_categories_seen": 42,
+  "index_frontier": 219,
+  "index_runs": 25
 }

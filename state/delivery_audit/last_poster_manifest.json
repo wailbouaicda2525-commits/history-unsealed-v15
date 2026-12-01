@@ -1,8 +1,8 @@
 {
-  "title": "KULA GULF",
-  "kicker": "JULY 1943",
+  "title": "THE SIEGE OF",
+  "kicker": "DEC 1870",
   "subject": "/tmp/v20_daily_work/images/arch_03.jpg",
-  "seed": 1943032,
+  "seed": 1870032,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
