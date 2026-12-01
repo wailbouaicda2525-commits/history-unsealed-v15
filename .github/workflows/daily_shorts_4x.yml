@@ -123,6 +123,32 @@ jobs:
             /tmp/v20_daily_work/delivery_report.json
             /tmp/v20_daily_work/daily_short_v20_qa.jpg
 
+      - name: Commit delivery audit (official measurements, every run)
+        if: always()
+        run: |
+          mkdir -p state/delivery_audit
+          cp /tmp/v20_daily_work/delivery_report.json state/delivery_audit/last_delivery_report.json 2>/dev/null || true
+          cp /tmp/v20_daily_work/poster_manifest.json state/delivery_audit/last_poster_manifest.json 2>/dev/null || true
+          python3 - <<'PY' || true
+          import json, os
+          p = "state/delivery_audit/last_delivery_report.json"
+          if os.path.exists(p):
+              r = json.load(open(p))
+              print("[AUDIT] official-spec check:", "PASS" if r.get("ok") else "FAIL")
+              for k, v in r.get("platforms", {}).items():
+                  print(f"  {k}: {v}")
+          else:
+              print("[AUDIT] no delivery report produced")
+          PY
+          git config user.name "Shorts Autopilot"
+          git config user.email "autopilot@historyunsealed.local"
+          git add state/delivery_audit/ || true
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(audit): delivery measurements for run ${{ github.run_number }} [skip ci]"
+            git pull --rebase origin main || true
+            git push || true
+          fi
+
       - name: Save updated state (prevents duplicate topics)
         if: ${{ (github.event.inputs.dry_run || 'false') != 'true' }}
         run: |
