@@ -33,7 +33,7 @@ import numpy as np
 UA = "HistoryUnsealedCaseBoard/2.0 (semantic-visual-director; documentary-engine)"
 
 BEAT_MIN, BEAT_TARGET, BEAT_MAX = 10.0, 12.0, 15.0
-FETCH_BUDGET_PER_CHAPTER = 6
+FETCH_BUDGET_PER_CHAPTER = 8
 
 # ---------------------------------------------------------------- gazetteers
 MONTHS = (
@@ -433,6 +433,61 @@ def _realign_label(asset: Dict[str, Any], entities: List[Dict[str, str]],
     return best
 
 
+# ---------------------------------------------------------------- episode no-repeat registry
+# Owner rule: LOTS of different photos, the SAME image must NEVER repeat across the whole
+# film — even when the narration stays on one subject. A cross-chapter, cross-process
+# registry (flock-guarded) claims every photo/clip/fetched-URL exactly once per episode.
+try:
+    import fcntl  # Linux (GitHub Actions + sandbox)
+    _HAS_FLOCK = True
+except Exception:  # pragma: no cover - non-POSIX fallback
+    _HAS_FLOCK = False
+
+
+def _registry_path(ev: Dict[str, Any], work_dir: str) -> str:
+    ep = re.sub(r"[^a-z0-9]+", "_", str(ev.get("id") or ev.get("wiki_title") or "episode").lower()).strip("_")
+    base = os.path.dirname(os.path.abspath(work_dir))  # episode dir = parent of ch_XX
+    return os.path.join(base, f"director_used_{ep}.json")
+
+
+def _reg_load(path: str):
+    try:
+        d = json.load(open(path, encoding="utf-8"))
+        return set(d.get("paths", [])), set(d.get("urls", [])), int(d.get("map_uses", 0))
+    except Exception:
+        return set(), set(), 0
+
+
+def _reg_claim(path: str, new_paths, new_urls, map_uses_add: int = 0):
+    """Atomically merge claims; return (path_conflicts, url_conflicts) vs prior state."""
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    new_paths = [p for p in new_paths if p]
+    new_urls = [u for u in new_urls if u]
+    with open(path, "a+", encoding="utf-8") as f:
+        if _HAS_FLOCK:
+            fcntl.flock(f, fcntl.LOCK_EX)
+        f.seek(0)
+        try:
+            d = json.load(f)
+        except Exception:
+            d = {}
+        paths = set(d.get("paths", []))
+        urls = set(d.get("urls", []))
+        mu = int(d.get("map_uses", 0))
+        cp = [p for p in new_paths if p in paths]
+        cu = [u for u in new_urls if u in urls]
+        paths |= set(new_paths)
+        urls |= set(new_urls)
+        mu += map_uses_add
+        f.seek(0)
+        f.truncate()
+        json.dump({"paths": sorted(paths), "urls": sorted(urls), "map_uses": mu}, f)
+        f.flush()
+        if _HAS_FLOCK:
+            fcntl.flock(f, fcntl.LOCK_UN)
+    return cp, cu
+
+
 # ---------------------------------------------------------------- on-demand fetch
 def _get_json(url: str, timeout: int = 12):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
@@ -441,11 +496,16 @@ def _get_json(url: str, timeout: int = 12):
 
 
 def fetch_entity_visual(entity: Dict[str, str], ev: Dict[str, Any], cache_dir: str,
-                        manifest: Dict[str, str]) -> Optional[Dict[str, Any]]:
-    """Fetch ONE authentic visual for the exact narrated entity (Wikipedia → Commons)."""
+                        manifest: Dict[str, str], exclude_urls=None) -> Optional[Dict[str, Any]]:
+    """Fetch a fresh authentic visual for the narrated entity (Wikipedia → Commons).
+
+    `exclude_urls` skips every image already used in this episode, so repeated fetches
+    for the SAME person/document return DIFFERENT photos — variety even on one subject.
+    """
     from PIL import Image
     from io import BytesIO
 
+    exclude_urls = set(exclude_urls or [])
     os.makedirs(cache_dir, exist_ok=True)
     label = entity["label"]
     topic = str(ev.get("wiki_title", ""))
@@ -455,35 +515,38 @@ def fetch_entity_visual(entity: Dict[str, str], ev: Dict[str, Any], cache_dir: s
         p = _get_json(api)
         if p.get("type") not in ("disambiguation",):
             u = (p.get("originalimage") or {}).get("source") or (p.get("thumbnail") or {}).get("source")
-            if u:
+            if u and u not in exclude_urls:
                 urls.append(u)
     except Exception:
         pass
-    if not urls:
-        try:
-            q = f"{label} {topic}".strip()
-            api = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({
-                "action": "query", "generator": "search", "gsrsearch": f"filetype:bitmap {q}",
-                "gsrnamespace": "6", "gsrlimit": "6", "prop": "imageinfo",
-                "iiprop": "url|size|mime", "iiurlwidth": "1600", "format": "json",
-            })
-            data = _get_json(api)
-            pages = sorted((data.get("query", {}).get("pages", {}) or {}).values(), key=lambda x: x.get("index", 99))
-            for pg in pages:
-                title = str(pg.get("title", "")).lower()
-                if any(b in title for b in ("icon", "logo", "flag", "symbol", "map", "locator", "diagram", "signature", "seal", "coat")):
-                    continue
-                for ii in pg.get("imageinfo", []):
-                    if ii.get("width", 0) >= 550 and ii.get("height", 0) >= 380:
-                        u = ii.get("thumburl") or ii.get("url")
-                        if u:
-                            urls.append(u)
-                            break
-                if len(urls) >= 2:
-                    break
-        except Exception:
-            pass
-    for u in urls[:2]:
+    # Always also pull Commons candidates so a second/third fetch of the same entity
+    # gets a different angle/detail rather than the same lead image.
+    try:
+        q = f"{label} {topic}".strip()
+        api = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({
+            "action": "query", "generator": "search", "gsrsearch": f"filetype:bitmap {q}",
+            "gsrnamespace": "6", "gsrlimit": "12", "prop": "imageinfo",
+            "iiprop": "url|size|mime", "iiurlwidth": "1600", "format": "json",
+        })
+        data = _get_json(api)
+        pages = sorted((data.get("query", {}).get("pages", {}) or {}).values(), key=lambda x: x.get("index", 99))
+        for pg in pages:
+            title = str(pg.get("title", "")).lower()
+            if any(b in title for b in ("icon", "logo", "flag", "symbol", "map", "locator", "diagram", "signature", "seal", "coat")):
+                continue
+            for ii in pg.get("imageinfo", []):
+                if ii.get("width", 0) >= 550 and ii.get("height", 0) >= 380:
+                    u = ii.get("thumburl") or ii.get("url")
+                    if u and u not in exclude_urls and u not in urls:
+                        urls.append(u)
+                        break
+            if len(urls) >= 6:
+                break
+    except Exception:
+        pass
+    for u in urls[:5]:
+        if u in exclude_urls:
+            continue
         try:
             req = urllib.request.Request(u, headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=15) as r:
@@ -512,6 +575,11 @@ def fetch_entity_visual(entity: Dict[str, str], ev: Dict[str, Any], cache_dir: s
 
 
 # ---------------------------------------------------------------- main planner
+def _shares_idea(a: Dict[str, Any], b: Dict[str, Any], ent: Dict[str, str]) -> bool:
+    et = set(_toks(ent.get("label", "")))
+    return bool((a["tokens"] & et) or (b["tokens"] & et) or (a["tokens"] & b["tokens"]))
+
+
 def plan_chapter_beats(words: Sequence[Dict[str, Any]], speech_off: float, voice_dur: float,
                        total_dur: float, ev: Dict[str, Any], photo_paths: Sequence[str],
                        clips: Sequence[Dict[str, Any]], work_dir: str, chapter_idx: int,
@@ -529,47 +597,99 @@ def plan_chapter_beats(words: Sequence[Dict[str, Any]], speech_off: float, voice
         except Exception:
             pass
     fetch_budget = FETCH_BUDGET_PER_CHAPTER if (allow_fetch and os.environ.get("DIRECTOR_FETCH", "1") != "0") else 0
-    used: Dict[str, int] = {}
     topic = str(ev.get("wiki_title", "THE RECORD"))
     sfx: List[Tuple] = []
+
+    # Episode-wide no-repeat snapshot (other parallel chapters may add more; resolved at claim).
+    reg_path = _registry_path(ev, work_dir)
+    g_paths, g_urls, g_map = _reg_load(reg_path)
+    used_paths: set = set()      # claimed within THIS chapter
+    used_urls: set = set()
+    local_map_uses = 0
+    maps = [a for a in pool if a["kind"] == "map"]
+
+    def fresh_candidates():
+        return [a for a in pool if a["kind"] != "map" and a["path"] not in used_paths and a["path"] not in g_paths]
+
+    def pick_fresh(ents, text, min_score, exclude_extra=None):
+        ex = used_paths | g_paths | set(exclude_extra or [])
+        cands = [a for a in pool if a["kind"] != "map" and a["path"] not in ex]
+        if not cands:
+            return None, -99.0
+        ranked = sorted(cands, key=lambda a: score_asset(a, text, ents, ev, {}), reverse=True)
+        top = ranked[0]
+        s = score_asset(top, text, ents, ev, {})
+        return (top, s) if s >= min_score else (None, s)
+
+    def make_card(label_ent, b):
+        keyphrase = " ".join(b["text"].split()[:11]).rstrip(".,;:")
+        return {
+            "kind": "card", "path": None, "card": {
+                "card_type": label_ent["type"], "headline": label_ent["label"].upper(),
+                "lines": [keyphrase, f"{topic} • {ev.get('year', '')}".strip(" •")],
+            },
+            "info": {"source": "typed_evidence_card", "is_archival": False, "exact_story": True,
+                     "tag": f"{label_ent['type']} • {label_ent['label']}"},
+            "marker": None,
+        }
 
     for bi, b in enumerate(beats):
         ents = extract_entities(b["text"], ev)
         label_ent = ents[0] if ents else {"type": "EVENT", "label": _label_clean(topic, 38)}
-        ranked = sorted(pool, key=lambda a: score_asset(a, b["text"], ents, ev, used), reverse=True)
-        best = ranked[0] if ranked else None
-        best_score = score_asset(best, b["text"], ents, ev, used) if best else -99.0
+        span = float(b["end"]) - float(b["start"])
+        best, best_score = pick_fresh(ents, b["text"], 2.0)
         fetched = False
-        if best_score < 2.0 and fetch_budget > 0 and ents:
-            got = fetch_entity_visual(label_ent, ev, cache_dir, manifest)
+        if best is None and fetch_budget > 0 and ents:
+            got = fetch_entity_visual(label_ent, ev, cache_dir, manifest, exclude_urls=g_urls | used_urls)
             fetch_budget -= 1
             if got:
                 pool.append(got)
-                s = score_asset(got, b["text"], ents, ev, used)
-                if s > best_score:
+                s = score_asset(got, b["text"], ents, ev, {})
+                if s >= 2.0:
                     best, best_score, fetched = got, s, True
-        if best is not None and best_score >= 2.0:
+        shot2 = None
+        if best is not None:
             kind, path, info = best["kind"], best["path"], dict(best["info"])
             marker = best.get("marker")
-            used[path] = used.get(path, 0) + 1
+            used_paths.add(path)
+            if best.get("source_url"):
+                used_urls.add(best["source_url"])
             card = None
-            # The label names exactly what got pinned (map -> PLACE, portrait -> PERSON...).
             label_ent = _realign_label(best, ents, label_ent)
+            # MID-BEAT SECOND SHOT: same idea, a DIFFERENT fresh photo — the owner wants the
+            # picture to change even while the narration stays on one subject.
+            if span >= 12.0:
+                remaining = len(beats) - bi
+                supply = [a for a in fresh_candidates() if a["path"] != path]
+                if len(supply) > remaining:
+                    second = sorted(
+                        [a for a in supply if _shares_idea(a, best, label_ent)],
+                        key=lambda a: score_asset(a, b["text"], ents, ev, {}), reverse=True)
+                    if second:
+                        s2 = score_asset(second[0], b["text"], ents, ev, {})
+                        if s2 >= 1.5:
+                            sa = second[0]
+                            used_paths.add(sa["path"])
+                            if sa.get("source_url"):
+                                used_urls.add(sa["source_url"])
+                            shot2 = {"kind": sa["kind"], "path": sa["path"], "info": dict(sa["info"]),
+                                     "marker": sa.get("marker"), "entity": _realign_label(sa, ents, label_ent)}
         else:
-            # Honest typed evidence card — the idea itself, never unrelated footage.
-            kind, path, info, marker = "card", None, {
-                "source": "typed_evidence_card", "is_archival": False, "exact_story": True,
-                "tag": f"{label_ent['type']} • {label_ent['label']}",
-            }, None
-            keyphrase = " ".join(b["text"].split()[:11]).rstrip(".,;:")
-            card = {
-                "card_type": label_ent["type"],
-                "headline": label_ent["label"].upper(),
-                "lines": [keyphrase, f"{topic} • {ev.get('year', '')}".strip(" •")],
-            }
+            # PLACE beats may use a satellite map (reusable, but a different zoom/crop each time).
+            if maps and ents and ents[0]["type"] == "PLACE":
+                ma = maps[(g_map + local_map_uses) % len(maps)]
+                local_map_uses += 1
+                kind, path, info = "map", ma["path"], dict(ma["info"])
+                marker = ma.get("marker")
+                card = None
+                b["map_variant"] = g_map + local_map_uses
+                label_ent = _realign_label(ma, ents, label_ent)
+            else:
+                cd = make_card(label_ent, b)
+                kind, path, info, marker, card = cd["kind"], cd["path"], cd["info"], cd["marker"], cd["card"]
         b.update({
             "kind": kind, "path": path, "info": info, "entity": label_ent,
-            "entities": ents, "card": card, "marker": marker,
+            "entities": ents, "card": card, "marker": marker, "shot2": shot2,
             "score": round(best_score, 2), "fetched": fetched,
             "rot": float(rng.uniform(-1.5, 1.5)),
             "tape": int(rng.integers(0, 3)),
@@ -577,19 +697,57 @@ def plan_chapter_beats(words: Sequence[Dict[str, Any]], speech_off: float, voice
                     "y": 208 + (bi % 2) * 16 + int(rng.integers(-5, 5))},
         })
         b.pop("words", None)
-        # Beat-locked tactile SFX: pin click + paper rip on the slap, marker highlight after.
         t0 = float(b["start"])
         sfx.append((max(0.0, t0 - 0.04), "pin", 0.50, 0.30 + 0.4 * (bi % 2)))
         sfx.append((max(0.0, t0 - 0.10), "paper_rip", 0.11, 0.5))
         sfx.append((t0 + 0.42, "highlight", 0.085, 0.5))
+        if shot2 is not None:
+            mid = (float(b["start"]) + float(b["end"])) / 2.0
+            sfx.append((mid - 0.05, "paper_rip", 0.10, 0.5))
+            sfx.append((mid, "shutter", 0.14, 0.5))
         if bi == 0:
             sfx.append((t0 + 0.18, "stamp", 0.13, 0.55))
+
+    # ---- Claim episode-wide; resolve any race with another parallel chapter ----
+    claim_paths, claim_urls = [], []
+    for b in beats:
+        if b.get("path") and b["kind"] != "map":
+            claim_paths.append(b["path"])
+            if b["info"].get("source_url"):
+                claim_urls.append(b["info"]["source_url"])
+        s2 = b.get("shot2")
+        if s2 and s2.get("path"):
+            claim_paths.append(s2["path"])
+            if s2["info"].get("source_url"):
+                claim_urls.append(s2["info"]["source_url"])
+    cp, cu = _reg_claim(reg_path, claim_paths, claim_urls, local_map_uses)
+    if cp or cu:
+        g_paths2, g_urls2, _ = _reg_load(reg_path)
+        mine = {b["path"] for b in beats if b.get("path")} | {b["shot2"]["path"] for b in beats if b.get("shot2")}
+        for b in beats:
+            conflicted = (b.get("path") in cp) or (b["info"].get("source_url") in cu)
+            if conflicted and b["kind"] != "map":
+                alt, s = pick_fresh(b["entities"], b["text"], 2.0, exclude_extra=mine)
+                if alt is not None and alt["path"] not in g_paths2:
+                    b["kind"], b["path"], b["info"] = alt["kind"], alt["path"], dict(alt["info"])
+                    b["marker"] = alt.get("marker")
+                    b["entity"] = _realign_label(alt, b["entities"], b["entity"])
+                    mine.add(alt["path"])
+                    _reg_claim(reg_path, [alt["path"]], [alt["info"].get("source_url")], 0)
+                else:
+                    cd = make_card(b["entity"], b)
+                    b["kind"], b["path"], b["info"], b["marker"], b["card"] = cd["kind"], cd["path"], cd["info"], cd["marker"], cd["card"]
+            s2 = b.get("shot2")
+            if s2 and (s2["path"] in cp or s2["info"].get("source_url") in cu):
+                b["shot2"] = None  # drop the second shot rather than repeat an image
 
     audit = {
         "chapter": chapter_idx + 1, "beat_count": len(beats),
         "cadence_sec": [round(float(b["end"]) - float(b["start"]), 2) for b in beats],
-        "entity_types": {},
-        "beats": [{k: b[k] for k in ("start", "end", "text", "kind", "path", "entity", "entities", "score", "fetched", "info")} for b in beats],
+        "entity_types": {}, "second_shots": sum(1 for b in beats if b.get("shot2")),
+        "distinct_visuals": len({b["path"] for b in beats if b.get("path")} |
+                                {b["shot2"]["path"] for b in beats if b.get("shot2")}),
+        "beats": [{k: b.get(k) for k in ("start", "end", "text", "kind", "path", "entity", "entities", "score", "fetched", "info", "shot2")} for b in beats],
     }
     for b in beats:
         t = b["entity"]["type"]
@@ -598,5 +756,6 @@ def plan_chapter_beats(words: Sequence[Dict[str, Any]], speech_off: float, voice
         json.dump(audit, open(os.path.join(work_dir, f"beat_plan_ch{chapter_idx + 1:02d}.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     except Exception:
         pass
-    print(f"[DIRECTOR V21] ch{chapter_idx + 1:02d}: {len(beats)} beats (10–15s) | types={audit['entity_types']} | fetched={sum(1 for b in beats if b['fetched'])}", flush=True)
+    print(f"[DIRECTOR V21] ch{chapter_idx + 1:02d}: {len(beats)} beats | {audit['distinct_visuals']} distinct visuals | "
+          f"{audit['second_shots']} mid-beat swaps | types={audit['entity_types']} | fetched={sum(1 for b in beats if b['fetched'])}", flush=True)
     return beats, sfx

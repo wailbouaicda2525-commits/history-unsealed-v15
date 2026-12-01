@@ -462,9 +462,17 @@ def _card_content(card: Dict[str, Any], beat_idx: int, seed: int) -> np.ndarray:
     return cv2.cvtColor(np.asarray(im.convert("RGB")), cv2.COLOR_RGB2BGR)
 
 
-def _map_content(img: np.ndarray, marker: Optional[Dict[str, Any]]) -> np.ndarray:
+def _map_content(img: np.ndarray, marker: Optional[Dict[str, Any]], variant: int = 0) -> np.ndarray:
+    # Each reuse of a satellite map gets a different zoom/crop so the frame never repeats.
+    if img is not None and img.size and variant > 0:
+        ih, iw = img.shape[:2]
+        z = 1.0 + 0.16 * (variant % 5)
+        cw, ch = max(64, int(iw / z)), max(64, int(ih / z))
+        cx = int((iw - cw) * ((variant * 0.37) % 1.0))
+        cy = int((ih - ch) * ((variant * 0.61) % 1.0))
+        img = img[cy:cy + ch, cx:cx + cw]
     out = _fit_inside(img, EW, EH)
-    if marker and marker.get("px") is not None and img is not None and img.size:
+    if variant == 0 and marker and marker.get("px") is not None and img is not None and img.size:
         ih, iw = img.shape[:2]
         scale = min(EW / iw, EH / ih)
         ox, oy = (EW - int(iw * scale)) // 2, (EH - int(ih * scale)) // 2
@@ -714,13 +722,15 @@ def render_case_board_chapter(ev: Dict[str, Any], script: Dict[str, Any], voice_
         lip_txt = _label_clean(f"exhibit {bi + 1:02d} — {ent.get('label', '')}".lower(), 58)
         lf = _fit_font(F_HAND, lip_txt, pw_ - 80, 24, 15)
         ld.text((pw_ // 2, BB // 2 + 1), lip_txt, font=lf, fill=(58, 50, 40, 235), anchor="mm")
+        s2 = b.get("shot2")
         pre.append({
             "label": label_ov, "label_pos": label_pos, "mark": mark_ov,
             "src": _source_patch(b.get("info") or {}, seed + bi * 13),
+            "src2": _source_patch(s2["info"], seed + bi * 13 + 5) if s2 else None,
             "decor": _print_decor(int(b.get("tape", 0)), seed + bi * 7),
             "lip": _rgba(lip),
             "card": _card_content(b["card"], bi, seed) if b.get("kind") == "card" and b.get("card") else None,
-            "photo": None, "cap": None,
+            "photo": None, "photo2": None,
         })
     thread_pins = [(int(b["pin"]["x"]), int(b["pin"]["y"])) for b in beats]
     note_pin = (1790, 330)
@@ -737,7 +747,7 @@ def render_case_board_chapter(ev: Dict[str, Any], script: Dict[str, Any], voice_
     qa: List[np.ndarray] = []
     proc = _open_pipe(out_mp4, audio_m4a)
     cap = None
-    cur_bi = -1
+    cur_key = (-1, -1)
     last_content = np.full((EH, EW, 3), (22, 23, 22), np.uint8)
     # Pre-baked grain tiles (cheap film texture, no per-frame RNG gaussian).
     grain_rng = np.random.default_rng(seed + 99)
@@ -748,39 +758,51 @@ def render_case_board_chapter(ev: Dict[str, Any], script: Dict[str, Any], voice_
         dec = _rgba(pb["decor"])
         ys, xs = np.where(dec[:, :, 3] > 0)
         pb["dec_strip"] = dec[:int(ys.max()) + 1, :] if len(ys) else dec[:1, :]
-    warped_cache: Dict[int, Tuple[np.ndarray, np.ndarray]] = {}
+    warped_cache: Dict[Tuple[int, int], Tuple[np.ndarray, np.ndarray]] = {}
     try:
         for fi in range(frames):
             t = fi / FPS
             bi = min(len(beats) - 1, max(0, int(np.searchsorted(bounds, t, side="right") - 1)))
             b = beats[bi]
             pb = pre[bi]
-            if bi != cur_bi:
+            # MID-BEAT SECOND SHOT: same idea, a different photo slaps on at the beat midpoint.
+            s2 = b.get("shot2")
+            mid = (float(b["start"]) + float(b["end"])) / 2.0
+            shot_idx = 1 if (s2 and t >= mid) else 0
+            active = s2 if shot_idx == 1 else b
+            shot_start = mid if shot_idx == 1 else float(b["start"])
+            shot_end = float(b["end"]) if shot_idx == 1 else (mid if s2 else float(b["end"]))
+            shot_age = t - shot_start
+            kind = active.get("kind")
+            a_path = active.get("path")
+            if (bi, shot_idx) != cur_key:
                 if cap is not None:
                     cap.release()
                     cap = None
-                if b.get("kind") == "video" and b.get("path"):
-                    cap = cv2.VideoCapture(str(b["path"]))
-                elif b.get("kind") in ("photo", "map") and b.get("path"):
-                    pb["photo"] = cv2.imread(str(b["path"]))
-                cur_bi = bi
-            age = t - float(b["start"])
-            kind = b.get("kind")
-            # Static visuals (photo pan / map / card) refresh at 12fps — smooth for a slow
-            # Ken Burns drift and halves the warp cost; moving archive stays full 24fps.
-            refresh = (kind == "video") or (fi % 2 == 0) or (age < 0.34) or (bi not in warped_cache)
+                if kind == "video" and a_path:
+                    cap = cv2.VideoCapture(str(a_path))
+                elif kind in ("photo", "map") and a_path:
+                    if shot_idx == 1:
+                        pb["photo2"] = cv2.imread(str(a_path))
+                    else:
+                        pb["photo"] = cv2.imread(str(a_path))
+                cur_key = (bi, shot_idx)
+            age = shot_age
+            # Static visuals refresh at 12fps; moving archive stays full 24fps.
+            refresh = (kind == "video") or (fi % 2 == 0) or (shot_age < 0.34) or ((bi, shot_idx) not in warped_cache)
             if refresh:
+                photo = pb["photo2"] if shot_idx == 1 else pb["photo"]
                 if kind == "video" and cap is not None:
                     ok, fr = cap.read()
                     if not ok:
                         cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
                         ok, fr = cap.read()
                     content = _fit_inside(fr if ok else last_content, EW, EH)
-                elif kind == "photo" and pb["photo"] is not None:
-                    p = min(1.0, max(0.0, (t - b["start"]) / max(0.5, b["end"] - b["start"])))
-                    content = _ken_burns(pb["photo"], p, bi)
-                elif kind == "map" and pb["photo"] is not None:
-                    content = _map_content(pb["photo"], b.get("marker"))
+                elif kind == "photo" and photo is not None:
+                    p = min(1.0, max(0.0, (t - shot_start) / max(0.5, shot_end - shot_start)))
+                    content = _ken_burns(photo, p, bi * 2 + shot_idx)
+                elif kind == "map" and photo is not None:
+                    content = _map_content(photo, active.get("marker"), b.get("map_variant", 0))
                 elif kind == "card" and pb["card"] is not None:
                     content = pb["card"]
                 else:
@@ -793,24 +815,20 @@ def render_case_board_chapter(ev: Dict[str, Any], script: Dict[str, Any], voice_
                 print_np[BD:BD + EH, BD:BD + EW, :3] = content
                 _bgra_over(print_np, pb["lip"], 0, BD + EH)
                 _bgra_over(print_np, pb["dec_strip"], 0, 0)
-                settle = min(1.0, age / 0.30)
+                settle = min(1.0, shot_age / 0.30)
                 ease = 1.0 - (1.0 - settle) ** 3
                 scale = 1.05 - 0.05 * ease
-                rot = float(b.get("rot", 0.0)) * (1.0 + 0.7 * (1.0 - ease))
+                rot = float(b.get("rot", 0.0)) * (1.0 + 0.7 * (1.0 - ease)) * (1 if shot_idx == 0 else -1)
                 M = cv2.getRotationMatrix2D((pw / 2, ph / 2), rot, scale)
                 warped = cv2.warpAffine(print_np, M, (pw, ph), flags=cv2.INTER_LINEAR,
                                         borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
-                if age >= 0.30:
-                    shadow = np.zeros((ph, pw, 4), np.uint8)
-                    shadow[:, :, 3] = (warped[:, :, 3].astype(np.uint16) * 140 >> 8).astype(np.uint8)
-                    shadow = cv2.GaussianBlur(shadow, (0, 0), 7)
-                    warped_cache[bi] = (warped, shadow)
-                else:
-                    shadow = np.zeros((ph, pw, 4), np.uint8)
-                    shadow[:, :, 3] = (warped[:, :, 3].astype(np.uint16) * 140 >> 8).astype(np.uint8)
-                    shadow = cv2.GaussianBlur(shadow, (0, 0), 7)
+                shadow = np.zeros((ph, pw, 4), np.uint8)
+                shadow[:, :, 3] = (warped[:, :, 3].astype(np.uint16) * 140 >> 8).astype(np.uint8)
+                shadow = cv2.GaussianBlur(shadow, (0, 0), 7)
+                if shot_age >= 0.30:
+                    warped_cache[(bi, shot_idx)] = (warped, shadow)
             else:
-                warped, shadow = warped_cache[bi]
+                warped, shadow = warped_cache[(bi, shot_idx)]
             frame = base.copy()
             _paste(frame, shadow, px0 + 10, py0 + 14)
             _paste(frame, warped, px0, py0)
@@ -833,10 +851,10 @@ def render_case_board_chapter(ev: Dict[str, Any], script: Dict[str, Any], voice_
             mk_a = min(1.0, max(0.0, (age - 0.42) / 0.25))
             if mk_a > 0:
                 _paste(frame, _fade(pb["mark"], mk_a), *pb["label_pos"])
-            if (b.get("info") or {}).get("reconstruction"):
+            if (active.get("info") or {}).get("reconstruction"):
                 _paste(frame, recon, CX - 380, EY + EH - 120)
-            # ---- source ledger + rail circle ----
-            _paste(frame, pb["src"], 1684, 388)
+            # ---- source ledger (follows the active shot) + rail circle ----
+            _paste(frame, pb["src2"] if (shot_idx == 1 and pb.get("src2") is not None) else pb["src"], 1684, 388)
             _paste(frame, rail_circles[active_rail], 36, 282 + 180 * active_rail)
             # ---- captions ----
             sub = captions.get(t)
