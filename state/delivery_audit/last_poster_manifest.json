@@ -1,8 +1,8 @@
 {
-  "title": "THEIR PASS",
-  "kicker": "480 BC",
-  "subject": "/tmp/v20_daily_work/images/arch_02.jpg",
-  "seed": 480032,
+  "title": "LAGOS 1851",
+  "kicker": "1851",
+  "subject": "/tmp/v20_daily_work/images/arch_01.jpg",
+  "seed": 1851032,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
