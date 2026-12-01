@@ -145,10 +145,12 @@ def main():
         print(f"[DRY RUN] Official-spec check: {'PASS' if delivery['ok'] else 'FAIL'} | QA={args.qa_out}")
         return
 
-    # ---- YOUTUBE SHORTS (1080x1920, <=180 s, 1280x720 custom thumbnail) ----
+    # ---- YOUTUBE SHORTS (1080x1920, <=180 s, NATIVE 9:16 custom thumbnail) ----
+    # Never hand YouTube a 16:9 miniature for a Short: the Shorts shelf centre-crops it
+    # and slices the headline. The vertical cover is the correct Shorts thumbnail.
     vid = upload_video_to_youtube(
         masters["youtube_shorts"], yt_title, yt_desc, tags, privacy=privacy,
-        thumbnail_path=posters.get("youtube_thumbnail"),
+        thumbnail_path=posters.get("youtube_shorts"),
     )
 
     # ---- FACEBOOK REELS (1080x1920, <=90 s, native 9:16 cover) ----

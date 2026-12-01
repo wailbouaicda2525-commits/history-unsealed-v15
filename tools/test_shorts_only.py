@@ -36,7 +36,8 @@ def main():
     # ---------------- 1. official measurements ----------------
     check("YouTube Shorts video is 1080x1920", video_size("youtube_shorts") == (1080, 1920))
     check("YouTube Shorts ceiling is 180 s", spec("youtube_shorts").max_seconds == 180)
-    check("YouTube thumbnail is 1280x720", spec("youtube_shorts").thumb == (1280, 720))
+    check("Shorts thumbnail is NATIVE 9:16 (no shelf crop)", spec("youtube_shorts").thumb == (1080, 1920))
+    check("watch-page thumbnail platform stays 1280x720", spec("youtube_thumbnail").thumb == (1280, 720))
     check("YouTube thumbnail cap is 2 MB", spec("youtube_shorts").thumb_max_mb == 2.0)
     check("Facebook Reels video is 1080x1920", video_size("facebook_reels") == (1080, 1920))
     check("Facebook Reels ceiling is 90 s", spec("facebook_reels").max_seconds == 90)
@@ -74,10 +75,15 @@ def main():
     rd = (ROOT / "run_daily_v20.py").read_text(encoding="utf-8")
     check("run_daily_v20.py no longer parks Shorts", "FORCE_SHORT_OVERRIDE" not in rd)
     check("run_daily_v20.py publishes Facebook Reels", "upload_fb_reel" in rd)
+    check("run_daily_v20.py uploads the 9:16 cover as Shorts thumbnail",
+          'thumbnail_path=posters.get("youtube_shorts")' in rd)
+    up = (ROOT / "uploader_v15.py").read_text(encoding="utf-8")
+    check("uploader hard-blocks a 16:9 Shorts thumbnail", "YT SHORTS THUMB BLOCKED" in up)
     lfw = (ROOT / ".github/workflows/longform_doc_every_2days.yml").read_text(encoding="utf-8")
     check("long-form workflow schedule is disabled", "\n    - cron:" not in lfw)
     sw = (ROOT / ".github/workflows/daily_shorts_4x.yml").read_text(encoding="utf-8")
-    check("shorts workflow schedule is live", "\n    - cron: '10 1,13,17,21 * * *'" in sw)
+    check("shorts workflow runs EVERY 4 HOURS", "\n    - cron: '0 */4 * * *'" in sw)
+    check("shorts publish immediately (no 19:00 pile-up)", "DISABLE_PRIME_SCHEDULE: '1'" in sw)
     check("shorts workflow passes FB credentials", "FB_PAGE_ACCESS_TOKEN" in sw)
 
     # ---------------- 4. continuous-value poster engine ----------------

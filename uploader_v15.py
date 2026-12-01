@@ -212,6 +212,27 @@ def _set_thumbnail_with_shorts_guarantee(yt, vid_id: str, thumbnail_path: str, i
     import time as _t
     from googleapiclient.http import MediaFileUpload as _MFU
 
+    # 0) HARD GUARD — a Short's custom thumbnail must be native 9:16 (1080x1920).
+    #    A 16:9 1280x720 miniature is centre-cropped by the Shorts shelf and slices the
+    #    headline in half. Refuse it rather than publish a chopped cover.
+    if is_short and thumbnail_path and os.path.exists(str(thumbnail_path)):
+        try:
+            from PIL import Image as _PILImage
+            with _PILImage.open(str(thumbnail_path)) as _tim:
+                _tw, _th = _tim.size
+            if _tw >= _th:
+                print(f"  [YT SHORTS THUMB BLOCKED] {_tw}x{_th} is not vertical. A 16:9 miniature "
+                      f"gets centre-cropped on the Shorts shelf and chops the headline. "
+                      f"Skipping the custom thumbnail; YouTube will use a full vertical frame.", flush=True)
+                return False
+            if abs((_tw / _th) - (9 / 16)) > 0.02:
+                print(f"  [YT SHORTS THUMB WARN] {_tw}x{_th} is not exactly 9:16 — "
+                      f"the Shorts shelf may crop it.", flush=True)
+            else:
+                print(f"  [YT SHORTS THUMB] native 9:16 {_tw}x{_th} — no shelf cropping.", flush=True)
+        except Exception as _te:
+            print(f"  [YT SHORTS THUMB] aspect check skipped: {_te}", flush=True)
+
     # 1) Wait for processingStatus == 'succeeded' (prevents YouTube dropping shortsAspectRatio!)
     print(f"  [YT THUMB] Waiting for YouTube processing on {vid_id}...", flush=True)
     for poll in range(22):  # up to ~176s

@@ -60,11 +60,15 @@ PLATFORMS: Dict[str, PlatformSpec] = {
         video_bitrate="10M",
         max_file_mb=10240,
         cover=(1080, 1920),
-        thumb=(1280, 720),
+        # CRITICAL: a Short's custom thumbnail MUST be native 9:16. Uploading a 16:9
+        # 1280x720 miniature makes YouTube centre-crop it on the Shorts shelf, which
+        # chops the headline in half. The vertical cover IS the Shorts thumbnail.
+        thumb=(1080, 1920),
         thumb_max_mb=2.0,
         safe_insets=(180, 90, 390, 90),   # -> 900x1350 centre-safe core
         hashtags="#Shorts #HistoryUnsealed #USHistory #UntoldHistory",
-        notes="Vertical + <=180 s is what makes YouTube classify the upload as a Short.",
+        notes="Vertical + <=180 s is what makes YouTube classify the upload as a Short. "
+              "Thumbnail must be 9:16, never a cropped 16:9.",
     ),
     "facebook_reels": PlatformSpec(
         key="facebook_reels",

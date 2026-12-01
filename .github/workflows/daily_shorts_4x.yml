@@ -1,9 +1,10 @@
-name: "History Unsealed — SHORTS ONLY (YouTube Shorts + Facebook Reels)"
+name: "History Unsealed — SHORTS EVERY 4 HOURS (YouTube + Facebook)"
 
 # ─────────────────────────────────────────────────────────────────────────────
 # OWNER POLICY 2026-12-01: LONG-FORM CANCELLED. SHORTS ONLY.
 # Every episode is delivered at EACH platform's official measurements:
-#   YouTube Shorts .. 1080x1920 (9:16), <=180 s, 30 fps, thumbnail 1280x720 (<2 MB)
+#   YouTube Shorts .. 1080x1920 (9:16), <=180 s, 30 fps, NATIVE 9:16 thumbnail 1080x1920 (<2 MB)
+#                     (a 16:9 miniature gets centre-cropped on the Shorts shelf and chops the text)
 #   Facebook Reels .. 1080x1920 (9:16), <= 90 s, 30 fps, native 9:16 cover
 #   Posters ......... YouTube cover 1080x1920 + thumbnail 1280x720,
 #                     Facebook Reels cover 1080x1920 + feed card 1080x1350
@@ -14,9 +15,11 @@ name: "History Unsealed — SHORTS ONLY (YouTube Shorts + Facebook Reels)"
 
 on:
   schedule:
-    # 4 Shorts per day. The 01:10 UTC slot lands on the 19:00 US Eastern prime window
-    # (20:10 ET winter / 21:10 ET summer) after the jitter below.
-    - cron: '10 1,13,17,21 * * *'
+    # OWNER 2026-12-01: "publish the first video now, then one video EVERY 4 HOURS,
+    # without end." -> 6 Shorts per day, forever, each published as soon as it renders.
+    # 00:00 / 04:00 / 08:00 / 12:00 / 16:00 / 20:00 UTC
+    # = 01:00 / 05:00 / 09:00 / 13:00 / 17:00 / 21:00 Algeria (UTC+1)
+    - cron: '0 */4 * * *'
   workflow_dispatch:
     inputs:
       month:
@@ -44,7 +47,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: history-unsealed-shorts-only
+  group: history-unsealed-shorts-every-4h
   cancel-in-progress: false
 
 jobs:
@@ -99,6 +102,10 @@ jobs:
           PRIVACY_STATUS: ${{ github.event.inputs.privacy || 'public' }}
           SUPERNOVA_PUBLISH_ENABLED: 'true'
           SUPERNOVA_APPROVAL_TOKEN: 'OWNER-APPROVED-SUPERNOVA-GO-LIVE'
+          # Every-4-hours cadence: publish each Short IMMEDIATELY after it renders.
+          # The fixed 19:00 ET publishAt was a long-form rule; with 6 Shorts/day it would
+          # pile every video onto the same timestamp.
+          DISABLE_PRIME_SCHEDULE: '1'
           HU_PUBLISH_TIME_ET: '19:00'
         run: |
           python3 run_daily_v20.py --month "${{ github.event.inputs.month || '0' }}" --day "${{ github.event.inputs.day || '0' }}" --topic "${{ github.event.inputs.topic || '' }}"
