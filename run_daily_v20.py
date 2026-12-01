@@ -153,6 +153,24 @@ def main():
         print(f"[DRY RUN] Masters: {masters}")
         print(f"[DRY RUN] Posters: {posters}")
         print(f"[DRY RUN] Official-spec check: {'PASS' if delivery['ok'] else 'FAIL'} | QA={args.qa_out}")
+        # Dry runs still build the full 8-language SEO + subtitle + dub package, so the
+        # owner can review every language before anything is published.
+        try:
+            sd = cfg.get("seo_dubbing", {})
+            if sd.get("enabled", True):
+                from seo_dubbing_v26 import run_seo_dubbing, package, TARGET_LANGS
+                dm = run_seo_dubbing(
+                    script, ev, work_dir, masters["youtube_shorts"],
+                    english_voice_dur=voice_dur, total_dur=total_dur, words=words,
+                    speech_off=speech_off, video_id=None,
+                    langs=tuple(sd.get("languages") or TARGET_LANGS),
+                    enabled=True, do_dub=bool(sd.get("dubbing_enabled", True)),
+                    do_captions=bool(sd.get("subtitles_enabled", True)))
+                zp = package(work_dir)
+                print(f"[DRY RUN] 8-language package: {zp} | "
+                      f"SEO={len(dm.get('seo') or {})} dubs={len(dm.get('dubs') or {})}", flush=True)
+        except Exception as e:
+            print(f"[DRY RUN] SEO/dubbing skipped safely: {e}", flush=True)
         return
 
     # ---- YOUTUBE SHORTS (1080x1920, <=180 s, NATIVE 9:16 custom thumbnail) ----
@@ -178,6 +196,30 @@ def main():
                 print("[FACEBOOK REELS] skipped — FB_PAGE_ID / FB_PAGE_ACCESS_TOKEN not set.", flush=True)
         except Exception as e:
             print(f"[FACEBOOK REELS] upload failed (YouTube publish is unaffected): {e}", flush=True)
+    # ---- 8-LANGUAGE SEO + SUBTITLES + DUBBING (English stays the original) ----
+    # Runs AFTER the English publish so a translation/dub failure can never block it.
+    dub_manifest = {}
+    try:
+        sd = cfg.get("seo_dubbing", {})
+        from seo_dubbing_v26 import run_seo_dubbing, package, TARGET_LANGS
+        langs = tuple(sd.get("languages") or TARGET_LANGS)
+        dub_manifest = run_seo_dubbing(
+            script, ev, work_dir, masters["youtube_shorts"],
+            english_voice_dur=voice_dur, total_dur=total_dur, words=words,
+            speech_off=speech_off, video_id=vid, langs=langs,
+            enabled=bool(sd.get("enabled", True)),
+            do_dub=bool(sd.get("dubbing_enabled", True)),
+            do_captions=bool(sd.get("subtitles_enabled", True)),
+        )
+        zp = package(work_dir)
+        if zp:
+            dub_manifest["package_zip"] = zp
+            print(f"[SEO-DUB] package: {zp}", flush=True)
+        json.dump(dub_manifest, open(os.path.join(work_dir, "dub_manifest.json"), "w"),
+                  indent=2, ensure_ascii=False)
+    except Exception as e:
+        print(f"[SEO-DUB] skipped safely (English publish unaffected): {e}", flush=True)
+
     os.makedirs("state", exist_ok=True)
     hp = "state/history_log.json"
     hist = json.load(open(hp)) if os.path.exists(hp) else []
@@ -189,6 +231,10 @@ def main():
         "facebook_reel_id": fb_id,
         "platforms": list(masters.keys()),
         "format": "shorts_only",
+        "original_language": "en",
+        "seo_languages": sorted((dub_manifest.get("seo") or {}).keys()),
+        "dubbed_languages": sorted(k for k, v in (dub_manifest.get("dubs") or {}).items() if v.get("ok")),
+        "subtitle_languages": sorted((dub_manifest.get("subtitles") or {}).keys()),
     })
     json.dump(hist[-5000:], open(hp, "w"), indent=2)
 
