@@ -190,6 +190,15 @@ jobs:
           if os.path.exists(src):
               os.makedirs("state/delivery_audit", exist_ok=True)
               shutil.copy(src, "state/delivery_audit/last_dub_manifest.json")
+              # Keep the translated subtitles + SEO copy in the repo (tiny, fully auditable).
+              td = "state/delivery_audit/dubbing_text"
+              os.makedirs(td, exist_ok=True)
+              for f in os.listdir(os.path.dirname(src)):
+                  if f.endswith(".srt"):
+                      shutil.copy(os.path.join(os.path.dirname(src), f), os.path.join(td, f))
+              mm = json.load(open(src))
+              json.dump(mm.get("seo") or {}, open(os.path.join(td, "seo_translations.json"), "w"),
+                        indent=2, ensure_ascii=False)
               m = json.load(open(src))
               dubs = {k: v.get("ok") for k, v in (m.get("dubs") or {}).items()}
               print(f"[SEO-DUB AUDIT] SEO={len(m.get('seo') or {})} "
@@ -220,6 +229,15 @@ jobs:
           if os.path.exists(src):
               os.makedirs("state/delivery_audit", exist_ok=True)
               shutil.copy(src, "state/delivery_audit/last_dub_manifest.json")
+              # Keep the translated subtitles + SEO copy in the repo (tiny, fully auditable).
+              td = "state/delivery_audit/dubbing_text"
+              os.makedirs(td, exist_ok=True)
+              for f in os.listdir(os.path.dirname(src)):
+                  if f.endswith(".srt"):
+                      shutil.copy(os.path.join(os.path.dirname(src), f), os.path.join(td, f))
+              mm = json.load(open(src))
+              json.dump(mm.get("seo") or {}, open(os.path.join(td, "seo_translations.json"), "w"),
+                        indent=2, ensure_ascii=False)
               m = json.load(open(src))
               dubs = {k: v.get("ok") for k, v in (m.get("dubs") or {}).items()}
               print(f"[SEO-DUB AUDIT] SEO={len(m.get('seo') or {})} "

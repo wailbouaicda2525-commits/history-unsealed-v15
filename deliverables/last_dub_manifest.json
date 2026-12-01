@@ -1,0 +1,363 @@
+{
+  "original_language": "en",
+  "languages": [
+    "es",
+    "pt",
+    "fr",
+    "de",
+    "ar",
+    "ru",
+    "hi",
+    "id"
+  ],
+  "video_id": null,
+  "enabled": true,
+  "seo": {
+    "es": {
+      "title": "¿Por qué el almirante Brown no pudo tomar Colonia del Sacramento? #Shorts",
+      "description": "Tres días de bombardeos, un solo almirante y un río que no se rindió. El 26 febrero de 1826 Brown zarpó con 12 goletas y 1 500 hombres para capturar la ciudad brasileña, pero quedó atrapado bajo el fuego de 20 cañones. Descubre por qué la ofensiva fracasó. #HistoriaMilitar #Uruguay #Batalla1826",
+      "tags": [
+        "Almirante Brown",
+        "Colonia del Sacramento",
+        "guerra de la independencia",
+        "historia naval argentina",
+        "batalla 1826",
+        "Brasil",
+        "Uruguay",
+        "sitio",
+        "goletas",
+        "cannones brasileños",
+        "History Unsealed",
+        "militar"
+      ]
+    },
+    "pt": {
+      "title": "Por que o Almirante Brown não conquistou Colônia do Sacramento #Shorts",
+      "description": "Três dias de bombardeio, um único almirante e um rio que não se rendeu. Em 26 de fevereiro de 1826, Brown partiu com 12 escunas e 1.500 homens para tomar a colônia brasileira. O ataque falhou, custando 300 marinheiros e enfraquecendo a marinha argentina. #HistóriaMilitar #ColôniadoSacramento #AlmiranteBrown",
+      "tags": [
+        "Almirante Brown",
+        "Colônia do Sacramento",
+        "guerra cisplatina",
+        "história da Argentina",
+        "história do Uruguai",
+        "batalha naval 1826",
+        "cerco",
+        "navios de guerra",
+        "canhões brasileiros",
+        "invasão",
+        "história militar",
+        "curta"
+      ]
+    },
+    "fr": {
+      "title": "#Shorts Pourquoi l'amiral Brown n’a pas pu prendre Colonia del Sacramento",
+      "description": "Trois jours de tirs d’artillerie, un seul amiral et un fleuve qui refuse la reddition. Le 26 février 1826, l’amiral William Brown part avec 12 goélettes et 1 500 hommes pour s’emparer de Colonia del Sacramento, tenue par le Brésil. La ville était protégée par un mur de pierre, 1,2 km d’eaux peu profondes et un siège uruguayen. Découvrez pourquoi l’assaut a échoué.",
+      "tags": [
+        "admiral william brown",
+        "colonia del sacramento",
+        "guerre d'indépendance uruguayenne",
+        "navire de guerre 1826",
+        "bataille du rio de la plata",
+        "histoire navale argentine",
+        "siège de colonia",
+        "schooners",
+        "cannons brésiliens",
+        "uruguay révolution",
+        "histoire militaire",
+        "bataille du 19e siècle"
+      ]
+    },
+    "de": {
+      "title": "#Shorts Warum Admiral Brown Colonia del Sacramento nicht erobern konnte",
+      "description": "Drei Tage Kanonendonner, ein einzelner Admiral und ein Fluss, der nicht kapitulierte. Admiral William Brown segelte am 26. Februar 1826 mit 12 Schoner und 1.500 Mann gegen das brasilianisch besetzte Colonia del Sacramento. Die Angriffe am 5. und 12. März scheiterten und kosteten 300 Seeleute. #Geschichte #Militär #Uruguay",
+      "tags": [
+        "Admiral William Brown",
+        "Colonia del Sacramento",
+        "Uruguay Unabhängigkeitskrieg",
+        "1826",
+        "Schlacht",
+        "Argentinische Marine",
+        "Brasilianische Verteidigung",
+        "Kanonendonner",
+        "Seeschlacht",
+        "Belagerung",
+        "Schooner",
+        "Geschichte"
+      ]
+    },
+    "ar": {
+      "title": "لماذا لم يستطع الأدميرال براون الاستيلاء على كولونيا ديل سكرامنتو #Shorts",
+      "description": "ثلاثة أيام من القصف المدفعي، أدميرال واحد، ونهر يرفض الاستسلام. في 26 فبراير 1826 انطلق الأدميرال ويليام براون بـ12 زورقًا شراعيًا و1,500 رجل لاحتلال كولونيا ديل سكرامنتو البرازيلية. الجدران الحجرية والمياه الضحلة والحصار الأرضي أوقفوا هجومه. #تاريخ #معركة #أرجنتين",
+      "tags": [
+        "براون",
+        "كولونيا ديل سكرامنتو",
+        "حرب الاستقلال الأرجنتينية",
+        "1826",
+        "البحرية الأرجنتينية",
+        "البرازيل",
+        "حصار",
+        "معركة نهر",
+        "زورق شراعي",
+        "تاريخ عسكري",
+        "أوروغواي",
+        "مدفعية"
+      ]
+    },
+    "ru": {
+      "title": "Почему адмирал Браун не смог захватить Колонию-дель-Сакраменто #Shorts",
+      "description": "Три дня артиллерийского огня, один адмирал и река, отказывающаяся сдаваться. 12 шху́н и 1500 человек бросились на форпост, но потерпели поражение. #история #Браун #КолонияДельСакраменто",
+      "tags": [
+        "адмирал Уильям Браун",
+        "Колония-дель-Сакраменто",
+        "битва 1826",
+        "аргентинский флот",
+        "бразильская оборона",
+        "осада",
+        "шхуна",
+        "морская история",
+        "Южная Америка",
+        "война за независимость",
+        "военно-морской конфликт",
+        "короткометражка"
+      ]
+    },
+    "hi": {
+      "title": "#Shorts क्यों एडमिरल ब्राउन ने कोलोनिया डेल साक्रामेंटो नहीं जीत पाई?",
+      "description": "तीन दिन की तोपखाने की गड़गड़ाहट, एक अकेला एडमिरल और एक नदी जिसने हार नहीं मानी। 26 फरवरी 1826 को 12 सौकेनर और 1,500 सैनिकों के साथ ब्राज़ील‑कब्जे वाले कोलोनिया डेल साक्रामेंटो पर हमला किया, लेकिन 1.2 किमी उथले जल और 20 ब्राज़ीलियाई तोपों की आग में जहाज़ जमीन से चिपक गए। मार्च 5 और 12 की फिर से कोशिशें विफल रहीं, 300 नाविक मारे गए और अर्जेंटीना नौसेना क्षतिग्रस्त हुई। #इतिहास",
+      "tags": [
+        "एडमिरल ब्राउन",
+        "कोलोनिया डेल साक्रामेंटो",
+        "उरुग्वे युद्ध",
+        "ब्राज़ील नौसेना",
+        "अर्जेंटीना नौसेना",
+        "समुद्री घेराबंदी",
+        "1826",
+        "सौकेनर",
+        "तोपखाना",
+        "नौसैनिक इतिहास",
+        "दुर्ग",
+        "सैनिक अभियान"
+      ]
+    },
+    "id": {
+      "title": "#Shorts Mengapa Laksamana Brown Gagal Menangkap Colonia del Sacramento",
+      "description": "Tiga hari tembakan meriam, satu laksamana, dan sungai yang tak mau menyerah. Pada 26 Februari 1826, Laksamana William Brown berlayar dengan 12 schooner dan 1.500 pria untuk merebut Colonia del Sacramento yang dikuasai Brasil. Serangan pada 5 dan 12 Maret gagal, menelan 300 pelaut dan melemahkan armada Argentina. #SejarahMiliter #ColoniaDelSacramento #LaksamanaBrown",
+      "tags": [
+        "Laksamana William Brown",
+        "Colonia del Sacramento",
+        "Perang Argentina Brasil 1826",
+        "sejarah militer Uruguay",
+        "pengepungan Colonia",
+        "schooner",
+        "kapal perang Argentina",
+        "batal laut 1826",
+        "sungai tidak menyerah",
+        "tembok batu",
+        "perairan dangkal",
+        "History Unsealed"
+      ]
+    }
+  },
+  "subtitles": {
+    "es": "/tmp/v20_daily_work/dubbing/es.srt",
+    "pt": "/tmp/v20_daily_work/dubbing/pt.srt",
+    "fr": "/tmp/v20_daily_work/dubbing/fr.srt",
+    "de": "/tmp/v20_daily_work/dubbing/de.srt",
+    "ar": "/tmp/v20_daily_work/dubbing/ar.srt",
+    "ru": "/tmp/v20_daily_work/dubbing/ru.srt",
+    "hi": "/tmp/v20_daily_work/dubbing/hi.srt",
+    "id": "/tmp/v20_daily_work/dubbing/id.srt"
+  },
+  "dubs": {
+    "es": {
+      "language": "es",
+      "youtube_language": "es",
+      "name": "Spanish",
+      "voice": "es-ES-AlvaroNeural",
+      "ok": true,
+      "tts_attempts": 1,
+      "source_seconds": 40.46,
+      "fitted_seconds": 46.94,
+      "atempo": 0.8615,
+      "mp3": "/tmp/v20_daily_work/dubbing/es.mp3",
+      "mix_m4a": "/tmp/v20_daily_work/dubbing/es_mix.m4a"
+    },
+    "pt": {
+      "language": "pt",
+      "youtube_language": "pt-BR",
+      "name": "Portuguese",
+      "voice": "pt-BR-AntonioNeural",
+      "ok": true,
+      "tts_attempts": 1,
+      "source_seconds": 40.3,
+      "fitted_seconds": 46.94,
+      "atempo": 0.8579,
+      "mp3": "/tmp/v20_daily_work/dubbing/pt.mp3",
+      "mix_m4a": "/tmp/v20_daily_work/dubbing/pt_mix.m4a"
+    },
+    "fr": {
+      "language": "fr",
+      "youtube_language": "fr",
+      "name": "French",
+      "voice": "fr-FR-HenriNeural",
+      "ok": true,
+      "tts_attempts": 1,
+      "source_seconds": 35.52,
+      "fitted_seconds": 44.37,
+      "atempo": 0.8,
+      "mp3": "/tmp/v20_daily_work/dubbing/fr.mp3",
+      "mix_m4a": "/tmp/v20_daily_work/dubbing/fr_mix.m4a"
+    },
+    "de": {
+      "language": "de",
+      "youtube_language": "de",
+      "name": "German",
+      "voice": "de-DE-ConradNeural",
+      "ok": true,
+      "tts_attempts": 1,
+      "source_seconds": 42.36,
+      "fitted_seconds": 46.94,
+      "atempo": 0.9019,
+      "mp3": "/tmp/v20_daily_work/dubbing/de.mp3",
+      "mix_m4a": "/tmp/v20_daily_work/dubbing/de_mix.m4a"
+    },
+    "ar": {
+      "language": "ar",
+      "youtube_language": "ar",
+      "name": "Arabic",
+      "voice": "ar-SA-HamedNeural",
+      "ok": true,
+      "tts_attempts": 1,
+      "source_seconds": 48.79,
+      "fitted_seconds": 46.95,
+      "atempo": 1.0388,
+      "mp3": "/tmp/v20_daily_work/dubbing/ar.mp3",
+      "mix_m4a": "/tmp/v20_daily_work/dubbing/ar_mix.m4a"
+    },
+    "ru": {
+      "language": "ru",
+      "youtube_language": "ru",
+      "name": "Russian",
+      "voice": "ru-RU-SvetlanaNeural",
+      "ok": true,
+      "tts_attempts": 2,
+      "source_seconds": 37.85,
+      "fitted_seconds": 46.94,
+      "atempo": 0.8058,
+      "mp3": "/tmp/v20_daily_work/dubbing/ru.mp3",
+      "mix_m4a": "/tmp/v20_daily_work/dubbing/ru_mix.m4a"
+    },
+    "hi": {
+      "language": "hi",
+      "youtube_language": "hi",
+      "name": "Hindi",
+      "voice": "hi-IN-MadhurNeural",
+      "ok": true,
+      "tts_attempts": 1,
+      "source_seconds": 46.18,
+      "fitted_seconds": 46.94,
+      "atempo": 0.9831,
+      "mp3": "/tmp/v20_daily_work/dubbing/hi.mp3",
+      "mix_m4a": "/tmp/v20_daily_work/dubbing/hi_mix.m4a"
+    },
+    "id": {
+      "language": "id",
+      "youtube_language": "id",
+      "name": "Indonesian",
+      "voice": "id-ID-ArdiNeural",
+      "ok": true,
+      "tts_attempts": 1,
+      "source_seconds": 42.48,
+      "fitted_seconds": 46.95,
+      "atempo": 0.9044,
+      "mp3": "/tmp/v20_daily_work/dubbing/id.mp3",
+      "mix_m4a": "/tmp/v20_daily_work/dubbing/id_mix.m4a"
+    }
+  },
+  "pushed_localizations": [],
+  "pushed_captions": [],
+  "studio_upload_required": true,
+  "note": "YouTube's public API cannot attach multi-language audio tracks. Upload dubbing/<lang>.mp3 in Studio → Subtitles → Add language → Audio.",
+  "provider_diagnostics": [
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "http": 200,
+      "chars": 1247,
+      "finish_reason": "stop",
+      "keys": [
+        "es"
+      ]
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "http": 200,
+      "chars": 1361,
+      "finish_reason": "stop",
+      "keys": [
+        "pt"
+      ]
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "http": 200,
+      "chars": 1584,
+      "finish_reason": "stop",
+      "keys": [
+        "fr"
+      ]
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "http": 200,
+      "chars": 1290,
+      "finish_reason": "stop",
+      "keys": [
+        "de"
+      ]
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "http": 200,
+      "chars": 1126,
+      "finish_reason": "stop",
+      "keys": [
+        "ar"
+      ]
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "http": 200,
+      "chars": 1155,
+      "finish_reason": "stop",
+      "keys": [
+        "ru"
+      ]
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "http": 200,
+      "chars": 1352,
+      "finish_reason": "stop",
+      "keys": [
+        "hi"
+      ]
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "http": 200,
+      "chars": 1515,
+      "finish_reason": "stop",
+      "keys": [
+        "id"
+      ]
+    }
+  ]
+}
