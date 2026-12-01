@@ -70,6 +70,7 @@ ATEMPO_MIN, ATEMPO_MAX = 0.80, 1.25      # never warp a dub more than this
 TTS_ATTEMPTS = 4                         # retries + a fallback voice per language
 BATCH_PAUSE_S = 1.5                      # pacing between translation batches
 LANG_RETRIES = 2                         # individual retries for a lost language
+LAST_DIAGNOSTICS: list = []              # per-call provider diagnostics, written to the manifest
 
 
 # ------------------------------------------------------------------ small utilities
@@ -189,16 +190,27 @@ def _llm_json(prompt: str, system: str, groq_key: str = "", gemini_key: str = ""
                 json={"model": os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b"),
                       "messages": [{"role": "system", "content": system},
                                    {"role": "user", "content": prompt}],
-                      "temperature": 0.5, "max_tokens": 8000},
+                      "temperature": 0.5, "max_tokens": 8000,
+                      # gpt-oss is a reasoning model: keep reasoning cheap so the JSON
+                      # always fits, and force a JSON object response.
+                      "reasoning_effort": "low",
+                      "response_format": {"type": "json_object"}},
                 timeout=150)
             if r.status_code < 400:
-                raw = r.json()["choices"][0]["message"]["content"]
+                body = r.json()
+                raw = body["choices"][0]["message"]["content"] or ""
+                fin = body["choices"][0].get("finish_reason")
                 got = _extract_json_block(raw)
+                LAST_DIAGNOSTICS.append({"provider": "groq", "http": r.status_code,
+                                         "chars": len(raw), "finish_reason": fin,
+                                         "keys": sorted(got) if isinstance(got, dict) else None})
                 if got:
                     return got
-                print(f"[SEO-DUB] Groq returned {len(raw)} chars but no valid JSON "
-                      f"(finish={r.json()['choices'][0].get('finish_reason')})", flush=True)
+                print(f"[SEO-DUB] Groq returned {len(raw)} chars, no valid JSON (finish={fin})",
+                      flush=True)
             else:
+                LAST_DIAGNOSTICS.append({"provider": "groq", "http": r.status_code,
+                                         "error": r.text[:200]})
                 print(f"[SEO-DUB] Groq HTTP {r.status_code}: {r.text[:180]}", flush=True)
         except Exception as e:
             print(f"[SEO-DUB] Groq warn: {e}", flush=True)
@@ -216,9 +228,16 @@ def _llm_json(prompt: str, system: str, groq_key: str = "", gemini_key: str = ""
             if r.status_code < 400:
                 raw = r.json()["candidates"][0]["content"]["parts"][0]["text"]
                 got = _extract_json_block(raw)
+                LAST_DIAGNOSTICS.append({"provider": "gemini", "http": r.status_code,
+                                         "chars": len(raw),
+                                         "keys": sorted(got) if isinstance(got, dict) else None})
                 if got:
                     return got
+            else:
+                LAST_DIAGNOSTICS.append({"provider": "gemini", "http": r.status_code,
+                                         "error": r.text[:200]})
         except Exception as e:
+            LAST_DIAGNOSTICS.append({"provider": "gemini", "error": str(e)[:200]})
             print(f"[SEO-DUB] Gemini warn: {e}", flush=True)
     return None
 
@@ -278,12 +297,12 @@ def seo_prompt(title: str, description: str, narration: str, langs: tuple) -> st
 
 
 def translate_all(title: str, description: str, narration: str, langs: tuple = TARGET_LANGS,
-                  groq_key: str = "", gemini_key: str = "", batch_size: int = 2) -> dict:
+                  groq_key: str = "", gemini_key: str = "", batch_size: int = 1) -> dict:
     """Return {lang: {title, description, tags, narration}} — clipped to the SEO limits.
 
-    Translated in SMALL BATCHES: asking for 8 full narrations in one response truncates the
-    JSON and loses every language. Two languages per call keeps each answer well inside the
-    token budget, and any language still missing gets one individual retry."""
+    Translated ONE LANGUAGE PER CALL by default: multi-language responses were truncating
+    and silently losing a whole batch. Single-language answers are small, always fit the
+    token budget, and a failure costs one language instead of two."""
     data: dict = {}
     batches = [tuple(langs[i:i + batch_size]) for i in range(0, len(langs), batch_size)]
     import time as _time
@@ -457,6 +476,7 @@ def run_seo_dubbing(script: dict, ev: dict, work_dir: str | Path, master_mp4: st
     work = Path(work_dir)
     dub_dir = work / "dubbing"
     dub_dir.mkdir(parents=True, exist_ok=True)
+    LAST_DIAGNOSTICS.clear()
     manifest = {"original_language": ORIGINAL_LANGUAGE, "languages": list(langs),
                 "video_id": video_id, "enabled": bool(enabled),
                 "seo": {}, "subtitles": {}, "dubs": {}, "pushed_localizations": [],
@@ -503,6 +523,7 @@ def run_seo_dubbing(script: dict, ev: dict, work_dir: str | Path, master_mp4: st
             if do_captions:
                 manifest["pushed_captions"] = push_captions(yt, video_id, manifest["subtitles"])
 
+    manifest["provider_diagnostics"] = list(LAST_DIAGNOSTICS)
     (dub_dir / "dub_manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False),
                                                encoding="utf-8")
     ok_dubs = sum(1 for d in manifest["dubs"].values() if d.get("ok"))
