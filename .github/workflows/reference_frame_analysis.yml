@@ -51,8 +51,27 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -U yt-dlp imageio-ffmpeg numpy opencv-python-headless pillow
+          # yt-dlp plugin that fetches Proof-of-Origin tokens (bypasses datacenter bot check)
+          pip install -U bgutil-ytdlp-pot-provider
 
-      - name: Download reference video (try several player clients)
+      - name: Set up deno (YouTube nsig JS runtime) + PO token provider server
+        run: |
+          # deno: yt-dlp's default supported JS runtime for the YouTube nsig challenge
+          curl -fsSL https://deno.land/install.sh | sh -s -- -y || true
+          echo "$HOME/.deno/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.deno/bin:$PATH"
+          deno --version || echo "deno not available"
+          # PO token provider server (generates BotGuard attestation tokens, no cookies needed)
+          docker run -d --name bgutil -p 4416:4416 brainicism/bgutil-ytdlp-pot-provider || \
+            echo "docker provider failed to start"
+          # give the server time to boot
+          for i in $(seq 1 30); do
+            if curl -s -o /dev/null http://127.0.0.1:4416/; then echo "provider responding"; break; fi
+            sleep 2
+          done
+          docker logs bgutil 2>&1 | tail -15 || true
+
+      - name: Download reference video (PO token + several player clients)
         id: dl
         run: |
           mkdir -p ref_download
@@ -60,8 +79,10 @@ jobs:
           H="${{ github.event.inputs.max_height }}"
           FFLOC=$(python -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())")
           : > ref_download/dl_log.txt
+          export PATH="$HOME/.deno/bin:$PATH"
           ok=0
-          for CLIENT in tv_embedded web_embedded mweb tv web_safari android ios web; do
+          # With the PO token provider running, web/mweb/tv clients get valid attestation.
+          for CLIENT in mweb web tv web_safari android; do
             echo "================ player_client=$CLIENT ================" >> ref_download/dl_log.txt
             if yt-dlp --no-playlist --ffmpeg-location "$FFLOC" \
                  -f "b[height<=$H]/bv*[height<=$H]+ba/b" --merge-output-format mp4 \
