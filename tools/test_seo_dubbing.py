@@ -40,6 +40,8 @@ def main():
     print("HISTORY UNSEALED — 8-LANGUAGE SEO + SUBTITLES + DUBBING")
     print("=" * 78)
     cfg = json.loads((ROOT / "channel_config.json").read_text(encoding="utf-8"))
+    REAL_PAUSE = sd.BATCH_PAUSE_S
+    sd.BATCH_PAUSE_S = 0.0          # keep the offline suite fast; pacing asserted below
 
     # ---- 8 languages, English original ----
     check("exactly 8 target languages", len(sd.TARGET_LANGS) == 8, ", ".join(sd.TARGET_LANGS))
@@ -337,7 +339,44 @@ def main():
     check("Russian naval glossary injected", "крейсер" in gp)
     check("system prompt demands correct military terms", "CORRECT military" in sd.SEO_SYSTEM)
     check("all 8 languages have a glossary", len(sd.MILITARY_GLOSSARY) == 8)
-    check("translation batches are paced", sd.BATCH_PAUSE_S > 0)
+    check("calls paced for the 8k tokens/minute ceiling", REAL_PAUSE >= 8, str(REAL_PAUSE))
+    check("429 handling retries with backoff", sd.RATE_LIMIT_RETRIES >= 3)
+    check("Groq model ladder configured", len(sd.GROQ_MODELS) >= 2, ", ".join(sd.GROQ_MODELS))
+    check("Gemini fallback uses a live model", "gemini-2.0-flash" not in sd.GEMINI_MODELS,
+          ", ".join(sd.GEMINI_MODELS))
+    check("TTS attempts raised for transient drops", sd.TTS_ATTEMPTS >= 6, str(sd.TTS_ATTEMPTS))
+    # a 429 must be waited out, not treated as a lost language
+    import types
+    calls429 = {"n": 0}
+    class Resp:
+        def __init__(self, code, payload=None, headers=None):
+            self.status_code = code; self._p = payload or {}; self.headers = headers or {}
+            self.text = json.dumps(self._p)
+        def json(self): return self._p
+    def fake_post(url, **k):
+        calls429["n"] += 1
+        if calls429["n"] == 1:
+            return Resp(429, {"error": {"message": "Rate limit reached TPM"}}, {"retry-after": "8"})
+        return Resp(200, {"choices": [{"message": {"content": json.dumps(
+            {"es": {"title": "t", "description": "d", "tags": [], "narration": "n"}})},
+            "finish_reason": "stop"}]})
+    import requests as _rq
+    real_post, real_sleep = _rq.post, None
+    import time as _tm
+    real_sleep = _tm.sleep
+    _rq.post = fake_post; _tm.sleep = lambda *_: None
+    import os as _os
+    old_key = _os.environ.get("GROQ_API_KEY"); _os.environ["GROQ_API_KEY"] = "test-key"
+    try:
+        got = sd._llm_json("prompt", "system")
+        check("429 waited out then succeeded", isinstance(got, dict) and "es" in got, str(got))
+        check("429 caused a retry, not a drop", calls429["n"] == 2, str(calls429["n"]))
+        check("429 recorded in diagnostics",
+              any(x.get("http") == 429 for x in sd.LAST_DIAGNOSTICS))
+    finally:
+        _rq.post = real_post; _tm.sleep = real_sleep
+        if old_key is None: _os.environ.pop("GROQ_API_KEY", None)
+        else: _os.environ["GROQ_API_KEY"] = old_key
     check("lost languages retried twice", sd.LANG_RETRIES == 2)
 
     print("=" * 78)
