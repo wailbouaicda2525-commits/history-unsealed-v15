@@ -1,8 +1,8 @@
 {
-  "title": "THE BATTLE OF",
-  "kicker": "1918",
-  "subject": "/tmp/v20_daily_work/images/arch_05.jpg",
-  "seed": 1918032,
+  "title": "HEGRA FORTRESS",
+  "kicker": "APR\u2011MAY 1940",
+  "subject": "/tmp/v20_daily_work/images/arch_02.jpg",
+  "seed": 1940032,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
