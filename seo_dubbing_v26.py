@@ -68,6 +68,8 @@ DESC_MAX = 380
 TAGS_MAX = 12
 ATEMPO_MIN, ATEMPO_MAX = 0.80, 1.25      # never warp a dub more than this
 TTS_ATTEMPTS = 4                         # retries + a fallback voice per language
+BATCH_PAUSE_S = 1.5                      # pacing between translation batches
+LANG_RETRIES = 2                         # individual retries for a lost language
 
 
 # ------------------------------------------------------------------ small utilities
@@ -221,10 +223,34 @@ def _llm_json(prompt: str, system: str, groq_key: str = "", gemini_key: str = ""
     return None
 
 
+MILITARY_GLOSSARY = {
+    "ar": {"cruiser": "طراد", "destroyer": "مدمرة", "battleship": "سفينة حربية",
+           "aircraft carrier": "حاملة طائرات", "submarine": "غواصة", "siege": "حصار",
+           "cavalry": "سلاح الفرسان", "infantry": "مشاة", "artillery": "مدفعية"},
+    "fr": {"cruiser": "croiseur", "destroyer": "destroyer", "battleship": "cuirassé",
+           "aircraft carrier": "porte-avions", "submarine": "sous-marin", "siege": "siège"},
+    "ru": {"cruiser": "крейсер", "destroyer": "эсминец", "battleship": "линкор",
+           "aircraft carrier": "авианосец", "submarine": "подводная лодка", "siege": "осада"},
+    "hi": {"cruiser": "क्रूज़र", "destroyer": "विध्वंसक", "battleship": "युद्धपोत",
+           "aircraft carrier": "विमानवाहक पोत", "submarine": "पनडुब्बी", "siege": "घेराबंदी"},
+    "id": {"cruiser": "kapal penjelajah", "destroyer": "kapal perusak",
+           "battleship": "kapal tempur", "aircraft carrier": "kapal induk",
+           "submarine": "kapal selam", "siege": "pengepungan"},
+    "es": {"cruiser": "crucero", "destroyer": "destructor", "battleship": "acorazado",
+           "aircraft carrier": "portaaviones", "submarine": "submarino", "siege": "sitio"},
+    "pt": {"cruiser": "cruzador", "destroyer": "contratorpedeiro", "battleship": "encouraçado",
+           "aircraft carrier": "porta-aviões", "submarine": "submarino", "siege": "cerco"},
+    "de": {"cruiser": "Kreuzer", "destroyer": "Zerstörer", "battleship": "Schlachtschiff",
+           "aircraft carrier": "Flugzeugträger", "submarine": "U-Boot", "siege": "Belagerung"},
+}
+
 SEO_SYSTEM = (
     "You are an elite international YouTube growth strategist, military-history translator "
     "and dubbing adapter. You localise, you do not transliterate. Keep every historical fact, "
-    "date, number, place name and casualty figure EXACTLY as in the English source."
+    "date, number, place name and casualty figure EXACTLY as in the English source. "
+    "Use CORRECT military and naval terminology in the target language — never translate a "
+    "ship class or weapon with a everyday homophone (a 'cruiser' is a warship, not a flood, "
+    "not a car). When unsure, keep the standard English term rather than inventing one."
 )
 
 
@@ -241,7 +267,11 @@ def seo_prompt(title: str, description: str, narration: str, langs: tuple) -> st
         f'  "tags": {TAGS_MAX} localized search keywords (war history, battle name, era, country)\n'
         '  "narration": a DUB-READY adaptation of the English narration — same facts, same length\n'
         "     in spoken time, natural spoken rhythm, no stage directions, no brackets, no emoji.\n\n"
-        "Rules: never use < or >. Keep brand names (History Unsealed) intact. Keep dates and\n"
+        + "".join(
+            f"\nTERMINOLOGY for {c}: "
+            + "; ".join(f"{en} = {loc}" for en, loc in MILITARY_GLOSSARY[c].items())
+            for c in langs if c in MILITARY_GLOSSARY)
+        + "\n\nRules: never use < or >. Keep brand names (History Unsealed) intact. Keep dates and\n"
         "numbers identical. The narration must be speakable in the same number of seconds as\n"
         "the English one. Return ONLY valid JSON keyed by language code."
     )
@@ -256,7 +286,10 @@ def translate_all(title: str, description: str, narration: str, langs: tuple = T
     token budget, and any language still missing gets one individual retry."""
     data: dict = {}
     batches = [tuple(langs[i:i + batch_size]) for i in range(0, len(langs), batch_size)]
-    for group in batches:
+    import time as _time
+    for bi, group in enumerate(batches):
+        if bi:
+            _time.sleep(BATCH_PAUSE_S)      # stay clear of provider rate limits
         got = _llm_json(seo_prompt(title, description, narration, group), SEO_SYSTEM,
                         groq_key=groq_key, gemini_key=gemini_key) or {}
         if isinstance(got, dict):
@@ -265,13 +298,17 @@ def translate_all(title: str, description: str, narration: str, langs: tuple = T
               flush=True)
     missing = tuple(c for c in langs if not data.get(c))
     for c in missing:
-        got = _llm_json(seo_prompt(title, description, narration, (c,)), SEO_SYSTEM,
-                        groq_key=groq_key, gemini_key=gemini_key) or {}
-        if isinstance(got, dict) and got.get(c):
-            data[c] = got[c]
-            print(f"[SEO] retry {c} -> ok", flush=True)
-        else:
-            print(f"[SEO] retry {c} -> still missing", flush=True)
+        for attempt in range(LANG_RETRIES):
+            _time.sleep(BATCH_PAUSE_S)
+            # second attempt goes straight to the fallback provider
+            gk = "" if attempt else groq_key
+            got = _llm_json(seo_prompt(title, description, narration, (c,)), SEO_SYSTEM,
+                            groq_key=gk, gemini_key=gemini_key) or {}
+            if isinstance(got, dict) and got.get(c):
+                data[c] = got[c]
+                print(f"[SEO] retry {c} (attempt {attempt + 1}) -> ok", flush=True)
+                break
+            print(f"[SEO] retry {c} (attempt {attempt + 1}) -> still missing", flush=True)
     out = {}
     for c in langs:
         row = data.get(c) or {}
@@ -296,7 +333,8 @@ def translate_all(title: str, description: str, narration: str, langs: tuple = T
 # --------------------------------------------------------------------------- dubbing
 def dub_language(lang: str, narration: str, work_dir: str | Path, english_voice_dur: float,
                  total_dur: float, speech_off: float = 0.45, seed: int = 42,
-                 master_mp4: Optional[str] = None, mix_bed: bool = True) -> dict:
+                 master_mp4: Optional[str] = None, mix_bed: bool = True,
+                 mux_mp4: bool = False) -> dict:
     """Synthesize, time-fit, mix and mux one language. Never raises."""
     from voice_engine_v15 import synthesize_voice_v15, mix_cinema_audio_v15
     work = Path(work_dir)
@@ -347,7 +385,7 @@ def dub_language(lang: str, narration: str, work_dir: str | Path, english_voice_
         else:
             audio_for_mux = str(fit_mp3)
 
-        if master_mp4 and Path(master_mp4).exists():
+        if mux_mp4 and master_mp4 and Path(master_mp4).exists():
             dub_mp4 = dub_dir / f"dub_{lang}.mp4"
             subprocess.run([FFMPEG, "-y", "-v", "error", "-i", str(master_mp4),
                             "-i", audio_for_mux, "-map", "0:v:0", "-map", "1:a:0",
@@ -413,7 +451,8 @@ def run_seo_dubbing(script: dict, ev: dict, work_dir: str | Path, master_mp4: st
                     english_voice_dur: float, total_dur: float, words: list,
                     speech_off: float = 0.45, video_id: Optional[str] = None,
                     langs: tuple = TARGET_LANGS, enabled: bool = True,
-                    do_dub: bool = True, do_captions: bool = True) -> dict:
+                    do_dub: bool = True, do_captions: bool = True,
+                    mux_mp4: bool = False) -> dict:
     """Full 8-language pass. Returns a manifest; never raises into the publish path."""
     work = Path(work_dir)
     dub_dir = work / "dubbing"
@@ -447,7 +486,7 @@ def run_seo_dubbing(script: dict, ev: dict, work_dir: str | Path, master_mp4: st
         if do_dub:
             manifest["dubs"][code] = dub_language(
                 code, row["narration"], work, english_voice_dur, total_dur,
-                speech_off=speech_off, master_mp4=master_mp4)
+                speech_off=speech_off, master_mp4=master_mp4, mux_mp4=mux_mp4)
 
     if video_id:
         try:

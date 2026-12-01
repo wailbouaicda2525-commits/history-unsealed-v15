@@ -207,7 +207,8 @@ def main():
         ve.synthesize_voice_v15, ve.mix_cinema_audio_v15 = fake_syn, fake_mix
         try:
             res = sd.dub_language("es", "En 1796 una flota zarpó.", td,
-                                  english_voice_dur=3.0, total_dur=3.0, master_mp4=str(mp4))
+                                  english_voice_dur=3.0, total_dur=3.0, master_mp4=str(mp4),
+                                  mux_mp4=True)
             check("dub reported ok", res.get("ok") is True, res.get("error", ""))
             check("dub mp3 written", Path(res["mp3"]).exists())
             check("dub mp4 written", Path(res["mp4"]).exists())
@@ -232,7 +233,7 @@ def main():
                     raise RuntimeError("The service closed the connection (close code 1006)")
                 return fake_syn(text, out_mp3, voice=voice)
             ve.synthesize_voice_v15 = flaky_syn
-            rec = sd.dub_language("ru", "текст", td, 3.0, 3.0, master_mp4=str(mp4))
+            rec = sd.dub_language("ru", "текст", td, 3.0, 3.0, master_mp4=str(mp4), mux_mp4=True)
             check("transient TTS drop recovered by retry", rec.get("ok") is True, rec.get("error", ""))
             check("retry actually re-attempted", len(attempts) >= 3, str(len(attempts)))
             check("fallback voice used when primary keeps failing",
@@ -304,6 +305,37 @@ def main():
     check("report says 8 languages", rep["language_count"] == 8)
     check("report documents the audio-track API limit", "not available" in rep["audio_tracks_api"])
     check("report keeps English original", rep["original_language"] == "en")
+    # package stays small by default: audio + subtitles, not 8 full videos
+    check("full MP4 mux is off by default", cfg["seo_dubbing"]["mux_full_mp4"] is False)
+    with tempfile.TemporaryDirectory() as td2:
+        import voice_engine_v15 as ve2
+        rs, rm = ve2.synthesize_voice_v15, ve2.mix_cinema_audio_v15
+        def syn2(text, out_mp3, voice="x", rate="+0%", pitch="+0Hz"):
+            subprocess.run([sd.FFMPEG, "-y", "-v", "error", "-f", "lavfi",
+                            "-i", "sine=frequency=330:duration=2", "-c:a", "libmp3lame",
+                            str(out_mp3)], check=True)
+            return 2.0, WORDS
+        def mix2(v, t, s, o, seed=42, sfx_plan=None):
+            subprocess.run([sd.FFMPEG, "-y", "-v", "error", "-i", str(v), "-c:a", "aac", str(o)],
+                           check=True)
+            return None, None
+        ve2.synthesize_voice_v15, ve2.mix_cinema_audio_v15 = syn2, mix2
+        try:
+            light = sd.dub_language("fr", "texte", td2, 2.0, 2.0, master_mp4=None)
+            check("default dub produces audio only", light.get("ok") and not light.get("mp4"),
+                  str(light.get("mp4")))
+            check("default dub still writes the mp3", Path(light["mp3"]).exists())
+        finally:
+            ve2.synthesize_voice_v15, ve2.mix_cinema_audio_v15 = rs, rm
+    # terminology guard
+    gp = sd.seo_prompt("A destroyer sank a cruiser", "d", "n", ("ar", "hi", "ru"))
+    check("Arabic naval glossary injected", "طراد" in gp and "مدمرة" in gp)
+    check("Hindi naval glossary injected", "विध्वंसक" in gp)
+    check("Russian naval glossary injected", "крейсер" in gp)
+    check("system prompt demands correct military terms", "CORRECT military" in sd.SEO_SYSTEM)
+    check("all 8 languages have a glossary", len(sd.MILITARY_GLOSSARY) == 8)
+    check("translation batches are paced", sd.BATCH_PAUSE_S > 0)
+    check("lost languages retried twice", sd.LANG_RETRIES == 2)
 
     print("=" * 78)
     print(f"RESULT: {len(PASS)} passed, {len(FAIL)} failed")

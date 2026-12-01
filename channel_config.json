@@ -240,6 +240,8 @@
     "youtube_audio_tracks": "public API cannot attach multi-language audio; dubbing/<lang>.mp3 packaged for Studio > Subtitles > Add language > Audio",
     "facebook": "English reel + English caption (Reels has no multi-audio); localized caption optional",
     "facebook_localized_caption": false,
-    "legacy_7lang_path": "disabled — the 8-language engine owns localization now"
+    "legacy_7lang_path": "disabled — the 8-language engine owns localization now",
+    "mux_full_mp4": false,
+    "package_contents": "8 dubbed mp3 + 8 translated srt + manifest (small, Drive-friendly). Full dubbed MP4 optional via mux_full_mp4."
   }
 }
