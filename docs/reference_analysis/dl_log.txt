@@ -21,8 +21,8 @@
 [youtube] Extracting URL: https://youtu.be/3LcZVcXQDxk
 [youtube] 3LcZVcXQDxk: Downloading webpage
 [youtube] 3LcZVcXQDxk: Downloading mweb client config
-[debug] [youtube] Forcing "tv" player JS variant for player 7c6eea4a
-        original url = /s/player/7c6eea4a/player_es6.vflset/en_US/base.js
+[debug] [youtube] Forcing "tv" player JS variant for player b485e332
+        original url = /s/player/b485e332/player_es6.vflset/en_US/base.js
 [debug] [youtube] 3LcZVcXQDxk: Detected experiment to bind GVS PO Token to video ID for mweb client
 [youtube] 3LcZVcXQDxk: Downloading mweb player API JSON
 [debug] [youtube] 3LcZVcXQDxk: mweb player response playability status: LOGIN_REQUIRED
@@ -171,6 +171,7 @@ ERROR: [youtube] 3LcZVcXQDxk: Sign in to confirm you’re not a bot. This helps 
 [debug] [youtube] [jsc] JS Challenge Providers: bun (unavailable), deno, node (unavailable), quickjs (unavailable)
 [youtube] Extracting URL: https://youtu.be/3LcZVcXQDxk
 [youtube] 3LcZVcXQDxk: Downloading webpage
+[debug] [youtube] Parsed initial data from dedicated script element
 [debug] [youtube] Forcing "tv" player JS variant for player b485e332
         original url = /s/player/b485e332/player_es6.vflset/en_US/base.js
 [youtube] 3LcZVcXQDxk: Downloading android player API JSON
