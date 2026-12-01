@@ -46,7 +46,7 @@ the narration stays on one subject.**
   all parallel chapter workers. Every photo/clip is claimed exactly once; a hard exclusion
   (not a soft penalty) removes claimed assets from every later pick. Cross-worker races are
   re-resolved to a fresh alternative or an honest typed card.
-- **Mid-beat second shot:** beats ≥12s slap a SECOND, different photo of the SAME idea at the
+- **Mid-beat second shot:** beats ≥10.5s slap a SECOND, different photo of the SAME idea at the
   midpoint (paper-rip + camera-shutter SFX, reversed settle rotation, ledger swaps to the new
   source). One subject, constantly changing pictures.
 - **Broad harvest:** up to ~200 distinct photos/episode — 11 linked Wikipedia articles +

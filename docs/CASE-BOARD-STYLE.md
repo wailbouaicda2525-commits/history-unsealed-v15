@@ -51,7 +51,7 @@ that exact art direction into the documentary montage, beat by beat.
    Commons bitmap search (≤6 candidate URLs, already-used URLs excluded so the same
    entity yields a DIFFERENT photo); ≤8 fetches/chapter, 0.3s politeness, cached +
    manifested (`director_cache/images_manifest.json`), recorded in the beat plan.
-5. **Second shot** — beats ≥12s with fresh supply pin a SECOND different photo of the same
+5. **Second shot** — beats ≥10.5s with fresh supply pin a SECOND different photo of the same
    idea at the midpoint: paper-rip + shutter SFX, reversed settle rotation, source ledger
    swaps. The narration stays on one subject while the picture keeps changing.
 6. **Fallback** — typed EXHIBIT card (index-card rules, marker-circled headline,
