@@ -33,9 +33,30 @@ narrated — person, place, weapon, document, date… — and pin a matching vis
 3. It scores the full archival pool (photos with source manifest, verified moving clips,
    Esri satellite maps) against those entities.
 4. If the pool lacks a match it **fetches a real archival visual on demand**
-   (Wikipedia page image → Commons search, ≤6 fetches/chapter, cached, ledgered).
+   (Wikipedia page image → Commons search, ≤8 fetches/chapter, cached, ledgered).
 5. Honest fallback: a typed evidence card / circled satellite map — never unrelated footage.
 6. Every chapter emits `beat_plan_chXX.json` (QA artifact) proving the cadence + matches.
+
+## Variety engine (owner rule 2026-12-01: NO photo ever repeats)
+
+**Lots of different pictures — the same image NEVER appears twice in the film, even while
+the narration stays on one subject.**
+
+- **Episode-wide no-repeat registry** (`director_used_<episode>.json`, flock-locked) shared by
+  all parallel chapter workers. Every photo/clip is claimed exactly once; a hard exclusion
+  (not a soft penalty) removes claimed assets from every later pick. Cross-worker races are
+  re-resolved to a fresh alternative or an honest typed card.
+- **Mid-beat second shot:** beats ≥12s slap a SECOND, different photo of the SAME idea at the
+  midpoint (paper-rip + camera-shutter SFX, reversed settle rotation, ledger swaps to the new
+  source). One subject, constantly changing pictures.
+- **Broad harvest:** up to ~200 distinct photos/episode — 11 linked Wikipedia articles +
+  a wide Commons gallery of the topic itself (`harvest_commons_topic_images`, ≤90 URLs),
+  perceptual-hash deduped at download. Up to 64 verified moving clips, full pool per chapter.
+- **On-demand fetches exclude already-used URLs**, so the same entity yields different photos.
+- Satellite maps are the only reusable visual, and each reuse gets a different zoom/crop
+  (`map_variant`) so the frame still never repeats.
+- Audit: `beat_plan_chXX.json` reports `second_shots` + `distinct_visuals`; the offline suite
+  (`tools/test_case_board.py`) proves 0 repeats across a simulated 3-chapter episode.
 
 ## Publishing policy (UNLOCKED by owner 2026-12-01)
 

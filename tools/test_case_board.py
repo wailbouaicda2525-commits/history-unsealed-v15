@@ -19,6 +19,10 @@ import imageio_ffmpeg
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 OUT = "/tmp/case_board_test"
 os.makedirs(OUT, exist_ok=True)
+# Fresh episode registry each test run (production gets a fresh work dir per Actions run).
+import glob as _glob
+for _f in _glob.glob(os.path.join(OUT, "director_used_*.json")):
+    os.remove(_f)
 
 # ---------------------------------------------------------------- unit checks
 from longform_v20 import (
@@ -201,6 +205,54 @@ fake_synth("Enjoying this investigation? Both official collector's books are ava
 ad_dur = render_case_board_book_ad("daily_archive", "HISTORY UNSEALED", ad_mp3, 9.0,
                                    os.path.join(OUT, "book_ad.mp4"), os.path.join(OUT, "book_ad"), mix_cinema_audio_v15)
 check("book ad rendered", os.path.exists(os.path.join(OUT, "book_ad.mp4")) and ad_dur >= 8.5)
+
+# ---------------------------------------------------------------- episode no-repeat + second shot
+# Owner rule: LOTS of different photos, the SAME image never repeats across the whole film,
+# even while the narration stays on one subject. Simulate 3 parallel-style chapters sharing
+# one episode registry and prove every real photo/clip is claimed exactly once.
+ep_dir = os.path.join(OUT, "episode")
+os.makedirs(ep_dir, exist_ok=True)
+reg = os.path.join(ep_dir, "director_used_doc_cuban_missile_crisis.json")
+if os.path.exists(reg):
+    os.remove(reg)
+ep_img_dir = os.path.join(ep_dir, "images")
+os.makedirs(ep_img_dir, exist_ok=True)
+ep_manifest = {}
+ep_photos = []
+for i in range(22):
+    im = np.full((720, 1080, 3), 50 + (i * 7) % 150, np.uint8)
+    cv2.circle(im, (200 + (i * 37) % 700, 360), 120, (int(60 + i * 5), 90, 70), -1)
+    p = os.path.join(ep_img_dir, f"arch_{i+1:02d}.jpg")
+    cv2.imwrite(p, im)
+    ep_photos.append(p)
+    ep_manifest[os.path.abspath(p)] = f"https://upload.wikimedia.org/wikipedia/commons/Cuban_missile_crisis_detail_{i+1:02d}_1962.jpg"
+json.dump(ep_manifest, open(os.path.join(ep_img_dir, "images_manifest.json"), "w"), indent=1)
+ep_ev = dict(ev)
+ep_ev["id"] = "doc:cuban_missile_crisis"
+ep_ev["images"] = ep_photos
+ep_clips = [dict(clips[0], path=clip_path, tag=f"Soviet missile convoy Cuba detail {k} 1962") for k in range(2)]
+
+all_real_paths = []
+per_chapter_paths = []
+shot2_count = 0
+for ci in range(3):
+    cdir = os.path.join(ep_dir, f"ch_{ci+1:02d}")
+    bts, _ = plan_chapter_beats(words, speech_off, voice_dur, total_dur, ep_ev, ep_photos, ep_clips,
+                                work_dir=cdir, chapter_idx=ci, allow_fetch=False, seed=1962)
+    ch_paths = []
+    for b in bts:
+        if b.get("path") and b["kind"] in ("photo", "video"):
+            ch_paths.append(b["path"]); all_real_paths.append(b["path"])
+        s2 = b.get("shot2")
+        if s2 and s2.get("path"):
+            ch_paths.append(s2["path"]); all_real_paths.append(s2["path"]); shot2_count += 1
+    per_chapter_paths.append(ch_paths)
+
+check("no photo/clip repeats across the WHOLE episode", len(all_real_paths) == len(set(all_real_paths)))
+check("no photo repeats WITHIN any chapter", all(len(c) == len(set(c)) for c in per_chapter_paths))
+check("mid-beat second shots present (variety on one subject)", shot2_count >= 1)
+check("registry recorded the claims", os.path.exists(reg) and len(json.load(open(reg))["paths"]) == len(set(all_real_paths)))
+print(f"  episode: {len(all_real_paths)} distinct real visuals across 3 chapters, {shot2_count} mid-beat swaps, 0 repeats")
 
 print("\nALL CHECKS PASSED ✔")
 print("QA strip:", os.path.join(OUT, "chapter_qa.jpg"))

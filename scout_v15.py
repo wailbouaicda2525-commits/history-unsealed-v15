@@ -362,6 +362,45 @@ def fetch_extra_page_images(page_titles, max_imgs=8):
     return urls
 
 
+def harvest_commons_topic_images(topic, year="", max_imgs=70):
+    """Harvest MANY distinct authentic photos of the SAME event/person from Wikimedia Commons.
+
+    Owner rule: lots of different pictures, never the same one repeating — even while the
+    narration stays on one subject. This pulls a broad gallery of the topic itself (different
+    angles, details, people, places, documents) to feed the no-repeat visual director.
+    """
+    urls, seen = [], set()
+    queries = [f"{topic} {year}".strip(), str(topic)]
+    for q in queries:
+        if len(urls) >= max_imgs:
+            break
+        try:
+            api = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({
+                "action": "query", "generator": "search", "gsrsearch": f"filetype:bitmap {q}",
+                "gsrnamespace": "6", "gsrlimit": "50", "prop": "imageinfo",
+                "iiprop": "url|size|mime", "iiurlwidth": "1600", "format": "json",
+            })
+            data = _get_json(api, timeout=15)
+            pages = sorted((data.get("query", {}).get("pages", {}) or {}).values(), key=lambda x: x.get("index", 99))
+            for pg in pages:
+                title = str(pg.get("title", "")).lower()
+                if any(b in title for b in ("icon", "logo", "flag", "symbol", "locator", "diagram",
+                                            "signature", "seal", "coat_of_arms", "blank", "chart", "graph")):
+                    continue
+                for ii in pg.get("imageinfo", []):
+                    w, h = ii.get("width", 0), ii.get("height", 0)
+                    u = ii.get("thumburl") or ii.get("url")
+                    if u and w >= 550 and h >= 380 and u not in seen:
+                        seen.add(u)
+                        urls.append(u)
+                        break
+                if len(urls) >= max_imgs:
+                    break
+        except Exception:
+            continue
+    return urls
+
+
 def download_clean_images(urls, out_dir, target_count=5):
     os.makedirs(out_dir, exist_ok=True)
     saved = []

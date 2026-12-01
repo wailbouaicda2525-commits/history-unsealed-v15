@@ -45,6 +45,7 @@ except Exception:
 
 from scout_v15 import (
     _get_json, _clean_summary, fetch_extra_page_images, download_clean_images,
+    harvest_commons_topic_images,
     stitch_esri_dark_map, _pick_origin_vector, _haversine_km,
     BTC_SECRET_CATALOG, discover_live_wiki_topic_tuple,
 )
@@ -409,18 +410,24 @@ def scout_deep_documentary_v20(cfg, topic_override=None, forced_chapters=0, hist
 
     src0 = (p_sum.get("originalimage") or {}).get("source") or (p_sum.get("thumbnail") or {}).get("source")
     _add_u(src0)
-    search_titles = [wiki_title] + _fetch_linked_titles(wiki_title, limit=8)
-    for u in fetch_extra_page_images(search_titles[:3], max_imgs=18):
+    # VARIETY ENGINE: pull a BROAD gallery so the no-repeat director never reuses a photo —
+    # many linked articles + a wide Commons harvest of the topic itself (different angles,
+    # details, people, places, documents of the SAME subject).
+    search_titles = [wiki_title] + _fetch_linked_titles(wiki_title, limit=14)
+    for u in fetch_extra_page_images(search_titles[:5], max_imgs=26):
         _add_u(u)
-    if len(img_urls) < 28 and len(search_titles) > 3:
-        for u in fetch_extra_page_images(search_titles[3:7], max_imgs=18):
-            _add_u(u)
+    for u in fetch_extra_page_images(search_titles[5:11], max_imgs=26):
+        _add_u(u)
+    for u in harvest_commons_topic_images(wiki_title, yr_int, max_imgs=90):
+        _add_u(u)
 
     imgs_dir = os.path.join(work_dir, "images")
     if os.path.exists(imgs_dir):
         for fn in os.listdir(imgs_dir):
             os.remove(os.path.join(imgs_dir, fn))
-    target_imgs = min(56, max(26, target_chapters * 3))
+    # ~10 distinct photos per chapter so every 10–15s beat (and its mid-beat second shot)
+    # gets a fresh image; the episode registry guarantees none repeats across the film.
+    target_imgs = min(200, max(48, target_chapters * 10))
     saved_imgs = download_clean_images(img_urls, imgs_dir, target_count=target_imgs)
     if len(saved_imgs) < 4:
         raise RuntimeError(f"Insufficient archival photos for deep documentary '{wiki_title}'")
@@ -952,7 +959,7 @@ def main():
 
     # V100 ARCHIVE-FIRST: many distinct exact-event cuts; stock atmosphere is a strictly capped fallback.
     vdir = os.path.join(args.work_dir, "real_videos_16x9")
-    v100_clip_target = min(48, max(28, dossier["target_chapters"] * 2))
+    v100_clip_target = min(64, max(32, dossier["target_chapters"] * 3))
     real_videos = scout_real_videos_v20(
         dossier, doc_script, vdir, vertical=False,
         target_clips=v100_clip_target, dur_sec=11.5,
@@ -1011,8 +1018,9 @@ def main():
         ch_ev["display_date"] = f"CH {idx+1:02d} • {ch['chapter_title'][:22].upper()}"
         # Rotate real verified videos across chapters so every chapter stays fresh!
         if real_videos:
-            # Eight distinct moving archive plates per chapter: enough coverage to avoid a repeating four-clip loop.
-            ch_vids = [real_videos[(idx * 5 + k) % len(real_videos)] for k in range(min(8, len(real_videos)))]
+            # Pass the FULL verified clip pool to every chapter; the episode no-repeat registry
+            # claims each clip exactly once, so no moving plate ever repeats across the film.
+            ch_vids = list(real_videos)
         else:
             ch_vids = []
         jobs.append((idx, total_ch, ch, ch_ev, ch_vids, cfg, cdir))

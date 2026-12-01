@@ -41,22 +41,41 @@ that exact art direction into the documentary montage, beat by beat.
    PLACE (dossier location + gazetteer + suffixes), WEAPON gazetteer, named DOCUMENT
    patterns ("Warren Report", "Executive Order 9066"), DATE (years, month-day, clock),
    ORGANIZATION gazetteer, NUMBER (money, counts, distances).
-3. **Match** — score every asset: entity-token hit ×3, content-token overlap ×0.55,
-   type affinity, era bonus, motion preference, reuse penalty (−1.6 per prior use),
+3. **Match** — score every asset: primary-entity token hit ×4.2 (secondary ×2.4),
+   content-token overlap ×0.55, type affinity, era bonus, motion preference (+0.35),
    reconstruction penalty (−2). Maps get +2.6 on PLACE beats (red circle on exact coords).
-4. **Fetch** — score < 2.0 → Wikipedia REST page image for the entity, else Commons
-   bitmap search; ≤6 fetches/chapter, 0.3s politeness, cached + manifested
-   (`director_cache/images_manifest.json`), recorded in the beat plan.
-5. **Fallback** — typed EXHIBIT card (index-card rules, marker-circled headline,
+   **Hard no-repeat exclusion:** any photo/clip already claimed in the chapter OR in the
+   episode registry is removed from the candidate set entirely (owner rule: the same
+   image never appears twice in the film).
+4. **Fetch** — no fresh score ≥ 2.0 → Wikipedia REST page image for the entity, then a
+   Commons bitmap search (≤6 candidate URLs, already-used URLs excluded so the same
+   entity yields a DIFFERENT photo); ≤8 fetches/chapter, 0.3s politeness, cached +
+   manifested (`director_cache/images_manifest.json`), recorded in the beat plan.
+5. **Second shot** — beats ≥12s with fresh supply pin a SECOND different photo of the same
+   idea at the midpoint: paper-rip + shutter SFX, reversed settle rotation, source ledger
+   swaps. The narration stays on one subject while the picture keeps changing.
+6. **Fallback** — typed EXHIBIT card (index-card rules, marker-circled headline,
    keyphrase + topic/year lines). The idea itself is always on screen; never random footage.
-6. **Audit** — `beat_plan_chXX.json` per chapter: cadence, entities, asset, score, fetched
-   flag, source URL. Uploaded as a workflow artifact for owner QA.
+7. **Audit** — `beat_plan_chXX.json` per chapter: cadence, entities, asset, score, fetched
+   flag, source URL, `second_shots`, `distinct_visuals`. Uploaded as a workflow artifact.
+
+## Variety engine (owner hard rule: NO image repeats, ever)
+
+- Episode registry `director_used_<episode>.json` (fcntl flock) lives in the episode dir and
+  is shared by all parallel chapter workers: paths + source URLs + map-use counter. Claims
+  are atomic; a cross-worker conflict is re-resolved to a fresh alternative or a typed card.
+- Supply: up to ~200 distinct photos (11 linked articles + ≤90-URL Commons topic harvest,
+  perceptual-hash deduped) and up to 64 verified clips — the FULL pool is offered to every
+  chapter; the registry, not rotation, guarantees freshness.
+- Satellite maps may be re-circled, but every reuse renders a different zoom/crop
+  (`map_variant`), so even map frames never repeat.
 
 ## Sound (narration first)
 
 Beat-locked SFX from the director: `pin` click + `paper_rip` on the slap, `highlight`
-marker stroke at +0.42s, `stamp` on the first beat and finale. Existing ducked D-minor
-score, tape warmth and ticking clock stay under the voice at −14 LUFS.
+marker stroke at +0.42s, `stamp` on the first beat and finale; the mid-beat second shot
+adds `paper_rip` + camera `shutter` at the swap. Existing ducked D-minor score, tape
+warmth and ticking clock stay under the voice at −14 LUFS.
 
 ## Runtime & publishing policy
 
