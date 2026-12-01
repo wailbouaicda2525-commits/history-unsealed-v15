@@ -165,7 +165,8 @@ def main():
                     speech_off=speech_off, video_id=None,
                     langs=tuple(sd.get("languages") or TARGET_LANGS),
                     enabled=True, do_dub=bool(sd.get("dubbing_enabled", True)),
-                    do_captions=bool(sd.get("subtitles_enabled", True)))
+                    do_captions=bool(sd.get("subtitles_enabled", True)),
+                    mux_mp4=bool(sd.get("mux_full_mp4", False)))
                 zp = package(work_dir)
                 print(f"[DRY RUN] 8-language package: {zp} | "
                       f"SEO={len(dm.get('seo') or {})} dubs={len(dm.get('dubs') or {})}", flush=True)
@@ -210,6 +211,7 @@ def main():
             enabled=bool(sd.get("enabled", True)),
             do_dub=bool(sd.get("dubbing_enabled", True)),
             do_captions=bool(sd.get("subtitles_enabled", True)),
+            mux_mp4=bool(sd.get("mux_full_mp4", False)),
         )
         zp = package(work_dir)
         if zp:
