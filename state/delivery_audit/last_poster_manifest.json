@@ -1,8 +1,8 @@
 {
-  "title": "NEWFOUNDLAND 1796",
-  "kicker": "AUG 1796",
-  "subject": "/tmp/v20_daily_work/images/arch_02.jpg",
-  "seed": 1796032,
+  "title": "THE BATTLE OF",
+  "kicker": "1918",
+  "subject": "/tmp/v20_daily_work/images/arch_05.jpg",
+  "seed": 1918032,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
