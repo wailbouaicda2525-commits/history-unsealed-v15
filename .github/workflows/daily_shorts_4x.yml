@@ -91,6 +91,9 @@ jobs:
           python3 english_only.py
           python3 tools/test_english_only.py
 
+      - name: Verify 8-language SEO + subtitles + dubbing engine
+        run: python3 tools/test_seo_dubbing.py
+
       - name: Measure world-war supply endurance (20+ year target)
         run: python3 world_wars_infinite.py
 
@@ -130,6 +133,18 @@ jobs:
             /tmp/v20_daily_work/poster_manifest.json
             /tmp/v20_daily_work/delivery_report.json
             /tmp/v20_daily_work/daily_short_v20_qa.jpg
+
+      - name: Upload 8-language dubbing package (audio + subtitles + SEO)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dubbing-package
+          path: |
+            /tmp/v20_daily_work/dubbing/**
+            /tmp/v20_daily_work/dub_manifest.json
+            /tmp/v20_daily_work/dubbing_8_languages.zip
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Commit delivery audit (official measurements, every run)
         if: always()
