@@ -1,8 +1,8 @@
 {
-  "title": "STOPPED IMAGAWA",
-  "kicker": "1548",
-  "subject": "/tmp/v20_daily_work/images/arch_01.jpg",
-  "seed": 1548032,
+  "title": "COLONIA",
+  "kicker": "FEB\u2011MAR 1826",
+  "subject": "/tmp/v20_daily_work/images/arch_03.jpg",
+  "seed": 1826032,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
