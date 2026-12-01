@@ -1,0 +1,14 @@
+{
+  "title": "THEIR PASS",
+  "kicker": "480 BC",
+  "subject": "/tmp/v20_daily_work/images/arch_02.jpg",
+  "seed": 480032,
+  "engine": "thumbnail_procedural.render_poster",
+  "mode": "continuous_values",
+  "files": {
+    "youtube_shorts": "/tmp/v20_daily_work/poster_youtube_shorts_1080x1920.jpg",
+    "youtube_thumbnail": "/tmp/v20_daily_work/poster_youtube_thumbnail_1280x720.jpg",
+    "facebook_reels": "/tmp/v20_daily_work/poster_facebook_reels_1080x1920.jpg",
+    "facebook_feed": "/tmp/v20_daily_work/poster_facebook_feed_1080x1350.jpg"
+  }
+}
