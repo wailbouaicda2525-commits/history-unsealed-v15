@@ -157,6 +157,13 @@ def _gen_sfx(kind, rng):
         n = int(SR * 0.44)
         t = np.linspace(0, 0.44, n, endpoint=False)
         return _bp(rng.normal(0, 1, n), 1500, 4600) * np.sin(np.pi * t / 0.44) * 0.72
+    if kind == "pin":
+        # Case-board push pin: crisp plastic click + soft cork thud (Hamada case-board language).
+        n = int(SR * 0.16)
+        t = np.linspace(0, 0.16, n, endpoint=False)
+        click = _bp(rng.normal(0, 1, n), 2600, 8200) * np.exp(-t / 0.006)
+        thud = np.sin(2 * np.pi * (170 * np.exp(-t * 22) + 60) * t) * np.exp(-t / 0.030)
+        return click * 0.9 + thud * 0.8
     if kind == "laser":
         # Crisp crimson split-screen laser slice!
         n = int(SR * 0.42)

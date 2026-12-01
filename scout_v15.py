@@ -366,6 +366,13 @@ def download_clean_images(urls, out_dir, target_count=5):
     os.makedirs(out_dir, exist_ok=True)
     saved = []
     seen_hashes = set()
+    manifest = {}
+    manifest_path = os.path.join(out_dir, "images_manifest.json")
+    if os.path.exists(manifest_path):
+        try:
+            manifest = json.load(open(manifest_path, encoding="utf-8"))
+        except Exception:
+            manifest = {}
     for idx, url in enumerate(urls):
         if len(saved) >= target_count:
             break
@@ -389,9 +396,15 @@ def download_clean_images(urls, out_dir, target_count=5):
             out_p = os.path.join(out_dir, f"arch_{len(saved)+1:02d}.jpg")
             im.save(out_p, "JPEG", quality=92)
             saved.append(out_p)
+            # Case-board semantic director needs the source identity of every photo.
+            manifest[os.path.abspath(out_p)] = url
             time.sleep(0.35)
         except Exception:
             continue
+    try:
+        json.dump(manifest, open(manifest_path, "w", encoding="utf-8"), indent=1)
+    except Exception:
+        pass
     return saved
 
 

@@ -4,6 +4,20 @@
   "voice": "en-US-ChristopherNeural",
   "voice_rate": "+3%",
   "voice_pitch": "-2Hz",
+  "design_system": "HAMADA CASE BOARD 2025 — Behance gallery 229543797 (owner-approved montage)",
+  "youtube_policy": {
+    "longform_only": true,
+    "daily_publish_et": "19:00",
+    "runtime_minutes": { "min": 10, "max": 50 },
+    "random_topic_selection": true,
+    "topic_duplicate_protection": true
+  },
+  "visual_director": {
+    "beat_seconds": { "min": 10, "target": 12, "max": 15 },
+    "entities": ["PERSON", "PLACE", "WEAPON", "DOCUMENT", "DATE", "ORGANIZATION", "NUMBER"],
+    "fetch_missing_visuals": true,
+    "fetch_budget_per_chapter": 6
+  },
   "hashtags": "#Shorts #USHistory #HistoryUnsealed #OnThisDay #HistoryDocumentary #AmericanHistory #UntoldHistory",
   "description_footer": "📚 OFFICIAL ILLUSTRATED COLLECTOR'S BOOKS — AVAILABLE NOW ON AMAZON:\n📘 Book 1 — HISTORY UNSEALED (86 Full-Color Pages • 25 Hidden Turning Points That Rewrote History):\n👉 Amazon Kindle ($8.99 • FREE with Kindle Unlimited): https://www.amazon.com/dp/B0GYB2WDDW\n📕 Book 2 — THE DECLASSIFIED VAULT (86 Full-Color Pages • 25 Secret Cold War, CIA & KGB Operations):\n👉 Full-Color Paperback ($22.99) & Kindle ($8.99 • FREE with Kindle Unlimited): https://www.amazon.com/dp/B0HT8718HT\n👉 Direct Amazon Kindle Edition: https://www.amazon.com/dp/B0H5BZFQQS\n\nEvery day on History Unsealed (@historyUnsealed-Docs), we break open verified archival dossiers to uncover the turning points, mysteries, and forgotten truths that shaped American and world history — using real archival photography and live satellite cartography.\n\nSubscribe for full-length illustrated documentaries every day.",
   "weekly_title_template": "7 Days That Shook History — Full Weekly Documentary ({week})",

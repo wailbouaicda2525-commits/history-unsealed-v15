@@ -1,10 +1,17 @@
-name: History Unsealed — 4x Daily V20.5 CINEMA Shorts
+name: "History Unsealed — Shorts Factory (PARKED — long-form-only policy)"
 
 on:
-  # schedule: disabled (triggered on-time via cron-job.org workflow_dispatch)
+  # OWNER POLICY 2026-12-01: YouTube = LONG-FORM ONLY (daily 10–50 min case-board doc at 19:00 ET).
+  # Schedule stays disabled AND run_daily_v20.py self-blocks external cron-job.org dispatches
+  # unless the owner explicitly sets the override input below.
+  # schedule:
     # - cron: '30 12,16,20,0 * * *'
   workflow_dispatch:
     inputs:
+      force_short_override:
+        description: 'Owner override: produce a Short despite the long-form-only policy (true/false)'
+        required: false
+        default: 'false'
       month:
         description: 'Optional month override (1-12, 0 = today UTC)'
         required: false
@@ -65,6 +72,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
           PRIVACY_STATUS: ${{ github.event.inputs.privacy || 'public' }}
+          FORCE_SHORT_OVERRIDE: ${{ github.event.inputs.force_short_override == 'true' && '1' || '0' }}
         run: |
           python3 run_daily_v20.py --month "${{ github.event.inputs.month || '0' }}" --day "${{ github.event.inputs.day || '0' }}" --topic "${{ github.event.inputs.topic || '' }}"
 

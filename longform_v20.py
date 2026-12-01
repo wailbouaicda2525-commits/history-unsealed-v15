@@ -1,13 +1,23 @@
 """
-longform_v20.py — V20.5 CINEMA BEAST ADAPTIVE DEEP DOCUMENTARY ENGINE (12–30 MIN • 1920x1080 24fps)
+longform_v20.py — V21 CASE-BOARD ADAPTIVE DOCUMENTARY ENGINE (10–50 MIN • 1920x1080 24fps)
+Owner policy (2026-12-01):
+  * DAILY auto-publish at 19:00 US Eastern (native YouTube publishAt, DST-safe).
+  * RANDOM unused-topic selection with permanent topic-duplicate protection.
+  * Adaptive runtime: a limited topic stays a short ~10–13 min film; a deep, source-rich
+    topic grows into a documentary up to 50 minutes MAX — never forced to an hour.
+  * Montage design: Hamada SR "Hamada's Case (Portfolio 2025)" (Behance 229543797) —
+    detective case board, pinned evidence, red yarn, torn paper, marker annotations.
+  * Every 10–15 seconds the semantic visual director understands the narrated idea
+    (PERSON / PLACE / WEAPON / DOCUMENT / DATE / ORG / NUMBER) and pins a matching
+    visual — fetching a real archival one on demand when the pool lacks it.
 Upgrades over V15:
   1. STRICT STORY-LOCKED REAL MOVING VIDEO CLIPS (Exact Wikipedia/Commons/NASA/Internet Archive
      footage of THAT EXACT EVENT + Groq AI Picture Editor Judge >= 8/10 approving era-matched Pixabay HD B-Roll!)
   2. LIVE 2026 GROQ SHOWRUNNER (qwen/qwen3.8-27b primary + openai/gpt-oss-120b backup — zero 404s!)
   3. FULL TRIPLE BOOK MARKETING FUNNEL ('Unsealed Archives Press'):
-       - Mid-Video FULL-SCREEN 11-second Narrated 2-Book Commercial Break right at the halfway mark!
-       - Sleek floating 3D Book Promo Banner in Chapters 2 & N-1!
-       - Full 2-Book 3D Collector's Finale Outro on the final chapter!
+       - Mid-Video FULL-SCREEN Narrated 2-Book Commercial Break right at the halfway mark!
+       - Sleek floating Book Promo note in Chapters 2 & N-1!
+       - Full 2-Book Collector's Finale Outro on the final chapter!
   4. EXACT CLICKABLE YOUTUBE TIMELINE CHAPTERS (00:00 format matched to actual rendered chapter durations!)
   5. VIRAL SPLIT-SCREEN REAL-ARCHIVAL THUMBNAIL (auto-picks real archival human/event photos via face+contrast
      scoring, crimson diagonal slash, massive WHITE+RED impact headline, tilted red archival stamp!)
@@ -18,6 +28,7 @@ import gc
 import ssl
 import json
 import time
+import random
 import shutil
 import argparse
 import subprocess
@@ -49,7 +60,12 @@ from renderer_v20_cinema import (
 from uploader_v15 import upload_video_to_youtube, send_telegram, pick_us_prime_publish_at
 from supernova_core import force_dry_run, scheduled_build_is_held
 from living_chronicle_core import write_living_chronicle_manifest
-from living_chronicle_renderer import render_living_chronicle_chapter
+from case_board_renderer import (
+    render_case_board_chapter,
+    render_case_board_cold_open,
+    render_case_board_book_ad,
+)
+from segment_director_v21 import plan_chapter_beats
 from v100_living_archive import (
     build_episode_plan,
     release_gate_allows,
@@ -219,19 +235,85 @@ def _fetch_linked_titles(wiki_title, limit=10):
         return []
 
 
+# Owner runtime policy: 10 minutes minimum, 50 minutes HARD maximum.
+RUNTIME_MIN_SEC = 10 * 60
+RUNTIME_MAX_SEC = 50 * 60
+MIN_CHAPTERS, MAX_CHAPTERS = 5, 19
+
+
 def compute_adaptive_chapters(sections, forced_chapters=0):
-    # Epic Deep-Dive Documentary Mode (34-45 min -> max Watch Time Hours, TV sessions & 5-8 mid-roll RPM!)
+    """Depth-proportional runtime: limited topic -> short film (~10–13 min);
+    deep multi-source dossier -> flagship documentary (up to ~50 min MAX)."""
     if forced_chapters and forced_chapters >= 3:
-        return min(22, forced_chapters)
+        return max(MIN_CHAPTERS, min(MAX_CHAPTERS, forced_chapters))
     total_chars = sum(len(b) for _, b in sections)
     n_sec = len(sections)
-    if total_chars >= 34000 and n_sec >= 10:
-        return 18  # ~42-45 min flagship cinema epic
+    if total_chars >= 42000 and n_sec >= 12:
+        return 19  # ~46–50 min flagship case-board epic (hard-capped at assembly)
+    if total_chars >= 30000 and n_sec >= 10:
+        return 17  # ~41–46 min deep documentary
     if total_chars >= 20000 and n_sec >= 7:
-        return 16  # ~37-41 min deep documentary
-    if total_chars >= 10000:
-        return 15  # ~34-38 min deep documentary
-    return 14      # ~32-36 min focused epic dossier
+        return 14  # ~34–38 min deep documentary
+    if total_chars >= 12000:
+        return 11  # ~26–30 min focused documentary
+    if total_chars >= 6500:
+        return 8   # ~19–22 min compact documentary
+    return 5       # ~11–13 min short dossier — limited topics STAY short
+
+
+def _topic_slug(title):
+    return re.sub(r"[^a-z0-9]+", "_", str(title).lower()).strip("_")
+
+
+def _topic_fingerprint(title):
+    """Normalized token set for fuzzy duplicate protection (Pearl Harbor == Attack on Pearl Harbor)."""
+    stop = {"the", "of", "a", "an", "on", "in", "at", "and", "attack", "sinking",
+            "eruption", "discovery", "battle", "great", "incident", "event",
+            "disaster", "scandal", "program", "first", "us", "rms", "ss", "ad",
+            "in_the", "united", "states", "american"}
+    toks = {t for t in re.findall(r"[a-z0-9]+", str(title).lower()) if t not in stop and len(t) >= 3}
+    return toks
+
+
+def _resolve_wiki_title(keyword):
+    """Resolve a free-form brief keyword to a real Wikipedia article title (or None)."""
+    try:
+        api = "https://en.wikipedia.org/api/rest_v1/page/summary/" + urllib.parse.quote(str(keyword).replace(" ", "_"))
+        p = _get_json(api, timeout=12)
+        if p.get("type") in ("standard", "https://mediawiki.org/wiki/HyperSwitch/errors/not_found"):
+            t = p.get("title")
+            if t and p.get("type") == "standard":
+                return t
+    except Exception:
+        pass
+    try:
+        api = "https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode({
+            "action": "query", "list": "search", "srsearch": str(keyword), "srlimit": "1", "format": "json",
+        })
+        data = _get_json(api, timeout=12)
+        hits = data.get("query", {}).get("search", [])
+        if hits:
+            return hits[0].get("title")
+    except Exception:
+        pass
+    return None
+
+
+def _already_covered(title, hist):
+    """Permanent topic-duplicate protection: exact id slug OR >=0.8 token overlap."""
+    fp = _topic_fingerprint(title)
+    if not fp:
+        return False
+    slug = _topic_slug(title)
+    for item in hist or []:
+        hid = str(item.get("id", ""))
+        hslug = hid.split(":", 1)[-1]
+        if hslug == slug:
+            return True
+        hfp = _topic_fingerprint(hslug.replace("_", " ")) | _topic_fingerprint(item.get("wiki_title", ""))
+        if hfp and len(fp & hfp) / max(1, len(fp | hfp)) >= 0.8:
+            return True
+    return False
 
 
 def scout_deep_documentary_v20(cfg, topic_override=None, forced_chapters=0, history_path="state/longform_log.json", work_dir="/tmp/v20_longform"):
@@ -244,25 +326,45 @@ def scout_deep_documentary_v20(cfg, topic_override=None, forced_chapters=0, hist
             pass
 
     catalog = BTC_SECRET_CATALOG if cfg["mode"] == "behind_the_curtain" else DAILY_ARCHIVE_LONGFORM_CATALOG
+    hist = []
+    if os.path.exists(history_path):
+        try:
+            hist = json.load(open(history_path, encoding="utf-8"))
+        except Exception:
+            hist = []
     chosen = None
     if topic_override:
         for item in catalog:
             if topic_override.lower() in item[0].lower():
                 chosen = item
                 break
+        if chosen is None:
+            # Winner-Clone briefs may name topics outside the curated catalog — honor them
+            # only if the topic has never been covered (duplicate protection stays ON).
+            if not _already_covered(topic_override, hist):
+                resolved = _resolve_wiki_title(topic_override)
+                if resolved and not _already_covered(resolved, hist):
+                    chosen = (resolved, "", "UNITED STATES", 38.9072, -77.0369, f"The True Untold Story Behind {resolved}")
+                else:
+                    print(f"[WINNER-CLONE] Brief '{topic_override}' did not resolve to a fresh Wikipedia article; falling back to random uncovered topic.")
     if chosen is None:
+        # OWNER POLICY: daily RANDOM pick among never-covered topics (date-seeded, reproducible).
+        unused = []
         for item in catalog:
-            cid = f"doc:{re.sub(r'[^a-z0-9]+', '_', item[0].lower())}"
-            if cid not in used_ids:
-                chosen = item
-                break
+            cid = f"doc:{_topic_slug(item[0])}"
+            if cid not in used_ids and not _already_covered(item[0], hist):
+                unused.append(item)
+        if unused:
+            day_seed = int(datetime.now(timezone.utc).strftime("%Y%m%d"))
+            chosen = random.Random(day_seed).choice(unused)
+            print(f"[RANDOM TOPIC] {len(unused)} uncovered topics remain; date-seeded pick -> '{chosen[0]}'")
     if chosen is None:
-        print(f"[DEEP SCOUT V20] Curated catalog finished ({len(catalog)} episodes); engaging 365-Day Infinite Live Discovery...")
+        print(f"[DEEP SCOUT V21] Curated catalog finished ({len(catalog)} episodes); engaging 365-Day Infinite Live Discovery...")
         live_t = discover_live_wiki_topic_tuple(cfg["mode"], used_ids, min_summary_chars=320, require_deep=True, id_prefix="doc")
-        if live_t:
+        if live_t and not _already_covered(live_t[0], hist):
             chosen = live_t
     if chosen is None:
-        chosen = catalog[0]
+        raise RuntimeError("[TOPIC DUPLICATE PROTECTION] Every candidate topic is already covered; refusing to repeat. Discovery will retry next run.")
 
     wiki_title, year_str, loc_label, lat, lon, hook_hint = chosen
     doc_id = f"doc:{re.sub(r'[^a-z0-9]+', '_', wiki_title.lower())}"
@@ -276,6 +378,22 @@ def scout_deep_documentary_v20(cfg, topic_override=None, forced_chapters=0, hist
     if "lat" in coords and "lon" in coords:
         lat, lon = float(coords["lat"]), float(coords["lon"])
     sections = _fetch_full_wiki_sections(wiki_title)
+    # Runtime floor (>=10 min): if the main article is thin, deepen the dossier with REAL
+    # extracts from its own linked articles instead of padding with fluff.
+    extra_sources = []
+    if sum(len(b) for _, b in sections) < 9000:
+        for lt in _fetch_linked_titles(wiki_title, limit=6)[:4]:
+            try:
+                for head, body in _fetch_full_wiki_sections(lt)[:3]:
+                    if len(body) > 200:
+                        sections.append((f"{lt} — {head}", body[:4000]))
+                extra_sources.append("https://en.wikipedia.org/wiki/" + urllib.parse.quote(lt.replace(" ", "_")))
+            except Exception:
+                continue
+            if sum(len(b) for _, b in sections) >= 14000:
+                break
+        if extra_sources:
+            print(f"[DOSSIER DEEPENED] +{len(extra_sources)} linked primary articles to honor the 10-min floor honestly.")
     target_chapters = compute_adaptive_chapters(sections, forced_chapters=forced_chapters)
 
     img_urls = []
@@ -302,7 +420,7 @@ def scout_deep_documentary_v20(cfg, topic_override=None, forced_chapters=0, hist
     if os.path.exists(imgs_dir):
         for fn in os.listdir(imgs_dir):
             os.remove(os.path.join(imgs_dir, fn))
-    target_imgs = min(44, max(26, target_chapters * 2 + 6))
+    target_imgs = min(56, max(26, target_chapters * 3))
     saved_imgs = download_clean_images(img_urls, imgs_dir, target_count=target_imgs)
     if len(saved_imgs) < 4:
         raise RuntimeError(f"Insufficient archival photos for deep documentary '{wiki_title}'")
@@ -339,11 +457,13 @@ def scout_deep_documentary_v20(cfg, topic_override=None, forced_chapters=0, hist
         "origin_name": oname,
         "dist_km": dist_km,
         "images": saved_imgs,
+        "images_dir": imgs_dir,
+        "case_no": len(used_ids) + 1,
         "map_macro": {"path": macro_png, "px": mpx, "py": mpy, "w": mmw, "h": mmh},
         "map_local": {"path": local_png, "px": lpx, "py": lpy, "w": lmw, "h": lmh},
-        "sources": [wiki_page_url],
+        "sources": [wiki_page_url] + extra_sources,
     }
-    print(f"[V20.5 DEEP SCOUT OK] [{yr_int}] {wiki_title} | {total_chars:,} chars -> {target_chapters} chapters | {len(saved_imgs)} archival photos")
+    print(f"[V21 DEEP SCOUT OK] [{yr_int}] {wiki_title} | {total_chars:,} chars -> {target_chapters} chapters (~{target_chapters * 2.45:.0f} min target, 10–50 policy) | {len(saved_imgs)} archival photos")
     return dossier
 
 
@@ -648,8 +768,66 @@ def build_longform_script_v20(dossier):
         res["chapters"][0]["thumb_pill"] = res["thumb_pill"]
         res["chapters"][0]["hook_teaser"] = res["chapters"][0].get("hook_teaser") or res["thumb_teaser"]
     tot_w = sum(len(c["narration"].split()) for c in res["chapters"])
-    print(f"[V20.5 LONGFORM SCRIPT OK via {res['provider']}] '{res['video_title']}' | {n_ch} chapters | {tot_w} words (~{tot_w/150:.1f} min)")
+    print(f"[V21 LONGFORM SCRIPT OK via {res['provider']}] '{res['video_title']}' | {n_ch} chapters | {tot_w} words (~{tot_w/150:.1f} min)")
     return res
+
+
+def _estimate_runtime_sec(chapters):
+    words = sum(len(str(c.get("narration", "")).split()) for c in chapters)
+    # ~152 wpm (Christopher +3%) + per-chapter breaths + cold open + mid-roll break.
+    return words / 152.0 * 60.0 + len(chapters) * 3.2 + 26.0
+
+
+def _topup_script_to_floor(doc_script, dossier, floor_sec=RUNTIME_MIN_SEC + 30):
+    """Honest 10-minute floor: append UNUSED verified dossier sentences (real sources),
+    never fluff, never repeating a sentence already narrated."""
+    chapters = doc_script.get("chapters") or []
+    if not chapters:
+        return doc_script
+    est = _estimate_runtime_sec(chapters)
+    if est >= floor_sec:
+        return doc_script
+    used_txt = " ".join(str(c.get("narration", "")) for c in chapters).lower()
+    spare = []
+    for _head, body in dossier.get("sections", []):
+        clean = re.sub(r"\([^)]*\)|\[\d+\]", "", str(body))
+        for s in re.split(r"(?<=[.!?])\s+", clean):
+            s = s.strip()
+            if 60 <= len(s) <= 260 and s[:48].lower() not in used_txt:
+                spare.append(s)
+    targets = chapters[:-1] if len(chapters) > 1 else chapters
+    i = 0
+    while est < floor_sec and spare:
+        ch = targets[i % len(targets)]
+        s = spare.pop(0)
+        ch["narration"] = str(ch["narration"]).rstrip() + " " + s
+        used_txt += " " + s.lower()
+        est = _estimate_runtime_sec(chapters)
+        i += 1
+    print(f"[RUNTIME FLOOR] Verified-source top-up applied -> estimated {est / 60:.1f} min (policy floor 10 min).")
+    return doc_script
+
+
+def _apply_runtime_cap(results, total_ch, extra_sec, max_sec=RUNTIME_MAX_SEC):
+    """HARD 50-minute ceiling: if the rendered film runs long, drop inner chapters
+    (never the cold open, opening chapter, finale or book break) until it fits."""
+    kept = list(range(total_ch))
+
+    def projected(ks):
+        return extra_sec + sum(results[k][1] for k in ks)
+
+    if projected(kept) <= max_sec:
+        return kept, False
+    center = (total_ch - 1) / 2.0
+    droppable = sorted((k for k in kept if k not in (0, total_ch - 1)), key=lambda k: abs(k - center))
+    dropped = []
+    for k in droppable:
+        if projected(kept) <= max_sec:
+            break
+        kept.remove(k)
+        dropped.append(k + 1)
+    print(f"[RUNTIME CAP 50:00] Trimmed inner chapters {dropped} -> {projected(kept) / 60:.1f} min final cut.")
+    return kept, True
 
 
 def fmt_ts(sec):
@@ -657,47 +835,50 @@ def fmt_ts(sec):
 
 
 def _render_chapter_v20_job(job):
-    """Parallel multi-core V20.5 Cinema Chapter Worker (real moving videos + Johnny Harris dossiers!)."""
+    """Parallel multi-core V21 CASE-BOARD Chapter Worker.
+
+    Every 10–15s the semantic director understands the narrated idea (person, place,
+    weapon, document, date...) and pins the matching visual; the red yarn grows beat
+    to beat exactly like the owner-approved Hamada case-board montage reference.
+    """
     idx, total_ch, ch, ch_ev, ch_videos, cfg, cdir = job
     os.makedirs(cdir, exist_ok=True)
     is_final = (idx == total_ch - 1)
-    # Show sleek non-intrusive floating mid-chapter Book Banner on Chapter 2 & Penultimate Chapter!
+    # Show sleek non-intrusive pinned Book note on Chapter 2 & Penultimate Chapter!
     show_banner = (idx == 1) or (idx == max(2, total_ch - 2) and not is_final)
 
     voice_mp3 = os.path.join(cdir, "voice.mp3")
     audio_m4a = os.path.join(cdir, "audio.m4a")
-    ch_mp4 = os.path.join(cdir, f"ch{idx+1:02d}_v20_1080p.mp4")
+    ch_mp4 = os.path.join(cdir, f"ch{idx+1:02d}_case_board_1080p.mp4")
 
     v_dur, words = synthesize_voice_v15(
         ch["narration"], voice_mp3,
         voice=cfg["voice"], rate=cfg.get("voice_rate", "+2%"), pitch=cfg.get("voice_pitch", "-2Hz"),
     )
-    # LIVING CHRONICLE gives the evidence page a two-second breath before narration begins.
+    # The case board takes a two-second breath (pin + paper) before narration begins.
     speech_off = 2.0
     outro_len = 4.2 if is_final else 0.0
     raw_d = speech_off + v_dur + (outro_len + 0.35 if is_final else 1.2)
-    # Snap strictly to exact 24fps frame boundary so audio & video match to 0.000ms across 14 chapters!
+    # Snap strictly to exact 24fps frame boundary so audio & video match across all chapters!
     tot_d = round(round(raw_d * 24) / 24.0, 4)
-    b = [0.0, 0.22, 0.44, 0.64, 0.82, 1.0]
-    # History Unsealed has its own tactile museum sound language: paper, camera, seal, quiet emphasis.
-    sfx_plan = [
-        (0.24, "paper_rip", 0.13, 0.50),
-        (tot_d * 0.13, "stamp", 0.16, 0.52),
-        (tot_d * b[1] - 0.10, "paper_rip", 0.10, 0.44),
-        (tot_d * (b[1] + 0.10), "shutter", 0.17, 0.48),
-        (tot_d * b[2] - 0.10, "highlight", 0.10, 0.55),
-        (tot_d * b[3] - 0.10, "stamp", 0.14, 0.50),
-        (tot_d * b[4] - 0.08, "paper_rip", 0.08, 0.46),
-    ]
+
+    # SEMANTIC VISUAL DIRECTOR: 10–15s beats, entity understanding, on-demand archival fetch.
+    photo_pool = ch_ev.get("all_images") or ch_ev.get("images") or []
+    beats, sfx_plan = plan_chapter_beats(
+        words, speech_off, v_dur, tot_d, ch_ev, photo_pool, ch_videos,
+        work_dir=cdir, chapter_idx=idx,
+        allow_fetch=True, seed=ch_ev["year"],
+    )
     if is_final:
         sfx_plan.append((tot_d - outro_len - 0.2, "stamp", 0.18, 0.50))
 
-    env30, spec30 = mix_cinema_audio_v15(voice_mp3, tot_d, speech_off, audio_m4a, seed=ch_ev["year"] + idx * 19, sfx_plan=sfx_plan)
-    # HISTORY UNSEALED LIVING CHRONICLE: timeline, evidence window, source margin, serif captions.
-    actual_d = render_living_chronicle_chapter(
+    mix_cinema_audio_v15(voice_mp3, tot_d, speech_off, audio_m4a, seed=ch_ev["year"] + idx * 19, sfx_plan=sfx_plan)
+    # HISTORY UNSEALED CASE BOARD: pinned evidence, red yarn, torn-paper entity labels,
+    # typewriter captions, source ledger note — Hamada's Case (Portfolio 2025) language.
+    actual_d = render_case_board_chapter(
         ch_ev, ch, v_dur, words, audio_m4a, ch_mp4,
-        video_clips=ch_videos, show_outro=is_final, show_midroll_ad=show_banner,
-        qa_out=os.path.join(cdir, "living_chronicle_qa.jpg"), speech_off=speech_off,
+        beats=beats, video_clips=ch_videos, show_outro=is_final, show_midroll_ad=show_banner,
+        qa_out=os.path.join(cdir, "case_board_qa.jpg"), speech_off=speech_off,
     )
     for tmpf in (voice_mp3, audio_m4a):
         try:
@@ -713,7 +894,7 @@ def main():
     cfg = json.load(open("channel_config.json"))
     ap = argparse.ArgumentParser()
     ap.add_argument("--topic", default="", help="Optional specific topic override")
-    ap.add_argument("--chapters", type=int, default=0, help="0 = auto-adaptive (14-18 chapters -> 32-45 min epic documentary)")
+    ap.add_argument("--chapters", type=int, default=0, help="0 = auto-adaptive (5-19 chapters -> 10-50 min; thin topics stay short, deep topics go long)")
     ap.add_argument("--workers", type=int, default=0, help="0 = auto parallel workers")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--work-dir", default="/tmp/v20_longform_work")
@@ -723,7 +904,7 @@ def main():
     dry = force_dry_run(requested_dry)
     privacy = os.environ.get("PRIVACY_STATUS", "public").strip() or "public"
     if scheduled_build_is_held():
-        print("[LIVING CHRONICLE BUILD LOCK] Scheduled production is paused. Manual QA builds only; zero publishing.", flush=True)
+        print("[PUBLISH LOCK] Scheduled production is paused by policy. Manual QA builds only; zero publishing.", flush=True)
         return
     forced_ch = args.chapters or int(os.environ.get("TARGET_CHAPTERS", "0") or "0")
     workers = args.workers if args.workers > 0 else min(3, max(1, (os.cpu_count() or 2) - 1))
@@ -733,7 +914,7 @@ def main():
         print("[V100] Production held cleanly; the next scheduled run will start after the release gate.")
         return
 
-    print(f"=== {cfg['channel_name']} [LIVING CHRONICLE — TIMELINE / EVIDENCE / ENGLISH SERIF] (workers={workers}, dry_run={dry}) ===")
+    print(f"=== {cfg['channel_name']} [V21 CASE BOARD — HAMADA MONTAGE / 10–50 MIN / DAILY 19:00 ET] (workers={workers}, dry_run={dry}) ===")
     write_living_chronicle_manifest(
         "state/living_chronicle_build_manifest.json", cfg["channel_name"],
         {"mode": "manual_qa" if dry else "production", "publish_locked": dry},
@@ -749,11 +930,13 @@ def main():
         except Exception:
             pass
     topic_override_eff = args.topic or None
+    used_winner_brief = False
     if not topic_override_eff and os.path.exists("state/v30_next_longform_brief.json"):
         try:
             _vb = json.load(open("state/v30_next_longform_brief.json", encoding="utf-8"))
             if not _vb.get("consumed") and _vb.get("wiki_or_topic_keyword"):
                 topic_override_eff = _vb["wiki_or_topic_keyword"]
+                used_winner_brief = True
                 print(f"[V30 WINNER-CLONE] Auto-targeting viral Short topic: {topic_override_eff!r}", flush=True)
         except Exception:
             pass
@@ -765,6 +948,7 @@ def main():
     dossier["v100_plan"] = v100_plan
     dossier["v100_archive_first"] = True
     doc_script = build_longform_script_v20(dossier)
+    doc_script = _topup_script_to_floor(doc_script, dossier)
 
     # V100 ARCHIVE-FIRST: many distinct exact-event cuts; stock atmosphere is a strictly capped fallback.
     vdir = os.path.join(args.work_dir, "real_videos_16x9")
@@ -818,6 +1002,8 @@ def main():
         cdir = os.path.join(args.work_dir, f"ch_{idx+1:02d}")
         ch_imgs = [all_imgs[(idx * 2 + k) % n_imgs] for k in range(4)]
         ch_ev = dict(dossier)
+        # The semantic director scores the FULL archival pool per beat, not just 4 photos.
+        ch_ev["all_images"] = all_imgs
         if _v41_ch_pool:
             _n_p = len(_v41_ch_pool)
             ch_ev["v41_ai_scenes"] = [_v41_ch_pool[(idx + k) % _n_p] for k in range(min(3, _n_p))]
@@ -833,7 +1019,7 @@ def main():
 
     results = {}
     if workers > 1 and total_ch > 1:
-        print(f"[PARALLEL V20.5 RENDER] Dispatching {total_ch} chapters across {workers} CPU workers...")
+        print(f"[PARALLEL V21 CASE-BOARD RENDER] Dispatching {total_ch} chapters across {workers} CPU workers...")
         with ProcessPoolExecutor(max_workers=workers) as ex:
             futs = [ex.submit(_render_chapter_v20_job, j) for j in jobs]
             for fut in as_completed(futs):
@@ -866,27 +1052,49 @@ def main():
     ad_mp3 = os.path.join(ad_dir, "ad_voice.mp3")
     ad_mp4 = os.path.join(ad_dir, "midroll_2book_commercial.mp4")
     ad_vdur, _ = synthesize_voice_v15(ad_voice_txt, ad_mp3, voice=cfg["voice"], rate="+4%", pitch="-1Hz")
-    render_midroll_book_commercial_16x9(cfg["mode"], cfg["channel_name"].upper(), ad_mp3, ad_vdur, ad_mp4, ad_dir)
-    ad_actual_d = int(round(max(8.5, ad_vdur + 1.2) * 24)) / 24.0
+    try:
+        ad_actual_d = render_case_board_book_ad(
+            cfg["mode"], cfg["channel_name"].upper(), ad_mp3, ad_vdur, ad_mp4, ad_dir, mix_cinema_audio_v15
+        )
+    except Exception as _ade:
+        print(f"[CASE BOARD BOOK AD WARN — legacy commercial fallback] {_ade}", flush=True)
+        render_midroll_book_commercial_16x9(cfg["mode"], cfg["channel_name"].upper(), ad_mp3, ad_vdur, ad_mp4, ad_dir)
+        ad_actual_d = int(round(max(8.5, ad_vdur + 1.2) * 24)) / 24.0
 
-    # 🔥 V30+ MOTION STUDIO: 12-SECOND COLD-OPEN SHOCK HOOK (Redaction Peel + Highlighter + 1962 Radio Voice!)
+    # 🔥 CASE-BOARD COLD OPEN: three evidence slaps + red yarn + CASE FILE card + UNSEALED stamp.
     chapter_mp4s, chapter_lines, srt_segments = [], [], []
     cursor_t = 0.0
+    co_dur = 0.0
     try:
-        from v30_motion_studio import render_v30_cold_open_16x9
-        co_mp4, co_dur, co_txt = render_v30_cold_open_16x9(
-            dossier, doc_script, cfg, os.path.join(args.work_dir, "v30_cold_open"), synthesize_voice_v15
+        co_mp4, co_dur, co_txt = render_case_board_cold_open(
+            dossier, doc_script, cfg, os.path.join(args.work_dir, "case_board_cold_open"),
+            synthesize_voice_v15, mix_cinema_audio_v15,
         )
         chapter_mp4s.append(co_mp4)
-        chapter_lines.append("00:00 Declassified Preview")
+        chapter_lines.append("00:00 The Case File Opens")
         srt_segments.append((0.0, co_dur, co_txt))
         cursor_t += co_dur
     except Exception as _coe:
-        print(f"[V30 COLD-OPEN WARN — continuing without cold-open] {_coe}", flush=True)
+        print(f"[CASE BOARD COLD-OPEN WARN — trying V30 fallback] {_coe}", flush=True)
+        try:
+            from v30_motion_studio import render_v30_cold_open_16x9
+            co_mp4, co_dur, co_txt = render_v30_cold_open_16x9(
+                dossier, doc_script, cfg, os.path.join(args.work_dir, "v30_cold_open"), synthesize_voice_v15
+            )
+            chapter_mp4s.append(co_mp4)
+            chapter_lines.append("00:00 Declassified Preview")
+            srt_segments.append((0.0, co_dur, co_txt))
+            cursor_t += co_dur
+        except Exception as _coe2:
+            print(f"[V30 COLD-OPEN WARN — continuing without cold-open] {_coe2}", flush=True)
+
+    # 🔥 HARD 50-MINUTE CEILING (owner policy): trim inner chapters if the film runs long.
+    kept_chapters, was_capped = _apply_runtime_cap(results, total_ch, cursor_t + ad_actual_d, RUNTIME_MAX_SEC)
+    mid_idx = max(1, len(kept_chapters) // 2)
 
     # 🔥 ASSEMBLE MASTER MP4 + EXACT CLICKABLE YOUTUBE TIMELINE CHAPTERS (00:00 FORMAT!)
-    for idx in range(total_ch):
-        if idx == mid_idx:
+    for pos, idx in enumerate(kept_chapters):
+        if pos == mid_idx:
             chapter_mp4s.append(ad_mp4)
             chapter_lines.append(f"{fmt_ts(cursor_t)} Official Illustrated Collector's Books (Available Now on Amazon)")
             cursor_t += ad_actual_d
@@ -895,6 +1103,11 @@ def main():
         chapter_lines.append(f"{fmt_ts(cursor_t)} {ch_title}")
         srt_segments.append((cursor_t, cursor_t + actual_d, doc_script["chapters"][idx].get("narration", ch_title)))
         cursor_t += actual_d
+    if cursor_t < RUNTIME_MIN_SEC:
+        print(f"[RUNTIME POLICY WARN] Final cut {fmt_ts(cursor_t)} is under the 10-min floor — dossier was unusually thin.", flush=True)
+    if cursor_t > RUNTIME_MAX_SEC + 1:
+        raise RuntimeError(f"[RUNTIME POLICY] Final cut {fmt_ts(cursor_t)} exceeds the 50-min hard cap; refusing upload.")
+    total_ch = len(kept_chapters)
 
     concat_txt = os.path.join(args.work_dir, "concat.txt")
     with open(concat_txt, "w") as f:
@@ -971,17 +1184,27 @@ def main():
             "title": yt_title, "chapters": total_ch, "duration": fmt_ts(cursor_t), "video_id": vid_id,
         })
         json.dump(hist[-3000:], open(lf_p, "w"), indent=2)
+        if used_winner_brief:
+            try:
+                _vb = json.load(open("state/v30_next_longform_brief.json", encoding="utf-8"))
+                _vb["consumed"] = True
+                _vb["consumed_utc"] = datetime.now(timezone.utc).isoformat()
+                _vb["consumed_video_id"] = vid_id
+                json.dump(_vb, open("state/v30_next_longform_brief.json", "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+            except Exception:
+                pass
 
         send_telegram(
-            f"🎬🔥 <b>{cfg['channel_name']} [V20.5 CINEMA BEAST] — 16:9 Documentary LIVE!</b>\n\n"
+            f"🎬🔥 <b>{cfg['channel_name']} [V21 CASE BOARD] — 16:9 Documentary LIVE!</b>\n\n"
             f"🏆 <b>{yt_title}</b>\n"
             f"⏱️ Duration: {fmt_ts(cursor_t)} ({total_ch} YouTube Chapters + Mid-Roll 2-Book Ad + Viral Split Thumb)\n"
+            f"🧵 Montage: Hamada Case Board | 10–15s semantic beats | 10–50 min policy\n"
             f"🎞️ Real Videos: {len(real_videos)} Story-Locked Clips | AI: {doc_script['provider']}\n"
             f"▶️ https://www.youtube.com/watch?v={vid_id}\n"
             f"🔒 Privacy: <code>{privacy}</code>" + (f"\n⏰ US Prime Go-Live: <code>{pub_at_iso}</code>" if pub_at_iso else "")
         )
     else:
-        print(f"[V20.5 LONGFORM DRY RUN OK] {master_mp4} ({fmt_ts(cursor_t)}, {total_ch} chapters) | Thumb: {thumb_jpg}")
+        print(f"[V21 CASE BOARD DRY RUN OK] {master_mp4} ({fmt_ts(cursor_t)}, {total_ch} chapters) | Thumb: {thumb_jpg}")
         print("YOUTUBE CHAPTERS:\n" + "\n".join(chapter_lines))
 
 

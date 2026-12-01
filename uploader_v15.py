@@ -90,11 +90,31 @@ _US_PRIME_WINDOWS_UTC = {
 }
 
 
-def pick_us_prime_publish_at(channel_key: str, now_utc=None):
-    """Return the next future rotating US/EU Prime slot.
+def pick_fixed_et_publish_at(hour: int = 19, minute: int = 0, now_utc=None):
+    """OWNER POLICY (History Unsealed): publish EVERY DAY at 19:00 US Eastern.
 
+    DST-safe via America/New_York (19:00 EDT = 23:00 UTC, 19:00 EST = 00:00 UTC next day).
+    If today's slot is already past (or <18 min away for HD processing), roll to tomorrow.
+    """
+    from datetime import datetime, timedelta, timezone
+    from zoneinfo import ZoneInfo
+
+    now = now_utc or datetime.now(timezone.utc)
+    et = ZoneInfo("America/New_York")
+    now_et = now.astimezone(et)
+    target = now_et.replace(hour=hour, minute=minute, second=0, microsecond=0)
+    if target <= now_et + timedelta(minutes=18):
+        target += timedelta(days=1)
+    return target.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:00Z")
+
+
+def pick_us_prime_publish_at(channel_key: str, now_utc=None):
+    """Return the next future publish slot.
+
+    History Unsealed: FIXED daily 19:00 US Eastern (owner policy 2026-12-01).
+    Other channels keep the rotating US/EU Prime windows.
     Scheduled workflows NEVER fall back to an immediate public release when rendering finishes late;
-    they roll safely into the following day's prime window. Manual workflow_dispatch keeps its
+    they roll safely into the following day's slot. Manual workflow_dispatch keeps its
     intentional immediate fallback, subject to the final V100 not-before upload guard.
     """
     import random
@@ -104,6 +124,16 @@ def pick_us_prime_publish_at(channel_key: str, now_utc=None):
         return None
     if os.environ.get("DISABLE_PRIME_SCHEDULE", "").strip().lower() in ("1", "true", "yes"):
         return None
+
+    if channel_key == "history_unsealed":
+        hh, mm = 19, 0
+        raw = os.environ.get("HU_PUBLISH_TIME_ET", "").strip()
+        if raw and ":" in raw:
+            try:
+                hh, mm = int(raw.split(":")[0]), int(raw.split(":")[1])
+            except Exception:
+                hh, mm = 19, 0
+        return pick_fixed_et_publish_at(hh, mm, now_utc=now_utc)
 
     now = now_utc or datetime.now(timezone.utc)
     windows = _US_PRIME_WINDOWS_UTC.get(channel_key, _US_PRIME_WINDOWS_UTC["behind_the_curtain"])

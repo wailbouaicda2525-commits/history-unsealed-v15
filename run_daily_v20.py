@@ -21,6 +21,14 @@ from uploader_v15 import upload_video_to_youtube, send_telegram
 
 def main():
     cfg = json.load(open("channel_config.json", encoding="utf-8"))
+    # OWNER POLICY (2026-12-01): YouTube publishes LONG-FORM ONLY (daily 10–50 min case-board
+    # documentary at 19:00 ET). The Shorts factory stays parked even if an external scheduler
+    # (cron-job.org) still dispatches it, unless the owner explicitly overrides.
+    if cfg.get("youtube_policy", {}).get("longform_only", False) and os.environ.get("FORCE_SHORT_OVERRIDE", "0") != "1":
+        print("[LONGFORM-ONLY POLICY] YouTube Shorts are parked for History Unsealed. "
+              "The daily 19:00 ET case-board documentary is the only YouTube publication. "
+              "Set FORCE_SHORT_OVERRIDE=1 to override manually.", flush=True)
+        return
     ap = argparse.ArgumentParser()
     ap.add_argument("--month", type=int, default=0)
     ap.add_argument("--day", type=int, default=0)

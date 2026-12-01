@@ -2,13 +2,15 @@
 
 Autonomous **Tier-1 US / Anglosphere** `On This Day` & Blockbuster Historical Turning Points YouTube factory powered by **V15 BEAST MODE** (`en-US-ChristopherNeural`, Esri Dark 3D Cartography, Real Archival Photography, Oscilloscope + 16-Band Spectrum, Auto High-CTR Thumbnails) — with **100% ZERO topic overlap** with `Behind The Curtain`.
 
-## Publishing Cadence (Fully Automatic)
-- **4× Daily V15 BEAST Shorts (`9:16`, 1080×1920 @ 30fps):**
-  `daily_shorts_4x.yml` → `30 12,16,20,0 * * *` (07:30, 11:30, 15:30, 19:30 US EST — pulls the top 4 distinct US/Tier-1 `On This Day` stories each day + seamless 60-topic dedicated US Blockbuster Vault if any calendar day has fewer than 4).
-- **1× Massive Adaptive Deep Single-Topic Documentary EVERY 2 DAYS (`16:9`, 1920×1080 @ 24fps + Auto High-CTR Thumbnail):**
-  `longform_doc_every_2days.yml` → `0 19 2-30/2 * *` (Even calendar days at 19:00 UTC / 2:00 PM US EST — staggered on alternating days from Channel 1).
-  - **Natural Adaptive Runtime (12 to 30 minutes!):** Automatically scales from **7 chapters (~12–15 min)** up to **15 chapters (~25–30 min)** based on real historical depth — zero artificial 15-min ceiling and zero fluff padding!
-  - **Parallel Multi-Core Rendering:** Renders chapters concurrently across GitHub Actions' 4-vCPU runner (~18–24 min even for a 28–30 min 1080p film!).
+## Publishing Cadence (Fully Automatic — owner policy 2026-12-01)
+- **YouTube = LONG-FORM ONLY. 1× Adaptive CASE-BOARD Documentary EVERY DAY (`16:9`, 1920×1080 @ 24fps + Auto High-CTR Thumbnail):**
+  `longform_doc_every_2days.yml` → `30 12 * * *` (daily 12:30 UTC build start) → **fixed native YouTube `publishAt` at 19:00 US Eastern every day** (DST-safe `America/New_York`).
+  - **Adaptive Runtime 10–50 minutes:** a limited topic stays a short ~10–13 min film; a deep, source-rich topic scales up to **19 chapters / 50:00 HARD MAX** — never forced to an hour, zero fluff padding (verified-source top-up honors the 10-min floor; assembly-time cap trims inner chapters at 50:00).
+  - **RANDOM daily topic** among never-covered subjects (date-seeded) + permanent **topic-duplicate protection** (id slug + fuzzy fingerprint) + same-day double-publish guard.
+  - **Montage design:** [Hamada's Case (Portfolio 2025) — Behance 229543797](https://www.behance.net/gallery/229543797/Hamadas-Case-(Portfolio-2025)) — detective case board: pinned evidence prints, red yarn, torn-paper entity labels, marker annotations, typewriter captions (see `LIVING-CHRONICLE.md` + `docs/CASE-BOARD-STYLE.md`).
+  - **Semantic visual director:** every **10–15 seconds** the narrated idea (PERSON / PLACE / WEAPON / DOCUMENT / DATE / ORG / NUMBER) is understood and a matching archival visual is pinned — fetched on demand from Wikipedia/Commons when missing (`segment_director_v21.py`, per-chapter `beat_plan_chXX.json` QA artifacts).
+  - **Parallel Multi-Core Rendering:** chapters render concurrently across GitHub Actions' 4-vCPU runner; QA strips + beat plans upload as workflow artifacts.
+- **Shorts factory PARKED:** `daily_shorts_4x.yml` schedule disabled and `run_daily_v20.py` self-blocks external cron-job.org dispatches under the long-form-only policy (owner override input only). V30 teaser Shorts remain excluded for this channel.
 
 ## Required GitHub Secrets (`Settings → Secrets and variables → Actions`)
 | Secret | Required | Description |
