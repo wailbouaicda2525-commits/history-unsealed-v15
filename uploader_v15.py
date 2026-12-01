@@ -90,11 +90,31 @@ _US_PRIME_WINDOWS_UTC = {
 }
 
 
-def pick_us_prime_publish_at(channel_key: str, now_utc=None):
-    """Return the next future rotating US/EU Prime slot.
+def pick_fixed_et_publish_at(hour: int = 19, minute: int = 0, now_utc=None):
+    """OWNER POLICY (History Unsealed): publish EVERY DAY at 19:00 US Eastern.
 
+    DST-safe via America/New_York (19:00 EDT = 23:00 UTC, 19:00 EST = 00:00 UTC next day).
+    If today's slot is already past (or <18 min away for HD processing), roll to tomorrow.
+    """
+    from datetime import datetime, timedelta, timezone
+    from zoneinfo import ZoneInfo
+
+    now = now_utc or datetime.now(timezone.utc)
+    et = ZoneInfo("America/New_York")
+    now_et = now.astimezone(et)
+    target = now_et.replace(hour=hour, minute=minute, second=0, microsecond=0)
+    if target <= now_et + timedelta(minutes=18):
+        target += timedelta(days=1)
+    return target.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:00Z")
+
+
+def pick_us_prime_publish_at(channel_key: str, now_utc=None):
+    """Return the next future publish slot.
+
+    History Unsealed: FIXED daily 19:00 US Eastern (owner policy 2026-12-01).
+    Other channels keep the rotating US/EU Prime windows.
     Scheduled workflows NEVER fall back to an immediate public release when rendering finishes late;
-    they roll safely into the following day's prime window. Manual workflow_dispatch keeps its
+    they roll safely into the following day's slot. Manual workflow_dispatch keeps its
     intentional immediate fallback, subject to the final V100 not-before upload guard.
     """
     import random
@@ -104,6 +124,16 @@ def pick_us_prime_publish_at(channel_key: str, now_utc=None):
         return None
     if os.environ.get("DISABLE_PRIME_SCHEDULE", "").strip().lower() in ("1", "true", "yes"):
         return None
+
+    if channel_key == "history_unsealed":
+        hh, mm = 19, 0
+        raw = os.environ.get("HU_PUBLISH_TIME_ET", "").strip()
+        if raw and ":" in raw:
+            try:
+                hh, mm = int(raw.split(":")[0]), int(raw.split(":")[1])
+            except Exception:
+                hh, mm = 19, 0
+        return pick_fixed_et_publish_at(hh, mm, now_utc=now_utc)
 
     now = now_utc or datetime.now(timezone.utc)
     windows = _US_PRIME_WINDOWS_UTC.get(channel_key, _US_PRIME_WINDOWS_UTC["behind_the_curtain"])
@@ -181,6 +211,27 @@ def _set_thumbnail_with_shorts_guarantee(yt, vid_id: str, thumbnail_path: str, i
     """
     import time as _t
     from googleapiclient.http import MediaFileUpload as _MFU
+
+    # 0) HARD GUARD — a Short's custom thumbnail must be native 9:16 (1080x1920).
+    #    A 16:9 1280x720 miniature is centre-cropped by the Shorts shelf and slices the
+    #    headline in half. Refuse it rather than publish a chopped cover.
+    if is_short and thumbnail_path and os.path.exists(str(thumbnail_path)):
+        try:
+            from PIL import Image as _PILImage
+            with _PILImage.open(str(thumbnail_path)) as _tim:
+                _tw, _th = _tim.size
+            if _tw >= _th:
+                print(f"  [YT SHORTS THUMB BLOCKED] {_tw}x{_th} is not vertical. A 16:9 miniature "
+                      f"gets centre-cropped on the Shorts shelf and chops the headline. "
+                      f"Skipping the custom thumbnail; YouTube will use a full vertical frame.", flush=True)
+                return False
+            if abs((_tw / _th) - (9 / 16)) > 0.02:
+                print(f"  [YT SHORTS THUMB WARN] {_tw}x{_th} is not exactly 9:16 — "
+                      f"the Shorts shelf may crop it.", flush=True)
+            else:
+                print(f"  [YT SHORTS THUMB] native 9:16 {_tw}x{_th} — no shelf cropping.", flush=True)
+        except Exception as _te:
+            print(f"  [YT SHORTS THUMB] aspect check skipped: {_te}", flush=True)
 
     # 1) Wait for processingStatus == 'succeeded' (prevents YouTube dropping shortsAspectRatio!)
     print(f"  [YT THUMB] Waiting for YouTube processing on {vid_id}...", flush=True)

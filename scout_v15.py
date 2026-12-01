@@ -362,10 +362,56 @@ def fetch_extra_page_images(page_titles, max_imgs=8):
     return urls
 
 
+def harvest_commons_topic_images(topic, year="", max_imgs=70):
+    """Harvest MANY distinct authentic photos of the SAME event/person from Wikimedia Commons.
+
+    Owner rule: lots of different pictures, never the same one repeating — even while the
+    narration stays on one subject. This pulls a broad gallery of the topic itself (different
+    angles, details, people, places, documents) to feed the no-repeat visual director.
+    """
+    urls, seen = [], set()
+    queries = [f"{topic} {year}".strip(), str(topic)]
+    for q in queries:
+        if len(urls) >= max_imgs:
+            break
+        try:
+            api = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({
+                "action": "query", "generator": "search", "gsrsearch": f"filetype:bitmap {q}",
+                "gsrnamespace": "6", "gsrlimit": "50", "prop": "imageinfo",
+                "iiprop": "url|size|mime", "iiurlwidth": "1600", "format": "json",
+            })
+            data = _get_json(api, timeout=15)
+            pages = sorted((data.get("query", {}).get("pages", {}) or {}).values(), key=lambda x: x.get("index", 99))
+            for pg in pages:
+                title = str(pg.get("title", "")).lower()
+                if any(b in title for b in ("icon", "logo", "flag", "symbol", "locator", "diagram",
+                                            "signature", "seal", "coat_of_arms", "blank", "chart", "graph")):
+                    continue
+                for ii in pg.get("imageinfo", []):
+                    w, h = ii.get("width", 0), ii.get("height", 0)
+                    u = ii.get("thumburl") or ii.get("url")
+                    if u and w >= 550 and h >= 380 and u not in seen:
+                        seen.add(u)
+                        urls.append(u)
+                        break
+                if len(urls) >= max_imgs:
+                    break
+        except Exception:
+            continue
+    return urls
+
+
 def download_clean_images(urls, out_dir, target_count=5):
     os.makedirs(out_dir, exist_ok=True)
     saved = []
     seen_hashes = set()
+    manifest = {}
+    manifest_path = os.path.join(out_dir, "images_manifest.json")
+    if os.path.exists(manifest_path):
+        try:
+            manifest = json.load(open(manifest_path, encoding="utf-8"))
+        except Exception:
+            manifest = {}
     for idx, url in enumerate(urls):
         if len(saved) >= target_count:
             break
@@ -389,9 +435,15 @@ def download_clean_images(urls, out_dir, target_count=5):
             out_p = os.path.join(out_dir, f"arch_{len(saved)+1:02d}.jpg")
             im.save(out_p, "JPEG", quality=92)
             saved.append(out_p)
+            # Case-board semantic director needs the source identity of every photo.
+            manifest[os.path.abspath(out_p)] = url
             time.sleep(0.35)
         except Exception:
             continue
+    try:
+        json.dump(manifest, open(manifest_path, "w", encoding="utf-8"), indent=1)
+    except Exception:
+        pass
     return saved
 
 

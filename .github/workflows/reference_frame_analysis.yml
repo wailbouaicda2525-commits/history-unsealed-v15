@@ -1,0 +1,179 @@
+name: "Reference frame analysis — capture every 5s (contact sheets + timestamps)"
+
+# Owner request: run the frame extraction on a GitHub runner (full internet, unlike the
+# sandbox), download the reference video, capture a frame every N seconds, build labeled
+# contact sheets, and return them for review. Manual dispatch only — never touches the
+# daily publishing pipeline.
+#
+# Retrieval: the runner COMMITS the contact sheets + stats to docs/reference_analysis/ and
+# pushes to main, so the sandbox can fetch them via git (github.com is allowlisted; artifact
+# download hosts are not). Full-res frames are also uploaded as an artifact for the owner.
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_url:
+        description: 'Reference video URL (YouTube)'
+        required: true
+        default: 'https://youtu.be/3LcZVcXQDxk'
+      interval:
+        description: 'Capture interval in seconds'
+        required: true
+        default: '5'
+      max_height:
+        description: 'Max download height (480/720 plenty for style analysis)'
+        required: true
+        default: '720'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reference-frame-analysis
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install -U yt-dlp imageio-ffmpeg numpy opencv-python-headless pillow
+          # yt-dlp plugin that fetches Proof-of-Origin tokens (bypasses datacenter bot check)
+          pip install -U bgutil-ytdlp-pot-provider
+
+      - name: Set up deno (YouTube nsig JS runtime) + PO token provider server
+        run: |
+          # deno: yt-dlp's default supported JS runtime for the YouTube nsig challenge
+          curl -fsSL https://deno.land/install.sh | sh -s -- -y || true
+          echo "$HOME/.deno/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.deno/bin:$PATH"
+          deno --version || echo "deno not available"
+          mkdir -p ref_download
+          {
+            echo "=== docker pull (official image, --init, loopback bind) ==="
+            docker pull brainicism/bgutil-ytdlp-pot-provider:latest 2>&1 | tail -6
+            echo "=== docker run ==="
+            docker run --name bgutil-provider -d --init \
+              -p 127.0.0.1:4416:4416 brainicism/bgutil-ytdlp-pot-provider:latest 2>&1
+            echo "=== wait for provider to LISTEN (up to 120s) ==="
+            up=0
+            for i in $(seq 1 60); do
+              code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 3 http://127.0.0.1:4416/ 2>/dev/null || true)
+              if [ -n "$code" ] && [ "$code" != "000" ]; then echo "provider HTTP $code after $((i*2))s"; up=1; break; fi
+              sleep 2
+            done
+            echo "provider_up=$up"
+            echo "=== test real token generation (/get_pot) ==="
+            curl -s --max-time 60 -X POST http://127.0.0.1:4416/get_pot \
+              -H 'Content-Type: application/json' -d '{"content_binding":"youtube_test_binding"}' 2>/dev/null | head -c 500 || true
+            echo ""
+            echo "=== docker ps ==="; docker ps -a
+            echo "=== docker logs (after wait) ==="; docker logs bgutil-provider 2>&1 | tail -40 || true
+          } | tee ref_download/provider_log.txt
+
+      - name: Download reference video (PO token + several player clients)
+        id: dl
+        run: |
+          mkdir -p ref_download
+          URL="${{ github.event.inputs.video_url }}"
+          H="${{ github.event.inputs.max_height }}"
+          FFLOC=$(python -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())")
+          : > ref_download/dl_log.txt
+          export PATH="$HOME/.deno/bin:$PATH"
+          ok=0
+          # With the PO token provider running, web/mweb/tv clients get valid attestation.
+          for CLIENT in mweb web tv web_safari android; do
+            echo "================ player_client=$CLIENT ================" >> ref_download/dl_log.txt
+            if yt-dlp --verbose --no-playlist --ffmpeg-location "$FFLOC" \
+                 -f "b[height<=$H]/bv*[height<=$H]+ba/b" --merge-output-format mp4 \
+                 --extractor-args "youtube:player_client=$CLIENT" \
+                 --retries 2 --fragment-retries 2 --socket-timeout 30 \
+                 --write-info-json --no-write-comments \
+                 -o "ref_download/reference.%(ext)s" "$URL" >> ref_download/dl_log.txt 2>&1; then
+              ok=1; echo "Downloaded with client=$CLIENT"; break
+            fi
+          done
+          echo "----- last 50 lines of download log -----"
+          tail -50 ref_download/dl_log.txt
+          if [ "$ok" != "1" ]; then
+            echo "ok=0" >> "$GITHUB_OUTPUT"
+            echo "::error::YouTube download failed on the runner. See dl_log.txt (committed to docs/reference_analysis/)."
+            exit 1
+          fi
+          echo "ok=1" >> "$GITHUB_OUTPUT"
+          echo "video=$(ls ref_download/reference.* | grep -vE 'info\.json|dl_log' | head -1)" >> "$GITHUB_OUTPUT"
+
+      - name: Extract frames every N seconds + build contact sheets
+        if: steps.dl.outputs.ok == '1'
+        run: |
+          VID="${{ steps.dl.outputs.video }}"
+          echo "Analyzing: $VID"
+          python tools/analyze_reference.py "$VID" "${{ github.event.inputs.interval }}" ref_analysis
+          cp ref_download/reference.info.json ref_analysis/video_info.json 2>/dev/null || true
+
+      - name: Publish results to repo (retrievable via git fetch)
+        if: always()
+        run: |
+          mkdir -p docs/reference_analysis
+          cp -r ref_analysis/sheets docs/reference_analysis/ 2>/dev/null || true
+          for f in stats.json summary.md probe.txt video_info.json; do
+            cp "ref_analysis/$f" docs/reference_analysis/ 2>/dev/null || true
+          done
+          cp ref_download/dl_log.txt docs/reference_analysis/ 2>/dev/null || true
+          cp ref_download/provider_log.txt docs/reference_analysis/ 2>/dev/null || true
+          if [ ! -f ref_analysis/stats.json ]; then
+            printf 'Download/analysis did not complete. See dl_log.txt for the exact yt-dlp error.\n' > docs/reference_analysis/FAILURE.md
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/reference_analysis
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+          else
+            git commit -m "Reference frame analysis output (run ${{ github.run_number }}) [skip ci]"
+            git pull --rebase origin main || true
+            git push origin HEAD:main
+          fi
+
+      - name: Job summary
+        if: always()
+        run: |
+          {
+            echo "## Reference frame analysis"
+            echo "- URL: ${{ github.event.inputs.video_url }}"
+            echo "- Interval: every ${{ github.event.inputs.interval }}s"
+            echo ""
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ -f ref_analysis/summary.md ]; then
+            cat ref_analysis/summary.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "_Download/analysis did not complete — see dl_log.txt committed to docs/reference_analysis/._" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload full-res frames artifact (owner download via GitHub UI)
+        if: steps.dl.outputs.ok == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: reference-frames
+          path: |
+            ref_analysis/sheets/
+            ref_analysis/frames/
+            ref_analysis/stats.json
+            ref_analysis/summary.md
+            ref_analysis/probe.txt
+            ref_analysis/video_info.json
+          retention-days: 14
+          if-no-files-found: warn
