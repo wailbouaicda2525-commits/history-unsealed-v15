@@ -88,5 +88,42 @@
       "facebook_reels"
     ],
     "format": "shorts_only"
+  },
+  {
+    "id": "ww:siege_of_montm_dy",
+    "date": "2026-12-01",
+    "title": "How 1,200 French Soldiers Held Montm\u00e9dy Against 30,000 Prussians",
+    "video_id": "MAlPNZeXmok",
+    "facebook_reel_id": "1140593538897503",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt"
+    ],
+    "dubbed_languages": [
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt"
+    ],
+    "subtitle_languages": [
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt"
+    ]
   }
 ]
