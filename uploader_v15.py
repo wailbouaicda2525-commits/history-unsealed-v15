@@ -193,11 +193,30 @@ def upload_video_to_youtube(mp4_path, title, description, tags, privacy="public"
         is_sh = ("#shorts" in (title or "").lower()) or ("#shorts" in (description or "").lower()) or ("short" in str(mp4_path).lower())
         _set_thumbnail_with_shorts_guarantee(yt, vid_id, thumbnail_path, is_short=is_sh)
 
+    # ENGLISH-ONLY CONTENT POLICY (owner): the video, its title and its description stay
+    # English. Automatic 7-language metadata localisation is OFF unless explicitly enabled
+    # in channel_config.json ("localizations_enabled": true).
     try:
-        from yt_multilang_seo import apply_multilang_localizations
-        apply_multilang_localizations(yt, vid_id, title=title, description=description)
-    except Exception as _ml_exc:
-        print(f'[YT MULTILANG] skipped safely: {_ml_exc}', flush=True)
+        from english_only import assert_english_metadata
+        assert_english_metadata(title, description, tags)
+    except Exception as _en_exc:
+        raise RuntimeError(f"[ENGLISH ONLY] refusing to publish non-English metadata: {_en_exc}")
+
+    _loc_on = False
+    try:
+        import json as _json
+        with open("channel_config.json", encoding="utf-8") as _cf:
+            _loc_on = bool(_json.load(_cf).get("localizations_enabled", False))
+    except Exception:
+        _loc_on = False
+    if _loc_on:
+        try:
+            from yt_multilang_seo import apply_multilang_localizations
+            apply_multilang_localizations(yt, vid_id, title=title, description=description)
+        except Exception as _ml_exc:
+            print(f'[YT MULTILANG] skipped safely: {_ml_exc}', flush=True)
+    else:
+        print("[ENGLISH ONLY] metadata localisation disabled — English title/description only", flush=True)
 
     return vid_id
 

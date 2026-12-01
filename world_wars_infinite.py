@@ -255,7 +255,15 @@ def cross_language_candidates(rng: random.Random, rounds: int = 2) -> list:
         if not hits:
             continue
         mapped = english_equivalents(hits, lang)
-        out.extend(mapped)
+        # Only English article titles may enter the pipeline — the foreign language is a
+        # search technique, never a content language.
+        from english_only import is_english
+        kept = [t for t in mapped if is_english(t)]
+        dropped = len(mapped) - len(kept)
+        out.extend(kept)
+        if dropped:
+            print(f"[INFINITE] dropped {dropped} non-English titles (English-only policy)", flush=True)
+        mapped = kept
         print(f"[INFINITE] cross-language {lang} '{term}': {len(hits)} hits -> "
               f"{len(mapped)} English articles", flush=True)
     return out
@@ -341,6 +349,10 @@ def pick_infinite_title(used_ids: set, idx: dict, rng: random.Random,
         if any(f"{p}:{slug}" in used_ids for p in ("ww", "btc", "da_vault", "doc")):
             continue
         if any(bad in tl for bad in PENALTY_KEYWORDS):
+            continue
+        # ENGLISH-ONLY: a foreign title must never become an episode.
+        from english_only import is_english
+        if not is_english(title):
             continue
         tried += 1
         try:
