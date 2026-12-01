@@ -129,6 +129,15 @@ jobs:
           mkdir -p state/delivery_audit
           cp /tmp/v20_daily_work/delivery_report.json state/delivery_audit/last_delivery_report.json 2>/dev/null || true
           cp /tmp/v20_daily_work/poster_manifest.json state/delivery_audit/last_poster_manifest.json 2>/dev/null || true
+          # The discovered-war index COMPOUNDS every run: the topic supply is unbounded.
+          python3 - <<'PY' || true
+          import json, os
+          p = "state/world_wars_index.json"
+          if os.path.exists(p):
+              i = json.load(open(p))
+              print(f"[INFINITE INDEX] runs={i.get('runs',0)} titles={len(i.get('titles',[]))} "
+                    f"categories_seen={len(i.get('seen_categories',[]))} frontier={len(i.get('frontier',[]))}")
+          PY
           python3 - <<'PY' || true
           import json, os
           p = "state/delivery_audit/last_delivery_report.json"
@@ -142,9 +151,9 @@ jobs:
           PY
           git config user.name "Shorts Autopilot"
           git config user.email "autopilot@historyunsealed.local"
-          git add state/delivery_audit/ || true
+          git add state/delivery_audit/ state/world_wars_index.json || true
           if ! git diff --staged --quiet; then
-            git commit -m "chore(audit): delivery measurements for run ${{ github.run_number }} [skip ci]"
+            git commit -m "chore(audit): delivery measurements + war index for run ${{ github.run_number }} [skip ci]"
             git pull --rebase origin main || true
             git push || true
           fi
