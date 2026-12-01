@@ -124,6 +124,21 @@
     "scout_module": "world_wars_scout.py",
     "curated_wars": 104,
     "live_wikipedia_categories": 50,
-    "diversity": "Era + continent rotation so the feed never runs the same war or region twice in a row."
+    "diversity": "Era + continent rotation so the feed never runs the same war or region twice in a row.",
+    "supply": "UNBOUNDED — four independent generators feed one validation gate; the discovered index compounds every run.",
+    "curated_role": "safety floor only, NOT the catalogue",
+    "infinite_engine": "world_wars_infinite.py",
+    "measured_reachable_pages": {
+      "Battle of": 14947,
+      "Siege of": 3251,
+      "note": "live Wikipedia title-sweep counts; the recursive category crawl and era/region search reach further"
+    },
+    "generators": [
+      "recursive category crawl (11 roots, auto-expanding)",
+      "title sweep with uniform random offset (~18,200 battle/siege pages)",
+      "era + region search (29 eras x 43 regions)",
+      "random page sampling with battle-category test"
+    ],
+    "index": "state/world_wars_index.json (persists and grows every run)"
   }
 }

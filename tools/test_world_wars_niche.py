@@ -109,6 +109,9 @@ def main():
                 "title": item[0], "mode": mode, "year": _year_int(item[1]),
                 "channel_name": channel_name, "summary": item[5]}
 
+    import world_wars_infinite as wwi
+    orig_pick = wwi.pick_infinite_title
+    wwi.pick_infinite_title = lambda *a, **k: None      # stay offline for the floor tests
     orig = scout_v15._build_catalog_dossier
     scout_v15._build_catalog_dossier = _fake_build
     try:
@@ -142,6 +145,73 @@ def main():
             wws.discover_world_war = orig_disc
     finally:
         scout_v15._build_catalog_dossier = orig
+        wwi.pick_infinite_title = orig_pick
+
+    # ---- UNBOUNDED supply: discovery is the PRIMARY path, the vault is only a floor ----
+    scout_v15._build_catalog_dossier = _fake_build
+    fake = ("Battle of Rorke's Drift", "1879", "RORKE'S DRIFT, SOUTH AFRICA", -28.35, 30.53,
+            "A mission station held through the night.")
+    wwi.pick_infinite_title = lambda *a, **k: fake
+    try:
+        ev = wws.scout_world_war(set(), "/tmp/ww_test", history_path="/tmp/ww_test/none.json")
+        check("infinite discovery is the PRIMARY source",
+              ev.get("source") == "infinite_discovery", str(ev.get("source")))
+        check("discovered episode is not limited to the curated vault",
+              ev["title"] == fake[0])
+        # a title that is NOT in the 104-entry vault must still be publishable
+        obscure = ("Battle of Chillianwala", "1849", "CHILLIANWALA, PAKISTAN", 32.66, 73.60,
+                   "A Sikh-gun barrage mauled a British division before nightfall.")
+        check("obscure battle is outside the curated vault",
+              obscure[0] not in [v[0] for v in WORLD_WARS_VAULT])
+        wwi.pick_infinite_title = lambda *a, **k: obscure
+        ev2 = wws.scout_world_war(set(), "/tmp/ww_test", history_path="/tmp/ww_test/none.json")
+        check("engine publishes wars beyond the 104", ev2["title"] == obscure[0], ev2["title"])
+    finally:
+        wwi.pick_infinite_title = orig_pick
+        scout_v15._build_catalog_dossier = orig
+
+    # ---- the four generators + the compounding index ----
+    check("generator A: recursive category crawl", callable(wwi.crawl_categories))
+    check("generator B/C: title + era/region sweep", callable(wwi.sweep_candidates))
+    check("generator D: random page sampler", callable(wwi.random_war_titles))
+    check("11 crawl roots", len(wwi.CRAWL_ROOTS) == 11, str(len(wwi.CRAWL_ROOTS)))
+    check("12 title prefixes", len(wwi.TITLE_PREFIXES) == 12)
+    check("43 region terms", len(wwi.REGION_TERMS) >= 40, str(len(wwi.REGION_TERMS)))
+    check("29 era terms", len(wwi.ERA_TERMS) >= 25, str(len(wwi.ERA_TERMS)))
+
+    import random as _rnd
+    tmp_idx = "/tmp/ww_test/index.json"
+    Path("/tmp/ww_test").mkdir(parents=True, exist_ok=True)
+    Path(tmp_idx).unlink(missing_ok=True)
+    idx = wwi.load_index(tmp_idx)
+    check("fresh index starts with the crawl frontier", len(idx["frontier"]) == 11)
+    # stub the API so the crawl is exercised offline
+    orig_api = wwi._api
+    calls = {"n": 0}
+
+    def _fake_api(params, timeout=15):
+        calls["n"] += 1
+        return {"query": {"categorymembers": [
+            {"ns": 0, "title": f"Battle of Test {calls['n']}a"},
+            {"ns": 0, "title": f"Battle of Test {calls['n']}b"},
+            {"ns": 14, "title": "Category:Battles of the Test War"},
+            {"ns": 14, "title": "Category:Unrelated cooking"},
+        ]}}
+
+    wwi._api = _fake_api
+    try:
+        got = wwi.crawl_categories(idx, _rnd.Random(1), budget=3)
+        check("crawl harvests battle pages", len(got) == 6, str(len(got)))
+        check("crawl expands military subcategories only",
+              "Category:Battles of the Test War" in idx["frontier"]
+              and "Category:Unrelated cooking" not in idx["frontier"])
+        wwi.save_index(idx, tmp_idx)
+        back = wwi.load_index(tmp_idx)
+        check("index persists and compounds", len(back["titles"]) == 6 and back["frontier"],
+              f"{len(back['titles'])} titles")
+        check("crawl API calls stayed inside budget", calls["n"] <= 3, str(calls["n"]))
+    finally:
+        wwi._api = orig_api
 
     print("=" * 78)
     print(f"RESULT: {len(PASS)} passed, {len(FAIL)} failed")

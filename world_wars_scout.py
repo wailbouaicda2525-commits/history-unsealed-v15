@@ -237,11 +237,14 @@ def _era(year: int) -> str:
 
 
 def _region(lat: float, lon: float) -> str:
-    if lat < -10 and -95 < lon < -30: return "south_america"
-    if -170 < lon < -30 and lat > 12: return "north_america"
-    if lon < -30 or lon > 150 and lat < 0: return "oceania_pacific"
-    if -25 < lat < 38 and -20 < lon < 55: return "africa"
-    if 25 < lon < 65 and 12 < lat < 42: return "middle_east"
+    """Continent bucket for feed diversity. Order matters: Pacific, Americas,
+    Middle East, Africa, Asia, then Europe as the remainder."""
+    if lon >= 150 or lon <= -150: return "oceania_pacific"
+    if lat < -10 and lon >= 110: return "oceania_pacific"
+    if -170 < lon < -30:
+        return "south_america" if lat < 13 else "north_america"
+    if 34 <= lon <= 65 and 15 <= lat <= 42: return "middle_east"
+    if -20 <= lon <= 52 and -35 <= lat <= 37: return "africa"
     if lon > 60: return "asia"
     return "europe"
 
@@ -368,6 +371,37 @@ def scout_world_war(used_ids: set, work_dir: str, channel_name: str = "HISTORY U
                 if res:
                     return res
 
+    # ---------------- PRIMARY: UNBOUNDED DISCOVERY ----------------
+    # The 104-entry vault below is a safety floor, NOT the catalogue. Four independent
+    # generators (recursive category crawl, title sweep over ~18,200 battle/siege pages,
+    # era/region search, random-page sampling) feed one validation gate. The discovered
+    # index persists and compounds every run, so the supply never runs out.
+    try:
+        from world_wars_infinite import load_index, pick_infinite_title, save_index
+        idx = load_index()
+        idx["runs"] = int(idx.get("runs", 0)) + 1
+        rng = random.Random(int(datetime.now(timezone.utc).strftime("%Y%m%d%H%M")) + len(used_ids))
+        for attempt in range(2):
+            live = pick_infinite_title(used_ids, idx, rng)
+            if not live:
+                break
+            try:
+                res = _build(live)
+                if res:
+                    res["era"] = _era(_year_int(live[1]))
+                    res["region"] = _region(live[3], live[4])
+                    res["source"] = "infinite_discovery"
+                    save_index(idx)
+                    print(f"[WORLD WARS] infinite pick: {live[0]} | era={res['era']} "
+                          f"region={res['region']} | index={len(idx.get('titles', []))} titles", flush=True)
+                    return res
+            except Exception as e:
+                print(f"[WORLD WARS INFINITE SKIP] {live[0]}: {e}", flush=True)
+            used_ids.add(f"ww:{re.sub(r'[^a-z0-9]+', '_', live[0].lower())}")
+        save_index(idx)
+    except Exception as e:
+        print(f"[WORLD WARS] infinite engine unavailable ({e}); using curated floor", flush=True)
+
     recent_eras, recent_regions = _recent_buckets(history_path)
     pool = []
     for item in WORLD_WARS_VAULT:
@@ -392,8 +426,8 @@ def scout_world_war(used_ids: set, work_dir: str, channel_name: str = "HISTORY U
         except Exception as e:
             print(f"[WORLD WARS SKIP] {item[0]}: {e}", flush=True)
 
-    print("[WORLD WARS] curated vault exhausted -> infinite live Wikipedia discovery", flush=True)
-    for _ in range(6):
+    print("[WORLD WARS] curated floor used up -> 50-category live discovery", flush=True)
+    for _ in range(8):
         live = discover_world_war(used_ids)
         if live:
             try:
@@ -401,11 +435,30 @@ def scout_world_war(used_ids: set, work_dir: str, channel_name: str = "HISTORY U
                 if res:
                     res["era"] = _era(_year_int(live[1]))
                     res["region"] = _region(live[3], live[4])
+                    res["source"] = "category_discovery"
                     return res
             except Exception as e:
                 print(f"[WORLD WARS LIVE SKIP] {live[0]}: {e}", flush=True)
             used_ids.add(f"ww:{re.sub(r'[^a-z0-9]+', '_', live[0].lower())}")
-    raise RuntimeError("Could not build a world-war dossier (vault + live discovery both empty).")
+    # Last resort: one more unbounded sweep before giving up. The channel is designed
+    # never to run dry — ~18,200 battle/siege articles plus a growing category tree.
+    try:
+        from world_wars_infinite import load_index, pick_infinite_title, save_index
+        idx = load_index()
+        rng = random.Random(len(used_ids) + int(datetime.now(timezone.utc).strftime("%H%M")))
+        for _ in range(3):
+            live = pick_infinite_title(used_ids, idx, rng, attempts=45)
+            if live:
+                res = _build(live)
+                if res:
+                    save_index(idx)
+                    res["source"] = "infinite_discovery_last_resort"
+                    return res
+                used_ids.add(f"ww:{re.sub(r'[^a-z0-9]+', '_', live[0].lower())}")
+        save_index(idx)
+    except Exception as e:
+        print(f"[WORLD WARS] last-resort sweep failed: {e}", flush=True)
+    raise RuntimeError("Wikipedia unreachable: no world-war dossier could be built this run.")
 
 
 def coverage_report() -> dict:
