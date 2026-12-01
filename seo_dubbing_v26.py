@@ -67,8 +67,11 @@ TITLE_MAX = 92          # leaves room for " #Shorts" inside YouTube's 100-char l
 DESC_MAX = 380
 TAGS_MAX = 12
 ATEMPO_MIN, ATEMPO_MAX = 0.80, 1.25      # never warp a dub more than this
-TTS_ATTEMPTS = 4                         # retries + a fallback voice per language
-BATCH_PAUSE_S = 1.5                      # pacing between translation batches
+TTS_ATTEMPTS = 6                         # retries + a fallback voice per language
+BATCH_PAUSE_S = 9.0                      # Groq free tier is 8,000 tokens/minute: pace calls
+GROQ_MODELS = ("openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b")
+GEMINI_MODELS = ("gemini-2.5-flash", "gemini-3.8-flash")
+RATE_LIMIT_RETRIES = 3
 LANG_RETRIES = 2                         # individual retries for a lost language
 LAST_DIAGNOSTICS: list = []              # per-call provider diagnostics, written to the manifest
 
@@ -182,43 +185,59 @@ def _llm_json(prompt: str, system: str, groq_key: str = "", gemini_key: str = ""
     from yt_multilang_seo import _extract_json_block
     gk = (groq_key or os.environ.get("GROQ_API_KEY") or "").strip()
     if gk:
-        try:
-            import requests
-            r = requests.post(
-                "https://api.groq.com/openai/v1/chat/completions",
-                headers={"Authorization": f"Bearer {gk}", "Content-Type": "application/json"},
-                json={"model": os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b"),
-                      "messages": [{"role": "system", "content": system},
-                                   {"role": "user", "content": prompt}],
-                      "temperature": 0.5, "max_tokens": 8000,
-                      # gpt-oss is a reasoning model: keep reasoning cheap so the JSON
-                      # always fits, and force a JSON object response.
-                      "reasoning_effort": "low",
-                      "response_format": {"type": "json_object"}},
-                timeout=150)
-            if r.status_code < 400:
-                body = r.json()
-                raw = body["choices"][0]["message"]["content"] or ""
-                fin = body["choices"][0].get("finish_reason")
-                got = _extract_json_block(raw)
-                LAST_DIAGNOSTICS.append({"provider": "groq", "http": r.status_code,
-                                         "chars": len(raw), "finish_reason": fin,
-                                         "keys": sorted(got) if isinstance(got, dict) else None})
-                if got:
-                    return got
-                print(f"[SEO-DUB] Groq returned {len(raw)} chars, no valid JSON (finish={fin})",
-                      flush=True)
-            else:
-                LAST_DIAGNOSTICS.append({"provider": "groq", "http": r.status_code,
-                                         "error": r.text[:200]})
-                print(f"[SEO-DUB] Groq HTTP {r.status_code}: {r.text[:180]}", flush=True)
-        except Exception as e:
-            print(f"[SEO-DUB] Groq warn: {e}", flush=True)
+        import time as _time
+        import requests
+        models = (os.environ["GROQ_MODEL"],) if os.environ.get("GROQ_MODEL") else GROQ_MODELS
+        for model in models:
+            for rl in range(RATE_LIMIT_RETRIES):
+                try:
+                    r = requests.post(
+                        "https://api.groq.com/openai/v1/chat/completions",
+                        headers={"Authorization": f"Bearer {gk}", "Content-Type": "application/json"},
+                        json={"model": model,
+                              "messages": [{"role": "system", "content": system},
+                                           {"role": "user", "content": prompt}],
+                              "temperature": 0.5, "max_tokens": 8000,
+                              "reasoning_effort": "low",
+                              "response_format": {"type": "json_object"}},
+                        timeout=150)
+                    if r.status_code == 429:
+                        wait = float(r.headers.get("retry-after") or 0) or (12 * (rl + 1))
+                        wait = min(60.0, max(8.0, wait))
+                        LAST_DIAGNOSTICS.append({"provider": "groq", "model": model, "http": 429,
+                                                 "waited_s": wait, "attempt": rl + 1})
+                        print(f"[SEO-DUB] Groq 429 (TPM) — waiting {wait:.0f}s", flush=True)
+                        _time.sleep(wait)
+                        continue
+                    if r.status_code < 400:
+                        body = r.json()
+                        raw = body["choices"][0]["message"]["content"] or ""
+                        fin = body["choices"][0].get("finish_reason")
+                        got = _extract_json_block(raw)
+                        LAST_DIAGNOSTICS.append({"provider": "groq", "model": model,
+                                                 "http": r.status_code, "chars": len(raw),
+                                                 "finish_reason": fin,
+                                                 "keys": sorted(got) if isinstance(got, dict) else None})
+                        if got:
+                            return got
+                        print(f"[SEO-DUB] Groq {model}: {len(raw)} chars, no JSON (finish={fin})",
+                              flush=True)
+                        break
+                    LAST_DIAGNOSTICS.append({"provider": "groq", "model": model,
+                                             "http": r.status_code, "error": r.text[:200]})
+                    print(f"[SEO-DUB] Groq {model} HTTP {r.status_code}: {r.text[:150]}", flush=True)
+                    break
+                except Exception as e:
+                    LAST_DIAGNOSTICS.append({"provider": "groq", "model": model,
+                                             "error": str(e)[:200]})
+                    print(f"[SEO-DUB] Groq warn: {e}", flush=True)
+                    break
     gmk = (gemini_key or os.environ.get("GEMINI_API_KEY") or "").strip()
     if gmk:
+      for gm in ((os.environ["GEMINI_MODEL"],) if os.environ.get("GEMINI_MODEL") else GEMINI_MODELS):
         try:
             import requests
-            model = os.environ.get("GEMINI_MODEL", "gemini-2.0-flash")
+            model = gm
             r = requests.post(
                 f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={gmk}",
                 headers={"Content-Type": "application/json"},
@@ -228,16 +247,16 @@ def _llm_json(prompt: str, system: str, groq_key: str = "", gemini_key: str = ""
             if r.status_code < 400:
                 raw = r.json()["candidates"][0]["content"]["parts"][0]["text"]
                 got = _extract_json_block(raw)
-                LAST_DIAGNOSTICS.append({"provider": "gemini", "http": r.status_code,
-                                         "chars": len(raw),
+                LAST_DIAGNOSTICS.append({"provider": "gemini", "model": model,
+                                         "http": r.status_code, "chars": len(raw),
                                          "keys": sorted(got) if isinstance(got, dict) else None})
                 if got:
                     return got
             else:
-                LAST_DIAGNOSTICS.append({"provider": "gemini", "http": r.status_code,
-                                         "error": r.text[:200]})
+                LAST_DIAGNOSTICS.append({"provider": "gemini", "model": model,
+                                         "http": r.status_code, "error": r.text[:200]})
         except Exception as e:
-            LAST_DIAGNOSTICS.append({"provider": "gemini", "error": str(e)[:200]})
+            LAST_DIAGNOSTICS.append({"provider": "gemini", "model": gm, "error": str(e)[:200]})
             print(f"[SEO-DUB] Gemini warn: {e}", flush=True)
     return None
 
@@ -384,7 +403,7 @@ def dub_language(lang: str, narration: str, work_dir: str | Path, english_voice_
                 last_err = str(e)[:160]
                 print(f"[DUB {lang}] attempt {attempt + 1}/{TTS_ATTEMPTS} ({voice}) failed: "
                       f"{last_err}", flush=True)
-            _time.sleep(min(8, 2 ** attempt))
+            _time.sleep(min(20, 3 * (attempt + 1)))
         else:
             raise RuntimeError(f"all {TTS_ATTEMPTS} TTS attempts failed: {last_err}")
         src = _probe_duration(raw_mp3)
