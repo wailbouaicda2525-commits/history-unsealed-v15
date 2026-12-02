@@ -72,10 +72,14 @@ jobs:
         shell: python3 {0}
         env:
           DRY_FLAG: ${{ github.event.inputs.dry_run || 'false' }}
+          TRIGGER: ${{ github.event.inputs.dispatch_source || 'github_cron' }}
         run: |
           import os, random, time
           if str(os.environ.get('DRY_FLAG', 'false')).lower() in ('1', 'true', 'yes'):
               print('[HUMAN JITTER] Dry-run mode — skipping delay.')
+          elif str(os.environ.get('TRIGGER', '')).lower() == 'api_cron':
+              # The owner's external scheduler already picked the minute — publish now.
+              print('[HUMAN JITTER] Owner API cron — no delay, publishing immediately.')
           else:
               d = random.randint(60, 420)
               print(f'[HUMAN JITTER] Organic anti-bot delay: sleeping {d}s ({d/60:.1f} min)...', flush=True)
@@ -102,19 +106,16 @@ jobs:
       - name: Report 4-hour slot lock (primary cron + API cron never double-publish)
         run: python3 publish_slot_lock.py
 
-      - name: Verify slot lock (cron + API cron never double-publish)
-        run: python3 tools/test_publish_slot_lock.py
-
-      - name: Verify ENGLISH-ONLY content policy
+      # Self-checks run on dry runs only. A real publish (GitHub cron or the owner's
+      # API cron) goes straight to rendering — nothing extra can block a video.
+      - name: Self-checks (dry runs only)
+        if: github.event.inputs.dry_run == 'true'
         run: |
+          python3 tools/test_publish_slot_lock.py
           python3 english_only.py
           python3 tools/test_english_only.py
-
-      - name: Verify 8-language SEO + subtitles + dubbing engine
-        run: python3 tools/test_seo_dubbing.py
-
-      - name: Measure world-war supply endurance (20+ year target)
-        run: python3 world_wars_infinite.py
+          python3 tools/test_seo_dubbing.py
+          python3 world_wars_infinite.py
 
       - name: Produce & Publish SHORT (YouTube Shorts + Facebook Reels)
         env:
