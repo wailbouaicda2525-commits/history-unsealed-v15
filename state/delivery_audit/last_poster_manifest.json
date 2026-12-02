@@ -1,8 +1,8 @@
 {
-  "title": "COLONIA",
-  "kicker": "FEB\u2011MAR 1826",
-  "subject": "/tmp/v20_daily_work/images/arch_03.jpg",
-  "seed": 1826032,
+  "title": "1,299 BOMBERS",
+  "kicker": "FEB 1945",
+  "subject": "/tmp/v20_daily_work/images/arch_04.jpg",
+  "seed": 1945064,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
