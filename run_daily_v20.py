@@ -71,13 +71,24 @@ def main():
     # ENGLISH-ONLY: the spoken track must be an English voice reading English text.
     from english_only import assert_english, assert_english_voice
     assert_english(script["narration"], "narration")
-    assert_english_voice(cfg["voice"])
+    # VOICE ROTATION (20 free voices, random per video, zero decalage via WordBoundary)
+    try:
+        from voice_rotation import pick_voice_for_event
+        vr_cfg = cfg.get("voice_rotation", {})
+        if vr_cfg.get("enabled", True):
+            chosen_voice = pick_voice_for_event(ev)
+        else:
+            chosen_voice = cfg["voice"]
+    except Exception:
+        chosen_voice = cfg["voice"]
+    assert_english_voice(chosen_voice)
+    print(f"[VOICE ROTATION] {chosen_voice} (pool=20, random, no repeat)", flush=True)
 
     voice_mp3 = os.path.join(work_dir, "voice_v20.mp3")
     audio_m4a = os.path.join(work_dir, "audio_v20.m4a")
     voice_dur, words = synthesize_voice_v15(
         script["narration"], voice_mp3,
-        voice=cfg["voice"], rate=cfg.get("voice_rate", "+4%"), pitch=cfg.get("voice_pitch", "-2Hz"),
+        voice=chosen_voice, rate=cfg.get("voice_rate", "+4%"), pitch=cfg.get("voice_pitch", "-2Hz"),
     )
 
     speech_off = 0.45
@@ -145,7 +156,8 @@ def main():
             from book_promo_youtube import append_to_youtube
             masters["youtube_shorts"] = append_to_youtube(
                 masters["youtube_shorts"], work_dir,
-                with_voice=bool(bp.get("voiceover", True)))
+                with_voice=bool(bp.get("voiceover", True)),
+                voice=chosen_voice)
         except Exception as e:
             print(f"[BOOK PROMO] skipped safely (publish unaffected): {e}", flush=True)
 
@@ -258,6 +270,7 @@ def main():
         "title": script["title"],
         "video_id": vid,
         "facebook_reel_id": fb_id,
+        "voice": chosen_voice,
         "platforms": list(masters.keys()),
         "format": "shorts_only",
         "original_language": "en",
