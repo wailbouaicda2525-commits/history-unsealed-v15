@@ -254,5 +254,48 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_anzio",
+    "date": "2026-12-02",
+    "title": "Why a Cautious General Let Anzio Stall for 4 Months",
+    "video_id": "jqY4TAlLomo",
+    "facebook_reel_id": "1872708847254811",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]

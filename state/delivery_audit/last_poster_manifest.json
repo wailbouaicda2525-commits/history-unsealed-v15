@@ -1,8 +1,8 @@
 {
-  "title": "WONSAN",
-  "kicker": "FEB 1951 \u2013 JUL",
-  "subject": "/tmp/v20_daily_work/images/arch_02.jpg",
-  "seed": 1951064,
+  "title": "ANZIO",
+  "kicker": "1944",
+  "subject": "/tmp/v20_daily_work/images/arch_03.jpg",
+  "seed": 1944064,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
