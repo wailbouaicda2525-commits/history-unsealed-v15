@@ -1,0 +1,14 @@
+{
+  "2026-12-02-08": {
+    "slot": "2026-12-02-08",
+    "published_utc": "2026-12-02T10:21:03Z",
+    "slot_start_utc": "2026-12-02T08:00:00Z",
+    "slot_end_utc": "2026-12-02T12:00:00Z",
+    "video_id": "9ItsrIQ_ZnE",
+    "facebook_reel_id": "3667250496763184",
+    "title": "How a British Admiral Crushed Spain's Treasure Fleet in 1708",
+    "run_id": "46857676718",
+    "trigger": "api_cron",
+    "forced": false
+  }
+}
