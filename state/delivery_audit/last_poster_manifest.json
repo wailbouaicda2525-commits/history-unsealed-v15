@@ -1,8 +1,8 @@
 {
-  "title": "TREASURE FLEET",
-  "kicker": "JUNE 1708",
-  "subject": "/tmp/v20_daily_work/images/arch_01.jpg",
-  "seed": 1708064,
+  "title": "WONSAN",
+  "kicker": "FEB 1951 \u2013 JUL",
+  "subject": "/tmp/v20_daily_work/images/arch_02.jpg",
+  "seed": 1951064,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {

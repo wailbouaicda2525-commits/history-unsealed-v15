@@ -10,5 +10,17 @@
     "run_id": "46857676718",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-02-12": {
+    "slot": "2026-12-02-12",
+    "published_utc": "2026-12-02T12:45:56Z",
+    "slot_start_utc": "2026-12-02T12:00:00Z",
+    "slot_end_utc": "2026-12-02T16:00:00Z",
+    "video_id": "gUpxmkC8b04",
+    "facebook_reel_id": "2477380739765796",
+    "title": "861 Days of Fire: The Longest Naval Blockade Ever",
+    "run_id": "46879910305",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
