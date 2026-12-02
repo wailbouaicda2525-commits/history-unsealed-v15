@@ -297,5 +297,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:siege_of_the_alc_zar",
+    "date": "2026-12-02",
+    "title": "How a Fortress Turned the Tide of the Spanish Civil War",
+    "video_id": "D89C1iyEAdc",
+    "facebook_reel_id": "2381837579299745",
+    "voice": "en-NZ-MollyNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
