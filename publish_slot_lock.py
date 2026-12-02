@@ -1,12 +1,13 @@
 """publish_slot_lock.py — one Short per 4-hour slot, no matter how many triggers fire.
 
-The owner runs TWO schedulers:
-  1. PRIMARY  — the GitHub Actions cron in daily_shorts_4x.yml (`0 */4 * * *`)
-  2. BACKUP   — an external API cron (cron-job.org etc.) calling workflow_dispatch with
-                the GH_DISPATCH_PAT token
+OWNER 2026-12-02: "supprimer github schedule — on utilise que cron jobs api".
+The GitHub Actions schedule was REMOVED from daily_shorts_4x.yml (it had delivered
+zero events since 2026-11-27). The ONLY scheduler is now the owner's external cron
+(cron-job.org) calling workflow_dispatch with GH_DISPATCH_PAT, recommended
+`35 */4 * * *` = 6 Shorts/day, one every 4 hours.
 
-Both can land in the same 4-hour window (GitHub cron is often late, the API cron is
-punctual). Without a lock that means TWO videos in one slot. This module makes the slot
+The lock is still what makes the cadence safe: a retry, a second backup cron job, or a
+manual run can land in a window that already has a video. This module makes the slot
 itself the unit of work:
 
     slot = YYYY-MM-DD-HH  where HH is the UTC slot start (00, 04, 08, 12, 16, 20)
@@ -14,7 +15,7 @@ itself the unit of work:
 * `already_published()` is checked BEFORE any rendering, so a duplicate trigger costs
   seconds, not a full render + upload.
 * `record_publish()` is written after a successful publish and committed by the workflow,
-  so the next trigger — from either scheduler — sees it.
+  so the next trigger — cron, backup job or manual — sees it.
 * The workflow's `concurrency` group serialises runs, which removes the write race.
 
 Dry runs never consume a slot. `--force` / FORCE_PUBLISH=1 bypasses the lock for a manual
@@ -68,13 +69,13 @@ def save_slots(slots: dict, path: str = SLOTS_PATH) -> None:
 
 
 def trigger_source() -> str:
-    """Which scheduler started this run (GitHub cron, API dispatch, or manual)."""
+    """Which trigger started this run (API cron, manual dispatch, or legacy schedule)."""
     event = os.environ.get("GITHUB_EVENT_NAME", "").strip()
-    if event == "schedule":
+    if event == "schedule":          # legacy: the GitHub schedule is removed
         return "github_cron"
     if event == "workflow_dispatch":
         # the external API cron identifies itself with DISPATCH_SOURCE=api_cron
-        return os.environ.get("DISPATCH_SOURCE", "manual_dispatch").strip() or "manual_dispatch"
+        return os.environ.get("DISPATCH_SOURCE", "api_cron").strip() or "api_cron"
     return event or "local"
 
 
@@ -142,8 +143,10 @@ def report() -> dict:
         "current_slot_done": key in slots,
         "trigger_source": trigger_source(),
         "force": force_requested(),
-        "primary_scheduler": "GitHub Actions cron 0 */4 * * *",
-        "backup_scheduler": "external API cron -> workflow_dispatch with GH_DISPATCH_PAT",
+        "primary_scheduler": "cron-job.org API cron 35 */4 * * * -> workflow_dispatch "
+                             "(GH_DISPATCH_PAT); GitHub schedule removed 2026-12-02",
+        "backup_scheduler": "optional second cron-job.org job 50 */4 * * * — the slot lock "
+                            "makes it a clean no-op when the window is already done",
         "duplicate_policy": "one video per slot; the second trigger is a clean no-op",
     }
 

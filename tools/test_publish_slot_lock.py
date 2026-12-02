@@ -1,6 +1,6 @@
 """tools/test_publish_slot_lock.py — two schedulers, ONE video per 4-hour slot.
 
-Primary: the GitHub Actions cron. Backup: the owner's external API cron (GH_DISPATCH_PAT).
+Only scheduler: the owner's cron-job.org API cron (GH_DISPATCH_PAT). GitHub schedule removed.
 Offline, no network.
 
 Run:  .venv/bin/python tools/test_publish_slot_lock.py
@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import tempfile
 from datetime import datetime, timezone
@@ -33,7 +34,7 @@ def utc(h, day=1, minute=0):
 
 def main():
     print("=" * 78)
-    print("HISTORY UNSEALED — PUBLISH SLOT LOCK (cron + API cron)")
+    print("HISTORY UNSEALED — PUBLISH SLOT LOCK (cron-job.org API only)")
     print("=" * 78)
 
     wf = (ROOT / ".github/workflows/daily_shorts_4x.yml").read_text(encoding="utf-8")
@@ -97,7 +98,7 @@ def main():
             os.environ.pop("FORCE_PUBLISH", None)
 
     # ---- trigger attribution ----
-    for event, expected in [("schedule", "github_cron"), ("workflow_dispatch", "manual_dispatch")]:
+    for event, expected in [("schedule", "github_cron"), ("workflow_dispatch", "api_cron")]:
         os.environ["GITHUB_EVENT_NAME"] = event
         os.environ.pop("DISPATCH_SOURCE", None)
         check(f"{event} attributed to {expected}", sl.trigger_source() == expected)
@@ -122,18 +123,21 @@ def main():
           "cancel-in-progress: false" in wf and "concurrency:" in wf)
     check("owner is alerted on failure", "Alert owner on failure" in wf and "if: failure()" in wf)
 
-    # ---- the cron must sit OFF the top of the hour ----
-    import re
+    # ---- OWNER 2026-12-02: GitHub schedule removed, cron-job.org API only ----
     crons = re.findall(r"- cron: '([^']+)'", wf)
-    check("exactly one cron on the publish workflow", len(crons) == 1, str(crons))
-    minute = crons[0].split()[0]
-    check("cron minute is off-peak (GitHub drops :00 schedules)", minute != "0", minute)
-    check("cron still every 4 hours", crons[0].split()[1] == "*/4", crons[0])
-    check("cron keeps 6 runs/day", crons[0] == "7 */4 * * *", crons[0])
+    check("no GitHub schedule cron left", len(crons) == 0, str(crons))
+    check("no schedule trigger left", "\n  schedule:" not in wf)
+    check("workflow_dispatch is the trigger", "\n  workflow_dispatch:" in wf)
+    check("docs point at the API cron schedule", "35 */4 * * *" in wf)
+    check("api_cron is the default source", "default: 'api_cron'" in wf)
+    check("env falls back to api_cron", "github.event.inputs.dispatch_source || 'api_cron'" in wf)
 
     rep = sl.report()
-    check("report names the primary scheduler", "GitHub Actions cron" in rep["primary_scheduler"])
-    check("report names the API backup", "GH_DISPATCH_PAT" in rep["backup_scheduler"])
+    check("report names cron-job.org as the only scheduler",
+          "cron-job.org" in rep["primary_scheduler"])
+    check("report records the GitHub schedule removal",
+          "GitHub schedule removed" in rep["primary_scheduler"])
+    check("report offers a safe backup job", "50 */4" in rep["backup_scheduler"])
     check("report states the duplicate policy", "one video per slot" in rep["duplicate_policy"])
 
     # Owner's API cron: straight to publish, no jitter, no test gate in the way.
