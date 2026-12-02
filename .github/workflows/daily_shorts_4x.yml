@@ -290,12 +290,22 @@ jobs:
           PY3
           git config user.name "Shorts Autopilot"
           git config user.email "autopilot@historyunsealed.local"
-          git add state/
-          if ! git diff --staged --quiet; then
-            git commit -m "chore(history-unsealed): log published Short (YouTube + Facebook) [skip ci]"
-            git pull --rebase origin main || git pull --rebase origin master || true
-            git push
-          fi
+          # Two schedulers can finish close together. A plain pull --rebase used to
+          # conflict on the state JSONs and fail the whole run (false failure alert).
+          # Rebuild our state commit on top of the latest main and retry instead.
+          for attempt in 1 2 3; do
+            rm -rf /tmp/state_save && cp -r state /tmp/state_save
+            git fetch origin main -q || true
+            git reset --hard origin/main -q || true
+            cp -r /tmp/state_save/. state/
+            git add state/
+            if git diff --staged --quiet; then
+              echo "[STATE] nothing new to save"; break
+            fi
+            git commit -q -m "chore(history-unsealed): log published Short (YouTube + Facebook) [skip ci]"
+            if git push; then echo "[STATE] saved on attempt $attempt"; break; fi
+            echo "[STATE] race with another run, retrying ($attempt/3)"; sleep 6
+          done
 
       - name: Alert owner on failure (Telegram)
         if: failure()
