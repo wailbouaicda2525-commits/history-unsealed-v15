@@ -17,9 +17,14 @@ on:
   schedule:
     # OWNER 2026-12-01: "publish the first video now, then one video EVERY 4 HOURS,
     # without end." -> 6 Shorts per day, forever, each published as soon as it renders.
-    # 00:00 / 04:00 / 08:00 / 12:00 / 16:00 / 20:00 UTC
-    # = 01:00 / 05:00 / 09:00 / 13:00 / 17:00 / 21:00 Algeria (UTC+1)
-    - cron: '0 */4 * * *'
+    # 00:07 / 04:07 / 08:07 / 12:07 / 16:07 / 20:07 UTC
+    # = 01:07 / 05:07 / 09:07 / 13:07 / 17:07 / 21:07 Algeria (UTC+1)
+    #
+    # WHY :07 AND NOT :00 — GitHub explicitly warns that scheduled events are delayed or
+    # DROPPED at the start of every hour under load. This workflow's `0 */4 * * *` had not
+    # fired once since 2026-11-27 while the repo's off-peak crons kept running. Moving the
+    # minute off the hour boundary is the documented workaround.
+    - cron: '7 */4 * * *'
   workflow_dispatch:
     inputs:
       month:
@@ -42,6 +47,14 @@ on:
         description: 'YouTube privacy (public, unlisted, private)'
         required: false
         default: 'public'
+      dispatch_source:
+        description: 'Who triggered this run (api_cron for the external scheduler)'
+        required: false
+        default: 'manual_dispatch'
+      force:
+        description: 'Bypass the 4-hour slot lock (manual one-off only)'
+        required: false
+        default: 'false'
 
 permissions:
   contents: write
@@ -86,6 +99,12 @@ jobs:
       - name: Print official platform measurements
         run: python3 platform_specs.py
 
+      - name: Report 4-hour slot lock (primary cron + API cron never double-publish)
+        run: python3 publish_slot_lock.py
+
+      - name: Verify slot lock (cron + API cron never double-publish)
+        run: python3 tools/test_publish_slot_lock.py
+
       - name: Verify ENGLISH-ONLY content policy
         run: |
           python3 english_only.py
@@ -118,6 +137,9 @@ jobs:
           # pile every video onto the same timestamp.
           DISABLE_PRIME_SCHEDULE: '1'
           HU_PUBLISH_TIME_ET: '19:00'
+          # Slot lock: GitHub cron is primary, the owner's API cron (GH_DISPATCH_PAT) is backup.
+          DISPATCH_SOURCE: ${{ github.event.inputs.dispatch_source || 'github_cron' }}
+          FORCE_PUBLISH: ${{ github.event.inputs.force || 'false' }}
         run: |
           python3 run_daily_v20.py --month "${{ github.event.inputs.month || '0' }}" --day "${{ github.event.inputs.day || '0' }}" --topic "${{ github.event.inputs.topic || '' }}"
 
@@ -212,7 +234,7 @@ jobs:
           PY3
           git config user.name "Shorts Autopilot"
           git config user.email "autopilot@historyunsealed.local"
-          git add state/delivery_audit/ state/world_wars_index.json state/world_wars_capacity.json || true
+          git add state/delivery_audit/ state/world_wars_index.json state/world_wars_capacity.json state/publish_slots.json || true
           if ! git diff --staged --quiet; then
             git commit -m "chore(audit): delivery measurements + war index for run ${{ github.run_number }} [skip ci]"
             git pull --rebase origin main || true
@@ -257,3 +279,24 @@ jobs:
             git pull --rebase origin main || git pull --rebase origin master || true
             git push
           fi
+
+      - name: Alert owner on failure (Telegram)
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python3 - <<'PYALERT' || true
+          import os
+          try:
+              from uploader_v15 import send_telegram
+              from publish_slot_lock import slot_key, trigger_source
+              send_telegram(
+                  "⚠️ <b>HISTORY UNSEALED — publish run FAILED</b>\n"
+                  f"Slot: <code>{slot_key()}</code> | trigger: {trigger_source()}\n"
+                  f"Run: {os.environ.get('GITHUB_RUN_ID','')}\n"
+                  "The 4-hour slot stays free, so the next trigger (cron or API cron) retries it."
+              )
+          except Exception as e:
+              print("alert skipped:", e)
+          PYALERT

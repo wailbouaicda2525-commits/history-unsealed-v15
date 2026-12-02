@@ -42,6 +42,13 @@ def main():
 
     dry = args.dry_run or (os.environ.get("DRY_RUN", "false").lower() == "true")
     privacy = os.environ.get("PRIVACY_STATUS", "public").strip() or "public"
+
+    # ONE VIDEO PER 4-HOUR SLOT. The GitHub cron is primary; the owner's external API cron
+    # (GH_DISPATCH_PAT) is a backup that can land in the same window. Whoever gets there
+    # first publishes, the other exits cleanly — never two videos in one slot.
+    from publish_slot_lock import guard as slot_guard, record_publish
+    if slot_guard(dry_run=dry):
+        return
     work_dir = os.path.dirname(os.path.abspath(args.out_mp4))
     os.makedirs(work_dir, exist_ok=True)
 
@@ -239,6 +246,9 @@ def main():
         "subtitle_languages": sorted((dub_manifest.get("subtitles") or {}).keys()),
     })
     json.dump(hist[-5000:], open(hp, "w"), indent=2)
+    slot_rec = record_publish(vid, script["title"], facebook_reel_id=fb_id)
+    print(f"[SLOT LOCK] recorded slot {slot_rec['slot']} "
+          f"(trigger={slot_rec['trigger']}, video={vid})", flush=True)
 
     yt_url = f"https://youtube.com/shorts/{vid}"
     send_telegram(
