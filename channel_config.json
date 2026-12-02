@@ -295,5 +295,36 @@
     "owner_note": "20 صوت مجاني، كل فيديو صوت random بلا تكرار مباشر، بلا ديكالاج مع الصورة",
     "state": "state/last_voice.json",
     "history_field": "voice"
+  },
+  "montage_rotation": {
+    "enabled": true,
+    "pool_size": 20,
+    "mode": "random_no_repeat",
+    "templates": [
+      "DAYLIGHT_NATGEO",
+      "KODACHROME_1965",
+      "FORENSIC_BW_CRIMSON",
+      "TACTICAL_SAPPHIRE",
+      "GOLDEN_HOUR_EPIC",
+      "VIVID_BROADCAST_DOC",
+      "ARCTIC_FRONTIER",
+      "DESERT_TEMPEST",
+      "JUNGLE_EMERALD",
+      "URBAN_GRIT",
+      "MIDNIGHT_TACTICAL",
+      "VOLCANIC_ASH",
+      "OCEAN_DEPTHS",
+      "STEEL_CITADEL",
+      "BLOOD_AND_SNOW",
+      "NAPALM_SUNSET",
+      "TRENCH_MUD",
+      "RESISTANCE_NOIR",
+      "PROPAGANDA_VINTAGE",
+      "SATELLITE_NIGHT"
+    ],
+    "purpose": "باه منطيحوش في محتوى متكرر — كل فيديو قالب مونتاج مختلف randomly",
+    "state": "state/last_montage.json",
+    "renderer": "renderer_v20_cinema.py _V40_CINEMA_WORLDS (20 worlds)",
+    "history_field": "montage"
   }
 }

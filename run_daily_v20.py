@@ -83,6 +83,13 @@ def main():
         chosen_voice = cfg["voice"]
     assert_english_voice(chosen_voice)
     print(f"[VOICE ROTATION] {chosen_voice} (pool=20, random, no repeat)", flush=True)
+    try:
+        from montage_rotation import _load_last as _last_montage
+        _mm = _last_montage()
+        if _mm:
+            print(f"[MONTAGE ROTATION] queued for next render: {_mm} will be replaced by fresh random pick", flush=True)
+    except Exception:
+        pass
 
     voice_mp3 = os.path.join(work_dir, "voice_v20.mp3")
     audio_m4a = os.path.join(work_dir, "audio_v20.m4a")
@@ -271,6 +278,7 @@ def main():
         "video_id": vid,
         "facebook_reel_id": fb_id,
         "voice": chosen_voice,
+        "montage": (lambda: __import__("json").loads(open("state/last_montage.json").read()).get("name") if __import__("pathlib").Path("state/last_montage.json").exists() else "random")(),
         "platforms": list(masters.keys()),
         "format": "shorts_only",
         "original_language": "en",

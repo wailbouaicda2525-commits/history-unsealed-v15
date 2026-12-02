@@ -387,8 +387,14 @@ def render_v20_cinema(ev, script, voice_dur, words, audio_m4a, env30, spec30, ou
     # 1) Pre-build Vignette, Fine 35mm Grain, Volumetric Embers, CRT Barrel LUT
     Yg, Xg = np.ogrid[:H, :W]
     Rn = np.sqrt(((Xg - W / 2.0) / (W * 0.58)) ** 2 + ((Yg - H / 2.0) / (H * 0.58)) ** 2)
-    _ep_seed = abs(hash(f"{ev.get('title', '')}:{ev.get('year', 0)}:{ev.get('day', 0)}")) % len(_V40_CINEMA_WORLDS)
-    _v40_world = _V40_CINEMA_WORLDS[_ep_seed]
+    # 20-template montage rotation (random per Short, no immediate repeat)
+    try:
+        from montage_rotation import pick_for_event as _pick_montage
+        _v40_world = _pick_for_event(ev)
+        _ep_seed = _v40_world["id"] - 1
+    except Exception:
+        _ep_seed = abs(hash(f"{ev.get('title', '')}:{ev.get('year', 0)}:{ev.get('day', 0)}")) % len(_V40_CINEMA_WORLDS)
+        _v40_world = _V40_CINEMA_WORLDS[_ep_seed]
     _v40_act0_mode = _ep_seed % 3  # 0=GlobeDrop, 1=FastArchivalCut, 2=DirectTacticalZoom (ZERO repetitive openings!)
     print(f"[V40-VIDEO-STYLE] World={_v40_world['name']} | Act0Mode={_v40_act0_mode}", flush=True)
     VIG = np.clip(1.0 - _v40_world["vig"] * (np.clip(Rn - 0.42, 0, 1.5) ** 1.75), 0.58, 1.0)[:, :, None].astype(np.float32)
@@ -1525,6 +1531,20 @@ _V40_CINEMA_WORLDS = [
     {"name": "TACTICAL_SAPPHIRE",   "vig": 0.22, "gain_bgr": (1.10, 1.02, 0.94), "sat": 1.12, "bw_red": False},
     {"name": "GOLDEN_HOUR_EPIC",    "vig": 0.18, "gain_bgr": (0.92, 1.01, 1.12), "sat": 1.20, "bw_red": False},
     {"name": "VIVID_BROADCAST_DOC", "vig": 0.14, "gain_bgr": (1.02, 1.05, 1.03), "sat": 1.22, "bw_red": False},
+    {"name": "ARCTIC_FRONTIER",     "vig": 0.20, "gain_bgr": (1.08, 1.04, 0.96), "sat": 1.10, "bw_red": False},
+    {"name": "DESERT_TEMPEST",      "vig": 0.19, "gain_bgr": (0.92, 1.03, 1.11), "sat": 1.15, "bw_red": False},
+    {"name": "JUNGLE_EMERALD",      "vig": 0.21, "gain_bgr": (0.96, 1.06, 0.98), "sat": 1.19, "bw_red": False},
+    {"name": "URBAN_GRIT",          "vig": 0.26, "gain_bgr": (1.01, 1.01, 1.01), "sat": 0.92, "bw_red": False},
+    {"name": "MIDNIGHT_TACTICAL",   "vig": 0.28, "gain_bgr": (1.06, 1.00, 0.92), "sat": 1.05, "bw_red": False},
+    {"name": "VOLCANIC_ASH",        "vig": 0.23, "gain_bgr": (0.98, 1.00, 1.07), "sat": 1.13, "bw_red": False},
+    {"name": "OCEAN_DEPTHS",        "vig": 0.25, "gain_bgr": (1.12, 1.03, 0.92), "sat": 1.14, "bw_red": False},
+    {"name": "STEEL_CITADEL",       "vig": 0.24, "gain_bgr": (1.07, 1.02, 0.95), "sat": 1.08, "bw_red": False},
+    {"name": "BLOOD_AND_SNOW",      "vig": 0.27, "gain_bgr": (1.00, 1.00, 1.00), "sat": 1.00, "bw_red": True},
+    {"name": "NAPALM_SUNSET",       "vig": 0.17, "gain_bgr": (0.90, 0.99, 1.14), "sat": 1.24, "bw_red": False},
+    {"name": "TRENCH_MUD",          "vig": 0.22, "gain_bgr": (0.95, 1.02, 1.06), "sat": 1.07, "bw_red": False},
+    {"name": "RESISTANCE_NOIR",     "vig": 0.30, "gain_bgr": (1.00, 1.00, 1.00), "sat": 0.88, "bw_red": False},
+    {"name": "PROPAGANDA_VINTAGE",  "vig": 0.20, "gain_bgr": (0.93, 1.01, 1.08), "sat": 1.10, "bw_red": False},
+    {"name": "SATELLITE_NIGHT",     "vig": 0.26, "gain_bgr": (1.09, 1.02, 0.93), "sat": 1.11, "bw_red": False},
 ]
 
 def _apply_v40_cinema_grade(frame_bgr: np.ndarray, prof: dict) -> np.ndarray:
