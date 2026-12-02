@@ -1,8 +1,8 @@
 {
-  "title": "ANZIO",
-  "kicker": "1944",
+  "title": "THE ALCAZAR",
+  "kicker": "1936",
   "subject": "/tmp/v20_daily_work/images/arch_03.jpg",
-  "seed": 1944064,
+  "seed": 1936064,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
