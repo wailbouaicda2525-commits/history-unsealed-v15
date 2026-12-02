@@ -82,7 +82,8 @@ def main():
     lfw = (ROOT / ".github/workflows/longform_doc_every_2days.yml").read_text(encoding="utf-8")
     check("long-form workflow schedule is disabled", "\n    - cron:" not in lfw)
     sw = (ROOT / ".github/workflows/daily_shorts_4x.yml").read_text(encoding="utf-8")
-    check("shorts workflow runs EVERY 4 HOURS", "\n    - cron: '0 */4 * * *'" in sw)
+    # :07 not :00 — GitHub drops top-of-hour schedule events (see publish_slot_lock).
+    check("shorts workflow runs EVERY 4 HOURS", "\n    - cron: '7 */4 * * *'" in sw)
     check("shorts publish immediately (no 19:00 pile-up)", "DISABLE_PRIME_SCHEDULE: '1'" in sw)
     check("shorts workflow passes FB credentials", "FB_PAGE_ACCESS_TOKEN" in sw)
 

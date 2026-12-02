@@ -115,6 +115,7 @@ jobs:
           python3 english_only.py
           python3 tools/test_english_only.py
           python3 tools/test_seo_dubbing.py
+          python3 tools/test_book_promo_youtube.py
           python3 world_wars_infinite.py
 
       - name: Produce & Publish SHORT (YouTube Shorts + Facebook Reels)
@@ -175,6 +176,21 @@ jobs:
           mkdir -p state/delivery_audit
           cp /tmp/v20_daily_work/delivery_report.json state/delivery_audit/last_delivery_report.json 2>/dev/null || true
           cp /tmp/v20_daily_work/poster_manifest.json state/delivery_audit/last_poster_manifest.json 2>/dev/null || true
+          # YouTube-only book commercial: keep the proof (and the card still) in-repo.
+          cp /tmp/v20_daily_work/book_promo_report.json state/delivery_audit/last_book_promo.json 2>/dev/null || true
+          cp /tmp/v20_daily_work/book_promo_card.jpg state/delivery_audit/last_book_promo_card.jpg 2>/dev/null || true
+          python3 - <<'PYB' || true
+          import json, os
+          p = "state/delivery_audit/last_book_promo.json"
+          if os.path.exists(p):
+              r = json.load(open(p))
+              print(f"[BOOK PROMO] YouTube {r.get('total_seconds')}s = story "
+                    f"{r.get('story_seconds')}s + card {r.get('seconds')}s | "
+                    f"cover={'amazon' if r.get('real_amazon_cover') else 'local art'} | "
+                    f"Facebook promo: {r.get('facebook_has_promo')} | {r.get('book_url')}")
+          else:
+              print("[BOOK PROMO] no card report this run")
+          PYB
           # The discovered-war index COMPOUNDS every run: the topic supply is unbounded.
           python3 - <<'PY2' || true
           import json, os

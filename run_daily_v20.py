@@ -110,7 +110,10 @@ def main():
     render_v20_cinema(
         ev, script, voice_dur, words, audio_m4a, env30, spec30,
         args.out_mp4, video_clips=video_clips, vertical=True, qa_out=args.qa_out,
-        show_outro=True, show_midroll_ad=True,
+        # OWNER 2026-12-02: the book commercial is YouTube-ONLY, so the shared master
+        # carries no book ad at all. Facebook Reels = pure story. YouTube gets the
+        # dedicated end card from book_promo_youtube.py after the masters are built.
+        show_outro=False, show_midroll_ad=False,
     )
 
     # 🎨 CONTINUOUS-VALUE POSTER ENGINE (+ AI hero subject) — one poster per official
@@ -131,6 +134,21 @@ def main():
 
     # 📐 PER-PLATFORM VIDEO MASTERS — official resolution, fps, codec and duration ceiling.
     masters = build_platform_masters(args.out_mp4, work_dir, platforms=PUBLISH_PLATFORMS)
+
+    # 📚 BOOK COMMERCIAL — YOUTUBE ONLY (owner: "فقط في اليوتوب").
+    # A cinematic end card for HISTORY UNSEALED (Amazon B0GYB2WDDW) is CONCATENATED
+    # after the YouTube story: real cover in 3-D, "OUT NOW ON AMAZON", the price and
+    # the link on screen, narrator CTA. The Facebook master is never touched.
+    bp = cfg.get("book_promo", {})
+    if "youtube_shorts" in masters and bp.get("enabled", True):
+        try:
+            from book_promo_youtube import append_to_youtube
+            masters["youtube_shorts"] = append_to_youtube(
+                masters["youtube_shorts"], work_dir,
+                with_voice=bool(bp.get("voiceover", True)))
+        except Exception as e:
+            print(f"[BOOK PROMO] skipped safely (publish unaffected): {e}", flush=True)
+
     delivery = verify_delivery(masters, posters)
     json.dump(delivery, open(os.path.join(work_dir, "delivery_report.json"), "w"), indent=2)
     print(f"[DELIVERY] official-spec check: {'PASS' if delivery['ok'] else 'FAIL'}", flush=True)
@@ -138,7 +156,9 @@ def main():
     yt_title = f"{script['title']} #Shorts"
     if len(yt_title) > 100:
         yt_title = script["title"][:91].rsplit(" ", 1)[0] + " #Shorts"
+    from book_promo_youtube import description_block
     yt_desc = (
+        f"{description_block()}\n\n"
         f"{cfg['description_footer']}\n\n"
         f"---\n"
         f"{script['title']}\n"
