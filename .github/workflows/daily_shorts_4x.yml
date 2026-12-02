@@ -69,7 +69,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - name: Human Anti-Bot Random Timing Jitter (60s-420s)
+      - name: Human Anti-Bot Random Timing Jitter (30s-600s for API cron)
         shell: python3 {0}
         env:
           DRY_FLAG: ${{ github.event.inputs.dry_run || 'false' }}
@@ -79,8 +79,9 @@ jobs:
           if str(os.environ.get('DRY_FLAG', 'false')).lower() in ('1', 'true', 'yes'):
               print('[HUMAN JITTER] Dry-run mode — skipping delay.')
           elif str(os.environ.get('TRIGGER', '')).lower() == 'api_cron':
-              # The owner's external scheduler already picked the minute — publish now.
-              print('[HUMAN JITTER] Owner API cron — no delay, publishing immediately.')
+              d = random.randint(30, 600)
+              print(f'[HUMAN JITTER] Owner API cron — organic anti-bot delay {d}s ({d/60:.1f} min)...', flush=True)
+              time.sleep(d)
           else:
               d = random.randint(60, 420)
               print(f'[HUMAN JITTER] Organic anti-bot delay: sleeping {d}s ({d/60:.1f} min)...', flush=True)
