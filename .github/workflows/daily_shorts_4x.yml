@@ -14,17 +14,18 @@ name: "History Unsealed — SHORTS EVERY 4 HOURS (YouTube + Facebook)"
 # ─────────────────────────────────────────────────────────────────────────────
 
 on:
-  schedule:
-    # OWNER 2026-12-01: "publish the first video now, then one video EVERY 4 HOURS,
-    # without end." -> 6 Shorts per day, forever, each published as soon as it renders.
-    # 00:07 / 04:07 / 08:07 / 12:07 / 16:07 / 20:07 UTC
-    # = 01:07 / 05:07 / 09:07 / 13:07 / 17:07 / 21:07 Algeria (UTC+1)
-    #
-    # WHY :07 AND NOT :00 — GitHub explicitly warns that scheduled events are delayed or
-    # DROPPED at the start of every hour under load. This workflow's `0 */4 * * *` had not
-    # fired once since 2026-11-27 while the repo's off-peak crons kept running. Moving the
-    # minute off the hour boundary is the documented workaround.
-    - cron: '7 */4 * * *'
+  # OWNER 2026-12-02: "supprimer github schedule — on utilise que cron jobs api".
+  # GitHub's own scheduler is REMOVED. Proof it was dead: ZERO schedule runs since
+  # 2026-11-27T08:50Z, while this repo's other crons arrived hours late (a 13:45
+  # cron delivered at 02:12 / 04:16 / 07:56 / 09:36 / 12:00 / 14:39).
+  #
+  # The ONLY trigger now is the owner's external cron (cron-job.org) calling the
+  # workflow_dispatch API with GH_DISPATCH_PAT.
+  #   Recommended schedule: 35 */4 * * *
+  #   = 00:35 / 04:35 / 08:35 / 12:35 / 16:35 / 20:35 UTC
+  #   = 01:35 / 05:35 / 09:35 / 13:35 / 17:35 / 21:35 Algeria  -> 6 Shorts/day.
+  # The 4-hour slot lock stays ON, so an optional backup job (50 */4 * * *) can
+  # never double-publish inside the same window.
   workflow_dispatch:
     inputs:
       month:
@@ -48,9 +49,9 @@ on:
         required: false
         default: 'public'
       dispatch_source:
-        description: 'Who triggered this run (api_cron for the external scheduler)'
+        description: 'Who triggered this run (api_cron = cron-job.org, the only scheduler)'
         required: false
-        default: 'manual_dispatch'
+        default: 'api_cron'
       force:
         description: 'Bypass the 4-hour slot lock (manual one-off only)'
         required: false
@@ -72,7 +73,7 @@ jobs:
         shell: python3 {0}
         env:
           DRY_FLAG: ${{ github.event.inputs.dry_run || 'false' }}
-          TRIGGER: ${{ github.event.inputs.dispatch_source || 'github_cron' }}
+          TRIGGER: ${{ github.event.inputs.dispatch_source || 'api_cron' }}
         run: |
           import os, random, time
           if str(os.environ.get('DRY_FLAG', 'false')).lower() in ('1', 'true', 'yes'):
@@ -103,7 +104,7 @@ jobs:
       - name: Print official platform measurements
         run: python3 platform_specs.py
 
-      - name: Report 4-hour slot lock (primary cron + API cron never double-publish)
+      - name: Report 4-hour slot lock (one video per 4-hour window)
         run: python3 publish_slot_lock.py
 
       # Self-checks run on dry runs only. A real publish (GitHub cron or the owner's
@@ -139,8 +140,9 @@ jobs:
           # pile every video onto the same timestamp.
           DISABLE_PRIME_SCHEDULE: '1'
           HU_PUBLISH_TIME_ET: '19:00'
-          # Slot lock: GitHub cron is primary, the owner's API cron (GH_DISPATCH_PAT) is backup.
-          DISPATCH_SOURCE: ${{ github.event.inputs.dispatch_source || 'github_cron' }}
+          # Slot lock: cron-job.org (GH_DISPATCH_PAT) is the ONLY scheduler; the lock
+          # still guarantees one video per 4-hour window if a backup job also fires.
+          DISPATCH_SOURCE: ${{ github.event.inputs.dispatch_source || 'api_cron' }}
           FORCE_PUBLISH: ${{ github.event.inputs.force || 'false' }}
         run: |
           python3 run_daily_v20.py --month "${{ github.event.inputs.month || '0' }}" --day "${{ github.event.inputs.day || '0' }}" --topic "${{ github.event.inputs.topic || '' }}"
