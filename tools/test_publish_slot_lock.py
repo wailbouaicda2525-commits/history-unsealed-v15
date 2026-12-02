@@ -136,6 +136,11 @@ def main():
     check("report names the API backup", "GH_DISPATCH_PAT" in rep["backup_scheduler"])
     check("report states the duplicate policy", "one video per slot" in rep["duplicate_policy"])
 
+    # Owner's API cron: straight to publish, no jitter, no test gate in the way.
+    check("API cron skips the jitter delay", "TRIGGER: ${{ github.event.inputs.dispatch_source" in wf)
+    check("API cron publishes immediately", "'api_cron'" in wf and "publishing immediately" in wf)
+    check("self-checks gated to dry runs", "if: github.event.inputs.dry_run == 'true'" in wf)
+
     print("=" * 78)
     print(f"RESULT: {len(PASS)} passed, {len(FAIL)} failed")
     for f in FAIL:
