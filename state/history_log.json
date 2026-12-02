@@ -168,5 +168,48 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:wager_s_action",
+    "date": "2026-12-02",
+    "title": "How a British Admiral Crushed Spain's Treasure Fleet in 1708",
+    "video_id": "9ItsrIQ_ZnE",
+    "facebook_reel_id": "3667250496763184",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
