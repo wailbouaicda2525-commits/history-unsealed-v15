@@ -211,5 +211,48 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:blockade_of_wonsan",
+    "date": "2026-12-02",
+    "title": "861 Days of Fire: The Longest Naval Blockade Ever",
+    "video_id": "gUpxmkC8b04",
+    "facebook_reel_id": "2477380739765796",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
