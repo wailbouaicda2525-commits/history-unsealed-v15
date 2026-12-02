@@ -125,5 +125,48 @@
       "id",
       "pt"
     ]
+  },
+  {
+    "id": "ww:bombing_of_dresden",
+    "date": "2026-12-02",
+    "title": "How 1,299 Bombers Turned Dresden Into a Burning Inferno",
+    "video_id": "x82CRmsMZRg",
+    "facebook_reel_id": "29342830575375994",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
