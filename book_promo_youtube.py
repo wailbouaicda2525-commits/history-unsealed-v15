@@ -610,7 +610,8 @@ def description_block() -> str:
     return (
         "📚 GET THE BOOK — HISTORY UNSEALED: 25 Hidden Turning Points That Secretly\n"
         "Rewrote America & The Modern World (Collector's Illustrated Edition)\n"
-        f"👉 Amazon Kindle ($8.99 • FREE with Kindle Unlimited): {BOOK['url']}\n"
+        "👉 Amazon Kindle ($8.99 • FREE with Kindle Unlimited):\n"
+        f"{BOOK['url']}\n"
         "As seen at the end of this Short."
     )
 
