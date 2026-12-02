@@ -46,6 +46,9 @@ def upload_fb_reel(mp4_path: str | Path, title: str, description: str, thumb_pat
         print("[FB REEL] Skipped (FB_PAGE_ID / FB_PAGE_ACCESS_TOKEN secrets not set yet)", flush=True)
         return None
     mp4_path = Path(mp4_path)
+    # ENGLISH-ONLY: Facebook carries the same English copy as YouTube.
+    from english_only import assert_english_metadata
+    assert_english_metadata(title, description)
     desc = f"🎬 {title}\n\n{description}"[:2050]
 
     r1 = requests.post(f"{GRAPH_URL}/{pid}/video_reels", data={"upload_phase": "start", "access_token": tok}, timeout=60)

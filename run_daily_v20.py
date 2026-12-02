@@ -17,10 +17,20 @@ from video_scout_v20 import scout_real_videos_v20
 from voice_engine_v15 import synthesize_voice_v15, mix_cinema_audio_v15
 from renderer_v20_cinema import render_v20_cinema, pick_best_thumb_photos, generate_v21_shorts_thumbnail
 from uploader_v15 import upload_video_to_youtube, send_telegram
+from platform_specs import PUBLISH_PLATFORMS, POSTER_PLATFORMS, spec, clamp_duration
+from shorts_delivery import build_platform_masters, build_platform_posters, verify_delivery
+from poster_ai import subject_path
 
 
 def main():
     cfg = json.load(open("channel_config.json", encoding="utf-8"))
+    # OWNER POLICY (2026-12-01): LONG-FORM CANCELLED — SHORTS ONLY, on YouTube Shorts AND
+    # Facebook Reels, each delivered at its own official dimensions (platform_specs.py).
+    # The Shorts factory is the DEFAULT path now; it only stops if the owner turns it off.
+    if not cfg.get("youtube_policy", {}).get("shorts_only", True):
+        print("[SHORTS DISABLED] youtube_policy.shorts_only is false in channel_config.json. "
+              "Nothing to publish.", flush=True)
+        return
     ap = argparse.ArgumentParser()
     ap.add_argument("--month", type=int, default=0)
     ap.add_argument("--day", type=int, default=0)
@@ -32,6 +42,13 @@ def main():
 
     dry = args.dry_run or (os.environ.get("DRY_RUN", "false").lower() == "true")
     privacy = os.environ.get("PRIVACY_STATUS", "public").strip() or "public"
+
+    # ONE VIDEO PER 4-HOUR SLOT. The GitHub cron is primary; the owner's external API cron
+    # (GH_DISPATCH_PAT) is a backup that can land in the same window. Whoever gets there
+    # first publishes, the other exits cleanly — never two videos in one slot.
+    from publish_slot_lock import guard as slot_guard, record_publish
+    if slot_guard(dry_run=dry):
+        return
     work_dir = os.path.dirname(os.path.abspath(args.out_mp4))
     os.makedirs(work_dir, exist_ok=True)
 
@@ -51,6 +68,11 @@ def main():
     # 🔥 V20: Scout 5 VERIFIED REAL MOVING VIDEO CLIPS (Internet Archive + Wikimedia/NASA + Pixabay HD/4K!)
     video_clips = scout_real_videos_v20(ev, script, work_dir=work_dir, vertical=True, target_clips=5, dur_sec=7.5)
 
+    # ENGLISH-ONLY: the spoken track must be an English voice reading English text.
+    from english_only import assert_english, assert_english_voice
+    assert_english(script["narration"], "narration")
+    assert_english_voice(cfg["voice"])
+
     voice_mp3 = os.path.join(work_dir, "voice_v20.mp3")
     audio_m4a = os.path.join(work_dir, "audio_v20.m4a")
     voice_dur, words = synthesize_voice_v15(
@@ -59,7 +81,10 @@ def main():
     )
 
     speech_off = 0.45
-    total_dur = min(59.0, round(speech_off + voice_dur + 4.55, 2))
+    # Runtime is bounded by the TIGHTEST official ceiling among the publish platforms
+    # (Facebook Reels 90 s vs YouTube Shorts 180 s), so one master is legal everywhere.
+    ceiling = min(spec(p).max_seconds for p in PUBLISH_PLATFORMS)
+    total_dur = min(ceiling - 1.0, round(speech_off + voice_dur + 4.55, 2))
     b = [0.0, 0.22, 0.44, 0.64, 0.82, 1.0]
     sfx_plan = [
         (0.10, "braaam", 0.46, 0.50),
@@ -88,21 +113,27 @@ def main():
         show_outro=True, show_midroll_ad=True,
     )
 
-    # 🔥 V21: Generate 9:16 & 3:5 CENTER-SAFE Shorts Viral Miniature (never cropped on Shorts tab + full 16:9!)
-    t_hero, t_sec = pick_best_thumb_photos(ev.get("images", []))
-    short_thumb = os.path.join(work_dir, "short_v21_thumb_1280x720.jpg")
-    if t_hero:
-        generate_v21_shorts_thumbnail(
-            t_hero, t_sec, cfg["channel_name"],
-            script.get("thumb_white", script["hook_top"]),
-            script.get("thumb_red", str(ev["year"])),
-            script.get("thumb_stamp", "CIA ARCHIVE" if cfg["mode"] == "behind_the_curtain" else "UNSEALED"),
-            short_thumb,
-            center_pill=script.get("thumb_pill") or str(ev["year"]),
-            teaser=script.get("hook_teaser") or script.get("hook_sub"),
-        )
-    else:
-        short_thumb = None
+    # 🎨 CONTINUOUS-VALUE POSTER ENGINE (+ AI hero subject) — one poster per official
+    # platform size. No templates: structure, name position, alignment, stripe, hue,
+    # zoom, frame, letter size and decorations are all drawn from continuous ranges.
+    t_hero, _t_sec = pick_best_thumb_photos(ev.get("images", []))
+    hero_subject = subject_path(
+        script["title"], work_dir, era=str(ev.get("year", "")), location=ev.get("location", ""),
+        archival_photo=t_hero, use_ai=cfg.get("poster_engine", {}).get("ai_subject", True),
+    )
+    posters = build_platform_posters(
+        script.get("thumb_white") or script["title"],
+        kicker=script.get("thumb_pill") or str(ev["year"]),
+        subject=hero_subject, work_dir=work_dir,
+        seed=ev["year"] * 1000 + ev["day"] * 31 + now.day,
+        platforms=POSTER_PLATFORMS,
+    )
+
+    # 📐 PER-PLATFORM VIDEO MASTERS — official resolution, fps, codec and duration ceiling.
+    masters = build_platform_masters(args.out_mp4, work_dir, platforms=PUBLISH_PLATFORMS)
+    delivery = verify_delivery(masters, posters)
+    json.dump(delivery, open(os.path.join(work_dir, "delivery_report.json"), "w"), indent=2)
+    print(f"[DELIVERY] official-spec check: {'PASS' if delivery['ok'] else 'FAIL'}", flush=True)
 
     yt_title = f"{script['title']} #Shorts"
     if len(yt_title) > 100:
@@ -116,16 +147,88 @@ def main():
         f"{'Source Archive: ' + ev['wiki_url'] + chr(10) if ev.get('wiki_url') else ''}"
         f"{cfg['hashtags']}"
     )
-    tags = list(dict.fromkeys([t.strip() for t in (script.get("tags", []) + ["history", "us history", "shorts", "documentary"]) if t.strip()]))
+    tags = list(dict.fromkeys([t.strip() for t in (script.get("tags", []) + ["history", "war history", "military history", "shorts", "documentary"]) if t.strip()]))
+
+    # ENGLISH-ONLY metadata gate, applied before either platform is touched.
+    from english_only import assert_english_metadata
+    assert_english_metadata(yt_title, yt_desc, tags)
+    print("[ENGLISH ONLY] narration, captions, title, description and tags verified: en", flush=True)
 
     if dry:
-        print(f"[DRY RUN V20] Skipping YouTube upload. Title={yt_title}")
-        print(f"[DRY RUN V20] Real Video Sources: {[c['source'] for c in video_clips]}")
-        print(f"[DRY RUN V20] Output MP4={args.out_mp4} | Thumb={short_thumb} | QA={args.qa_out}")
+        print(f"[DRY RUN] Skipping uploads. Title={yt_title}")
+        print(f"[DRY RUN] Real Video Sources: {[c['source'] for c in video_clips]}")
+        print(f"[DRY RUN] Masters: {masters}")
+        print(f"[DRY RUN] Posters: {posters}")
+        print(f"[DRY RUN] Official-spec check: {'PASS' if delivery['ok'] else 'FAIL'} | QA={args.qa_out}")
+        # Dry runs still build the full 8-language SEO + subtitle + dub package, so the
+        # owner can review every language before anything is published.
+        try:
+            sd = cfg.get("seo_dubbing", {})
+            if sd.get("enabled", True):
+                from seo_dubbing_v26 import run_seo_dubbing, package, TARGET_LANGS
+                dm = run_seo_dubbing(
+                    script, ev, work_dir, masters["youtube_shorts"],
+                    english_voice_dur=voice_dur, total_dur=total_dur, words=words,
+                    speech_off=speech_off, video_id=None,
+                    langs=tuple(sd.get("languages") or TARGET_LANGS),
+                    enabled=True, do_dub=bool(sd.get("dubbing_enabled", True)),
+                    do_captions=bool(sd.get("subtitles_enabled", True)),
+                    mux_mp4=bool(sd.get("mux_full_mp4", False)))
+                zp = package(work_dir)
+                print(f"[DRY RUN] 8-language package: {zp} | "
+                      f"SEO={len(dm.get('seo') or {})} dubs={len(dm.get('dubs') or {})}", flush=True)
+        except Exception as e:
+            print(f"[DRY RUN] SEO/dubbing skipped safely: {e}", flush=True)
         return
 
-    vid = upload_video_to_youtube(args.out_mp4, yt_title, yt_desc, tags, privacy=privacy, thumbnail_path=short_thumb)
-    print("[FACEBOOK ISOLATED] This YouTube job never cross-posts; Facebook uses its dedicated Reels warm-up.", flush=True)
+    # ---- YOUTUBE SHORTS (1080x1920, <=180 s, NATIVE 9:16 custom thumbnail) ----
+    # Never hand YouTube a 16:9 miniature for a Short: the Shorts shelf centre-crops it
+    # and slices the headline. The vertical cover is the correct Shorts thumbnail.
+    vid = upload_video_to_youtube(
+        masters["youtube_shorts"], yt_title, yt_desc, tags, privacy=privacy,
+        thumbnail_path=posters.get("youtube_shorts"),
+    )
+
+    # ---- FACEBOOK REELS (1080x1920, <=90 s, native 9:16 cover) ----
+    fb_id = None
+    if "facebook_reels" in masters:
+        try:
+            from publisher_facebook_v21 import upload_fb_reel, fb_is_configured
+            if fb_is_configured():
+                fb_desc = (f"{script['title']}\n{ev['display_date']} • {ev['location']}\n\n"
+                           f"{spec('facebook_reels').hashtags}")
+                fb_id = upload_fb_reel(masters["facebook_reels"], script["title"], fb_desc,
+                                       thumb_path=posters.get("facebook_reels"))
+                print(f"[FACEBOOK REELS] published id={fb_id}", flush=True)
+            else:
+                print("[FACEBOOK REELS] skipped — FB_PAGE_ID / FB_PAGE_ACCESS_TOKEN not set.", flush=True)
+        except Exception as e:
+            print(f"[FACEBOOK REELS] upload failed (YouTube publish is unaffected): {e}", flush=True)
+    # ---- 8-LANGUAGE SEO + SUBTITLES + DUBBING (English stays the original) ----
+    # Runs AFTER the English publish so a translation/dub failure can never block it.
+    dub_manifest = {}
+    try:
+        sd = cfg.get("seo_dubbing", {})
+        from seo_dubbing_v26 import run_seo_dubbing, package, TARGET_LANGS
+        langs = tuple(sd.get("languages") or TARGET_LANGS)
+        dub_manifest = run_seo_dubbing(
+            script, ev, work_dir, masters["youtube_shorts"],
+            english_voice_dur=voice_dur, total_dur=total_dur, words=words,
+            speech_off=speech_off, video_id=vid, langs=langs,
+            enabled=bool(sd.get("enabled", True)),
+            do_dub=bool(sd.get("dubbing_enabled", True)),
+            do_captions=bool(sd.get("subtitles_enabled", True)),
+            mux_mp4=bool(sd.get("mux_full_mp4", False)),
+        )
+        zp = package(work_dir)
+        if zp:
+            dub_manifest["package_zip"] = zp
+            print(f"[SEO-DUB] package: {zp}", flush=True)
+        json.dump(dub_manifest, open(os.path.join(work_dir, "dub_manifest.json"), "w"),
+                  indent=2, ensure_ascii=False)
+    except Exception as e:
+        print(f"[SEO-DUB] skipped safely (English publish unaffected): {e}", flush=True)
+
     os.makedirs("state", exist_ok=True)
     hp = "state/history_log.json"
     hist = json.load(open(hp)) if os.path.exists(hp) else []
@@ -134,17 +237,29 @@ def main():
         "date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "title": script["title"],
         "video_id": vid,
+        "facebook_reel_id": fb_id,
+        "platforms": list(masters.keys()),
+        "format": "shorts_only",
+        "original_language": "en",
+        "seo_languages": sorted((dub_manifest.get("seo") or {}).keys()),
+        "dubbed_languages": sorted(k for k, v in (dub_manifest.get("dubs") or {}).items() if v.get("ok")),
+        "subtitle_languages": sorted((dub_manifest.get("subtitles") or {}).keys()),
     })
     json.dump(hist[-5000:], open(hp, "w"), indent=2)
+    slot_rec = record_publish(vid, script["title"], facebook_reel_id=fb_id)
+    print(f"[SLOT LOCK] recorded slot {slot_rec['slot']} "
+          f"(trigger={slot_rec['trigger']}, video={vid})", flush=True)
 
     yt_url = f"https://youtube.com/shorts/{vid}"
     send_telegram(
-        f"🔥 <b>{cfg['channel_name']} — V20.5 CINEMA SHORT LIVE!</b>\n"
+        f"🔥 <b>{cfg['channel_name']} — SHORT LIVE (Shorts-only policy)!</b>\n"
         f"🎬 <b>{script['title']}</b>\n"
+        f"📐 YouTube Shorts 1080×1920 ≤180s • Facebook Reels 1080×1920 ≤90s\n"
         f"🎥 Story-Locked Videos: {len(video_clips)} ({', '.join(set(c['source'] for c in video_clips))})\n"
         f"📍 {ev['display_date']} • {ev['location']}\n"
         f"🧠 Script: {script.get('source', 'v20.5')}\n"
-        f"🔗 {yt_url}"
+        f"🔗 {yt_url}\n"
+        f"{'📘 Facebook Reel: ' + str(fb_id) if fb_id else '📘 Facebook Reel: not published'}"
     )
 
 

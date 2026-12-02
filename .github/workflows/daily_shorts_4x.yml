@@ -1,8 +1,30 @@
-name: History Unsealed — 4x Daily V20.5 CINEMA Shorts
+name: "History Unsealed — SHORTS EVERY 4 HOURS (YouTube + Facebook)"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# OWNER POLICY 2026-12-01: LONG-FORM CANCELLED. SHORTS ONLY.
+# Every episode is delivered at EACH platform's official measurements:
+#   YouTube Shorts .. 1080x1920 (9:16), <=180 s, 30 fps, NATIVE 9:16 thumbnail 1080x1920 (<2 MB)
+#                     (a 16:9 miniature gets centre-cropped on the Shorts shelf and chops the text)
+#   Facebook Reels .. 1080x1920 (9:16), <= 90 s, 30 fps, native 9:16 cover
+#   Posters ......... YouTube cover 1080x1920 + thumbnail 1280x720,
+#                     Facebook Reels cover 1080x1920 + feed card 1080x1350
+# Specs live in platform_specs.py; posters come from the continuous-value engine
+# (thumbnail_procedural.py) with an AI hero subject — no templates, no rotation.
+# Topic duplicate protection stays ON; slot jitter keeps the cadence organic.
+# ─────────────────────────────────────────────────────────────────────────────
 
 on:
-  # schedule: disabled (triggered on-time via cron-job.org workflow_dispatch)
-    # - cron: '30 12,16,20,0 * * *'
+  schedule:
+    # OWNER 2026-12-01: "publish the first video now, then one video EVERY 4 HOURS,
+    # without end." -> 6 Shorts per day, forever, each published as soon as it renders.
+    # 00:07 / 04:07 / 08:07 / 12:07 / 16:07 / 20:07 UTC
+    # = 01:07 / 05:07 / 09:07 / 13:07 / 17:07 / 21:07 Algeria (UTC+1)
+    #
+    # WHY :07 AND NOT :00 — GitHub explicitly warns that scheduled events are delayed or
+    # DROPPED at the start of every hour under load. This workflow's `0 */4 * * *` had not
+    # fired once since 2026-11-27 while the repo's off-peak crons kept running. Moving the
+    # minute off the hour boundary is the documented workaround.
+    - cron: '7 */4 * * *'
   workflow_dispatch:
     inputs:
       month:
@@ -18,26 +40,47 @@ on:
         required: false
         default: ''
       dry_run:
-        description: 'Dry run only (render without uploading to YouTube)'
+        description: 'Dry run only (render + measure, no uploads)'
         required: false
         default: 'false'
       privacy:
         description: 'YouTube privacy (public, unlisted, private)'
         required: false
         default: 'public'
+      dispatch_source:
+        description: 'Who triggered this run (api_cron for the external scheduler)'
+        required: false
+        default: 'manual_dispatch'
+      force:
+        description: 'Bypass the 4-hour slot lock (manual one-off only)'
+        required: false
+        default: 'false'
 
 permissions:
   contents: write
 
 concurrency:
-  group: history-unsealed-v20-shorts
+  group: history-unsealed-shorts-every-4h
   cancel-in-progress: false
 
 jobs:
-  publish-v20-short:
+  publish-shorts:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
+      - name: Human Anti-Bot Random Timing Jitter (60s-420s)
+        shell: python3 {0}
+        env:
+          DRY_FLAG: ${{ github.event.inputs.dry_run || 'false' }}
+        run: |
+          import os, random, time
+          if str(os.environ.get('DRY_FLAG', 'false')).lower() in ('1', 'true', 'yes'):
+              print('[HUMAN JITTER] Dry-run mode — skipping delay.')
+          else:
+              d = random.randint(60, 420)
+              print(f'[HUMAN JITTER] Organic anti-bot delay: sleeping {d}s ({d/60:.1f} min)...', flush=True)
+              time.sleep(d)
+
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -53,11 +96,33 @@ jobs:
           pip install -q --upgrade pip
           pip install -q -r requirements.txt
 
-      - name: Produce & Upload V20.5 CINEMA BEAST Short (9:16)
+      - name: Print official platform measurements
+        run: python3 platform_specs.py
+
+      - name: Report 4-hour slot lock (primary cron + API cron never double-publish)
+        run: python3 publish_slot_lock.py
+
+      - name: Verify slot lock (cron + API cron never double-publish)
+        run: python3 tools/test_publish_slot_lock.py
+
+      - name: Verify ENGLISH-ONLY content policy
+        run: |
+          python3 english_only.py
+          python3 tools/test_english_only.py
+
+      - name: Verify 8-language SEO + subtitles + dubbing engine
+        run: python3 tools/test_seo_dubbing.py
+
+      - name: Measure world-war supply endurance (20+ year target)
+        run: python3 world_wars_infinite.py
+
+      - name: Produce & Publish SHORT (YouTube Shorts + Facebook Reels)
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -65,17 +130,173 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
           PRIVACY_STATUS: ${{ github.event.inputs.privacy || 'public' }}
+          SUPERNOVA_PUBLISH_ENABLED: 'true'
+          SUPERNOVA_APPROVAL_TOKEN: 'OWNER-APPROVED-SUPERNOVA-GO-LIVE'
+          # Every-4-hours cadence: publish each Short IMMEDIATELY after it renders.
+          # The fixed 19:00 ET publishAt was a long-form rule; with 6 Shorts/day it would
+          # pile every video onto the same timestamp.
+          DISABLE_PRIME_SCHEDULE: '1'
+          HU_PUBLISH_TIME_ET: '19:00'
+          # Slot lock: GitHub cron is primary, the owner's API cron (GH_DISPATCH_PAT) is backup.
+          DISPATCH_SOURCE: ${{ github.event.inputs.dispatch_source || 'github_cron' }}
+          FORCE_PUBLISH: ${{ github.event.inputs.force || 'false' }}
         run: |
           python3 run_daily_v20.py --month "${{ github.event.inputs.month || '0' }}" --day "${{ github.event.inputs.day || '0' }}" --topic "${{ github.event.inputs.topic || '' }}"
+
+      - name: Upload delivery QA (per-platform posters, masters report)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shorts-delivery-${{ github.run_number }}
+          retention-days: 7
+          if-no-files-found: ignore
+          path: |
+            /tmp/v20_daily_work/poster_*.jpg
+            /tmp/v20_daily_work/poster_manifest.json
+            /tmp/v20_daily_work/delivery_report.json
+            /tmp/v20_daily_work/daily_short_v20_qa.jpg
+
+      - name: Upload 8-language dubbing package (audio + subtitles + SEO)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dubbing-package
+          path: |
+            /tmp/v20_daily_work/dubbing/**
+            /tmp/v20_daily_work/dub_manifest.json
+            /tmp/v20_daily_work/dubbing_8_languages.zip
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Commit delivery audit (official measurements, every run)
+        if: always()
+        run: |
+          mkdir -p state/delivery_audit
+          cp /tmp/v20_daily_work/delivery_report.json state/delivery_audit/last_delivery_report.json 2>/dev/null || true
+          cp /tmp/v20_daily_work/poster_manifest.json state/delivery_audit/last_poster_manifest.json 2>/dev/null || true
+          # The discovered-war index COMPOUNDS every run: the topic supply is unbounded.
+          python3 - <<'PY2' || true
+          import json, os
+          p = "state/world_wars_capacity.json"
+          if os.path.exists(p):
+              r = json.load(open(p))
+              print(f"[ENDURANCE] tier1 {r['tier1_distinct_battles']:,} distinct battles "
+                    f"= {r['tier1_years']} years at {r['videos_per_day']}/day "
+                    f"| 20-year target {'MET' if r['meets_target'] else 'NOT MET'}")
+              print(f"[ENDURANCE] with reserve angles: {r['estimated_usable_episodes']:,} "
+                    f"episodes = {r['years_of_supply']} years | languages {r['languages']}")
+          PY2
+          python3 - <<'PY' || true
+          import json, os
+          p = "state/world_wars_index.json"
+          if os.path.exists(p):
+              i = json.load(open(p))
+              print(f"[INFINITE INDEX] runs={i.get('runs',0)} titles={len(i.get('titles',[]))} "
+                    f"categories_seen={len(i.get('seen_categories',[]))} frontier={len(i.get('frontier',[]))}")
+          PY
+          python3 - <<'PY' || true
+          import json, os
+          p = "state/delivery_audit/last_delivery_report.json"
+          if os.path.exists(p):
+              r = json.load(open(p))
+              print("[AUDIT] official-spec check:", "PASS" if r.get("ok") else "FAIL")
+              for k, v in r.get("platforms", {}).items():
+                  print(f"  {k}: {v}")
+          else:
+              print("[AUDIT] no delivery report produced")
+          PY
+          # Keep the 8-language manifest in the repo so every language is auditable.
+          python3 - <<'PY3' || true
+          import json, os, shutil
+          src = "/tmp/v20_daily_work/dubbing/dub_manifest.json"
+          if os.path.exists(src):
+              os.makedirs("state/delivery_audit", exist_ok=True)
+              shutil.copy(src, "state/delivery_audit/last_dub_manifest.json")
+              # Keep the translated subtitles + SEO copy in the repo (tiny, fully auditable).
+              td = "state/delivery_audit/dubbing_text"
+              os.makedirs(td, exist_ok=True)
+              for f in os.listdir(os.path.dirname(src)):
+                  if f.endswith(".srt"):
+                      shutil.copy(os.path.join(os.path.dirname(src), f), os.path.join(td, f))
+              mm = json.load(open(src))
+              json.dump(mm.get("seo") or {}, open(os.path.join(td, "seo_translations.json"), "w"),
+                        indent=2, ensure_ascii=False)
+              m = json.load(open(src))
+              dubs = {k: v.get("ok") for k, v in (m.get("dubs") or {}).items()}
+              print(f"[SEO-DUB AUDIT] SEO={len(m.get('seo') or {})} "
+                    f"subtitles={len(m.get('subtitles') or {})} dubs_ok={sum(1 for v in dubs.values() if v)}")
+              print(f"[SEO-DUB AUDIT] pushed_localizations={m.get('pushed_localizations')} "
+                    f"pushed_captions={m.get('pushed_captions')}")
+              for k, v in (m.get("dubs") or {}).items():
+                  print(f"  {k}: ok={v.get('ok')} {v.get('fitted_seconds')}s atempo={v.get('atempo')} {v.get('error','')}")
+          else:
+              print("[SEO-DUB AUDIT] no dubbing manifest produced")
+          PY3
+          git config user.name "Shorts Autopilot"
+          git config user.email "autopilot@historyunsealed.local"
+          git add state/delivery_audit/ state/world_wars_index.json state/world_wars_capacity.json state/publish_slots.json || true
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(audit): delivery measurements + war index for run ${{ github.run_number }} [skip ci]"
+            git pull --rebase origin main || true
+            git push || true
+          fi
 
       - name: Save updated state (prevents duplicate topics)
         if: ${{ (github.event.inputs.dry_run || 'false') != 'true' }}
         run: |
-          git config user.name "V20.5 Cinema Autopilot"
+          # Keep the 8-language manifest in the repo so every language is auditable.
+          python3 - <<'PY3' || true
+          import json, os, shutil
+          src = "/tmp/v20_daily_work/dubbing/dub_manifest.json"
+          if os.path.exists(src):
+              os.makedirs("state/delivery_audit", exist_ok=True)
+              shutil.copy(src, "state/delivery_audit/last_dub_manifest.json")
+              # Keep the translated subtitles + SEO copy in the repo (tiny, fully auditable).
+              td = "state/delivery_audit/dubbing_text"
+              os.makedirs(td, exist_ok=True)
+              for f in os.listdir(os.path.dirname(src)):
+                  if f.endswith(".srt"):
+                      shutil.copy(os.path.join(os.path.dirname(src), f), os.path.join(td, f))
+              mm = json.load(open(src))
+              json.dump(mm.get("seo") or {}, open(os.path.join(td, "seo_translations.json"), "w"),
+                        indent=2, ensure_ascii=False)
+              m = json.load(open(src))
+              dubs = {k: v.get("ok") for k, v in (m.get("dubs") or {}).items()}
+              print(f"[SEO-DUB AUDIT] SEO={len(m.get('seo') or {})} "
+                    f"subtitles={len(m.get('subtitles') or {})} dubs_ok={sum(1 for v in dubs.values() if v)}")
+              print(f"[SEO-DUB AUDIT] pushed_localizations={m.get('pushed_localizations')} "
+                    f"pushed_captions={m.get('pushed_captions')}")
+              for k, v in (m.get("dubs") or {}).items():
+                  print(f"  {k}: ok={v.get('ok')} {v.get('fitted_seconds')}s atempo={v.get('atempo')} {v.get('error','')}")
+          else:
+              print("[SEO-DUB AUDIT] no dubbing manifest produced")
+          PY3
+          git config user.name "Shorts Autopilot"
           git config user.email "autopilot@historyunsealed.local"
           git add state/
           if ! git diff --staged --quiet; then
-            git commit -m "chore(history-unsealed): log published V20.5 Cinema Short [skip ci]"
+            git commit -m "chore(history-unsealed): log published Short (YouTube + Facebook) [skip ci]"
             git pull --rebase origin main || git pull --rebase origin master || true
             git push
           fi
+
+      - name: Alert owner on failure (Telegram)
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python3 - <<'PYALERT' || true
+          import os
+          try:
+              from uploader_v15 import send_telegram
+              from publish_slot_lock import slot_key, trigger_source
+              send_telegram(
+                  "⚠️ <b>HISTORY UNSEALED — publish run FAILED</b>\n"
+                  f"Slot: <code>{slot_key()}</code> | trigger: {trigger_source()}\n"
+                  f"Run: {os.environ.get('GITHUB_RUN_ID','')}\n"
+                  "The 4-hour slot stays free, so the next trigger (cron or API cron) retries it."
+              )
+          except Exception as e:
+              print("alert skipped:", e)
+          PYALERT

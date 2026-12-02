@@ -1,21 +1,247 @@
 {
   "channel_name": "HISTORY UNSEALED",
-  "mode": "daily_archive",
+  "mode": "world_wars",
   "voice": "en-US-ChristopherNeural",
   "voice_rate": "+3%",
   "voice_pitch": "-2Hz",
-  "hashtags": "#Shorts #USHistory #HistoryUnsealed #OnThisDay #HistoryDocumentary #AmericanHistory #UntoldHistory",
-  "description_footer": "📚 OFFICIAL ILLUSTRATED COLLECTOR'S BOOKS — AVAILABLE NOW ON AMAZON:\n📘 Book 1 — HISTORY UNSEALED (86 Full-Color Pages • 25 Hidden Turning Points That Rewrote History):\n👉 Amazon Kindle ($8.99 • FREE with Kindle Unlimited): https://www.amazon.com/dp/B0GYB2WDDW\n📕 Book 2 — THE DECLASSIFIED VAULT (86 Full-Color Pages • 25 Secret Cold War, CIA & KGB Operations):\n👉 Full-Color Paperback ($22.99) & Kindle ($8.99 • FREE with Kindle Unlimited): https://www.amazon.com/dp/B0HT8718HT\n👉 Direct Amazon Kindle Edition: https://www.amazon.com/dp/B0H5BZFQQS\n\nEvery day on History Unsealed (@historyUnsealed-Docs), we break open verified archival dossiers to uncover the turning points, mysteries, and forgotten truths that shaped American and world history — using real archival photography and live satellite cartography.\n\nSubscribe for full-length illustrated documentaries every day.",
-  "weekly_title_template": "7 Days That Shook History — Full Weekly Documentary ({week})",
-  "weekly_description_intro": "Every week on History Unsealed, we bring together unforgettable true historical turning points in full 1080p widescreen documentary format.",
-  "weekly_hashtags": "#HistoryUnsealed #HistoryDocumentary #USHistory #FullDocumentary #UntoldHistory",
+  "design_system": "CONTINUOUS-VALUE POSTER ENGINE 2026 — lime-grunge <-> red-cinematic mood axis (owner-approved)",
+  "youtube_policy": {
+    "shorts_only": true,
+    "longform_enabled": false,
+    "daily_publish_et": "19:00",
+    "shorts_per_day": 4,
+    "random_topic_selection": true,
+    "topic_duplicate_protection": true
+  },
+  "visual_director": {
+    "beat_seconds": {
+      "min": 10,
+      "target": 12,
+      "max": 15
+    },
+    "entities": [
+      "PERSON",
+      "PLACE",
+      "WEAPON",
+      "DOCUMENT",
+      "DATE",
+      "ORGANIZATION",
+      "NUMBER"
+    ],
+    "fetch_missing_visuals": true,
+    "fetch_budget_per_chapter": 6
+  },
+  "hashtags": "#Shorts #WarHistory #MilitaryHistory #Battles #WorldHistory #HistoryUnsealed #UntoldHistory",
+  "description_footer": "📚 OFFICIAL ILLUSTRATED COLLECTOR'S BOOKS — AVAILABLE NOW ON AMAZON:\n📘 Book 1 — HISTORY UNSEALED (86 Full-Color Pages • 25 Hidden Turning Points That Rewrote History):\n👉 Amazon Kindle ($8.99 • FREE with Kindle Unlimited): https://www.amazon.com/dp/B0GYB2WDDW\n📕 Book 2 — THE DECLASSIFIED VAULT (86 Full-Color Pages • 25 Secret Cold War, CIA & KGB Operations):\n👉 Full-Color Paperback ($22.99) & Kindle ($8.99 • FREE with Kindle Unlimited): https://www.amazon.com/dp/B0HT8718HT\n👉 Direct Amazon Kindle Edition: https://www.amazon.com/dp/B0H5BZFQQS\n\nEvery day on History Unsealed (@historyUnsealed-Docs) we open the files on the wars that shaped the world — from Kadesh and Cannae to Stalingrad, Adwa, Sekigahara and the Falklands. Real archival photography, verified sources and live satellite cartography of the actual battlefield.\n\nBattles, sieges, campaigns and naval actions from every continent and every era. New Short every 4 hours.",
+  "weekly_title_template": "7 Battles That Changed the World — Weekly War History ({week})",
+  "weekly_description_intro": "Every week on History Unsealed we bring together the battles, sieges and campaigns that redrew the map — from every continent and every era of world history.",
+  "weekly_hashtags": "#WarHistory #MilitaryHistory #Battles #WorldHistory #HistoryUnsealed",
   "weekly_tags": [
-    "history unsealed",
-    "us history documentary",
-    "full history documentary",
-    "on this day in history",
-    "american history",
-    "historical mysteries",
-    "world history documentary"
-  ]
+    "war history",
+    "military history",
+    "battles",
+    "world history",
+    "battle documentary",
+    "ancient battles",
+    "world war 2",
+    "world war 1",
+    "naval battles",
+    "sieges",
+    "history unsealed"
+  ],
+  "publishing": {
+    "mode": "shorts_only",
+    "owner_decision_utc": "2026-12-01",
+    "owner_note": "Long-form CANCELLED. Shorts only, published to YouTube AND Facebook, each at its own official dimensions.",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "poster_platforms": [
+      "youtube_shorts",
+      "youtube_thumbnail",
+      "facebook_reels",
+      "facebook_feed"
+    ],
+    "specs_module": "platform_specs.py",
+    "platform_specs": {
+      "youtube_shorts": {
+        "video": "1080x1920",
+        "aspect": "9:16",
+        "max_seconds": 180,
+        "target_seconds": 58,
+        "fps": 30,
+        "cover": "1080x1920",
+        "thumbnail": "1280x720",
+        "thumbnail_max_mb": 2,
+        "safe_core": "900x1350"
+      },
+      "facebook_reels": {
+        "video": "1080x1920",
+        "aspect": "9:16",
+        "max_seconds": 90,
+        "target_seconds": 58,
+        "fps": 30,
+        "cover": "1080x1920",
+        "thumbnail": "1080x1920",
+        "safe_core": "900x1420"
+      },
+      "facebook_feed": {
+        "poster": "1080x1350",
+        "aspect": "4:5"
+      }
+    }
+  },
+  "poster_engine": {
+    "module": "thumbnail_procedural.py",
+    "mode": "continuous_values",
+    "templates": false,
+    "continuous_parameters": [
+      "structure",
+      "name_position",
+      "alignment",
+      "colored_stripe",
+      "hue",
+      "zoom",
+      "frame",
+      "letter_size",
+      "decorations",
+      "mood",
+      "giant_letters",
+      "accent_block"
+    ],
+    "ai_subject": true,
+    "style_references": [
+      "docs/design_reference/thumbnail_style_ref.png",
+      "docs/design_reference/poster_style_ref_red.png"
+    ]
+  },
+  "niche": {
+    "owner_decision_utc": "2026-12-01",
+    "this_channel": "HISTORY UNSEALED — EVERY WAR IN WORLD HISTORY: battles, sieges, campaigns and naval actions across every continent and every era, antiquity to the modern day.",
+    "other_channel": "BEHIND THE CURTAIN — ordinary everyday life across the Soviet Union and the Eastern Bloc, 1945–1991.",
+    "separation": "Hard-filtered: world_wars_scout.belongs_to_other_channel() rejects civilian-life and espionage-only dossiers, so the two channels never overlap.",
+    "scout_module": "world_wars_scout.py",
+    "curated_wars": 104,
+    "live_wikipedia_categories": 50,
+    "diversity": "Era + continent rotation so the feed never runs the same war or region twice in a row.",
+    "supply": "UNBOUNDED — regenerative, never exhausted",
+    "curated_role": "safety floor only, NOT the catalogue",
+    "infinite_engine": "world_wars_infinite.py",
+    "measured_reachable_pages": {
+      "english_families": {
+        "intitle:battle": 18209,
+        "intitle:war": 17320,
+        "intitle:operation": 6998,
+        "intitle:attack": 4843,
+        "intitle:campaign": 3806,
+        "intitle:siege": 3664,
+        "intitle:defense": 2991,
+        "intitle:front": 2845,
+        "intitle:incident": 2823,
+        "intitle:invasion": 1974,
+        "intitle:expedition": 1563,
+        "intitle:rebellion": 1253,
+        "intitle:raid": 1250,
+        "intitle:offensive": 1242,
+        "intitle:uprising": 1070,
+        "intitle:revolt": 948,
+        "intitle:conquest": 830
+      },
+      "language_wikis": {
+        "ar": 3312,
+        "fr": 8155,
+        "de": 3064,
+        "es": 5379,
+        "it": 5096,
+        "pl": 4290,
+        "ru": 2199,
+        "tr": 1805,
+        "fa": 1948,
+        "zh": 2234,
+        "ja": 2607
+      }
+    },
+    "generators": [
+      "recursive_category_crawl",
+      "title_family_sweep",
+      "era_region_search",
+      "random_page_sampler",
+      "cross_language_discovery",
+      "reserve_angle_ladder"
+    ],
+    "index": "state/world_wars_index.json",
+    "endurance": {
+      "target_years": 20,
+      "videos_per_day": 6,
+      "measured_pages": 113718,
+      "distinct_battles": 46087,
+      "tier1_years": 21.0,
+      "with_reserve_angles_years": 105.2,
+      "reserve_angles": [
+        "commanders_decision",
+        "decisive_terrain_or_weapon",
+        "one_soldiers_story",
+        "aftermath_and_cost"
+      ],
+      "discounts": {
+        "overlap_factor": 0.72,
+        "cross_language_novelty": 0.32,
+        "gate_yield": 0.7
+      },
+      "note": "Tier 1 = one episode per distinct battle (crawl excluded). Reserve angles unlock only if tier 1 drains."
+    },
+    "title_families": 39,
+    "language_wikis": {
+      "ar": "Arabic",
+      "fr": "French",
+      "de": "German",
+      "es": "Spanish",
+      "it": "Italian",
+      "pl": "Polish",
+      "ru": "Russian",
+      "tr": "Turkish",
+      "fa": "Persian",
+      "zh": "Chinese",
+      "ja": "Japanese"
+    },
+    "capacity_report": "state/world_wars_capacity.json"
+  },
+  "content_language": "en",
+  "english_only": true,
+  "localizations_enabled": false,
+  "language_policy": {
+    "content": "English only — narration, on-screen captions, poster copy, title, description, tags",
+    "voice_must_start_with": "en-",
+    "discovery_languages": "11 foreign Wikipedias are a SEARCH technique only; every hit is resolved to its English article via langlinks",
+    "metadata_localizations": "disabled (owner: English content is what matters)",
+    "enforced_by": "english_only.py — hard gate in scriptwriter_v20, run_daily_v20, uploader_v15, publisher_facebook_v21, world_wars_infinite",
+    "localizations": "8 languages ADDED on top of English (es, pt, fr, de, ar, ru, hi, id); English remains defaultLanguage and defaultAudioLanguage",
+    "dubbing": "8 dubbed audio tracks + 8 translated subtitle tracks per video"
+  },
+  "seo_dubbing": {
+    "enabled": true,
+    "dubbing_enabled": true,
+    "subtitles_enabled": true,
+    "languages": [
+      "es",
+      "pt",
+      "fr",
+      "de",
+      "ar",
+      "ru",
+      "hi",
+      "id"
+    ],
+    "original_language": "en",
+    "seo": "localized high-CTR title + description + hashtags + tags per language, pushed via videos.update localizations",
+    "subtitles": "translated SRT from the English word timings, pushed via captions.insert",
+    "dubbing": "neural voice per language, time-fitted to the English take, mixed over the same cinematic bed, muxed with -c:v copy",
+    "youtube_audio_tracks": "public API cannot attach multi-language audio; dubbing/<lang>.mp3 packaged for Studio > Subtitles > Add language > Audio",
+    "facebook": "English reel + English caption (Reels has no multi-audio); localized caption optional",
+    "facebook_localized_caption": false,
+    "legacy_7lang_path": "disabled — the 8-language engine owns localization now",
+    "mux_full_mp4": false,
+    "package_contents": "8 dubbed mp3 + 8 translated srt + manifest (small, Drive-friendly). Full dubbed MP4 optional via mux_full_mp4."
+  }
 }

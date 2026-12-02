@@ -390,6 +390,13 @@ def write_script_v20(ev, target_mode="short"):
     prompt = (
         f"CHANNEL: {ev.get('channel_name', 'HISTORY UNSEALED')}\n"
         f"MODE: {ev.get('mode', 'daily_archive')}\n"
+        + ("NICHE: This channel covers EVERY WAR IN WORLD HISTORY — battles, sieges, campaigns and\n"
+           "naval actions from every continent and era. Write it as MILITARY history: forces and\n"
+           "commanders, terrain, weapons and tactics, the decisive moment, and the human cost.\n"
+           "Use concrete numbers (troop strength, casualties, distances, times). Never drift into\n"
+           "civilian daily life, espionage or Cold War politics — that is a different channel.\n"
+           if ev.get("mode") == "world_wars" else "")
+        +
         f"TARGET_FORMAT: {'FACEBOOK CINEMA REEL (58-70s / 150-180 words + viral debate question)' if is_fb_reel else ('TIKTOK CREATOR REWARDS (65-75s / 175-198 words STRICTLY OVER 1 MINUTE)' if is_tt_rewards else 'YOUTUBE SHORTS (45s / 110-124 words)')}\n"
         f"EVENT TITLE: {ev_title}\n"
         f"DATE: {ev.get('date_label', ev['display_date'])} (Year {ev['year']})\n"
@@ -485,7 +492,13 @@ def write_script_v20(ev, target_mode="short"):
         last_dot = max(clipped.rfind("."), clipped.rfind("!"), clipped.rfind("?"))
         out["narration"] = clipped[:last_dot + 1] if last_dot > 650 else (clipped.rstrip(",;:") + ".")
     out["source"] = src
-    print(f"[SCRIPT-V20] Generated via {src} | words={len(out['narration'].split())} | title={out['title']}")
+    # HARD GATE — the channel publishes ENGLISH content only. Discovery may read foreign
+    # Wikipedias, but nothing non-English may reach narration, captions or poster copy.
+    from english_only import assert_english_script
+    assert_english_script(out)
+    out["language"] = "en"
+    print(f"[SCRIPT-V20] Generated via {src} | words={len(out['narration'].split())} | "
+          f"title={out['title']} | language=en (verified)")
     return out
 
 

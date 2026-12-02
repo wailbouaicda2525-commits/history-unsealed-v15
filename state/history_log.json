@@ -64,5 +64,29 @@
     "date": "2026-11-29",
     "title": "The Man Who Broke the Pentagon",
     "video_id": "aWyXqKCnmcs"
+  },
+  {
+    "id": "1964:vietnam_war_u_s_president_lyndon_b_johnson_an",
+    "date": "2026-12-01",
+    "title": "Inside the Secret Meeting That Launched the Vietnam Bombing",
+    "video_id": "CL1NuxZl4Xw",
+    "facebook_reel_id": "29708183488794801",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only"
+  },
+  {
+    "id": "ww:battle_of_thermopylae",
+    "date": "2026-12-01",
+    "title": "How 300 Spartans Stopped a Million-Strong Army",
+    "video_id": "6q2p-5JMpkk",
+    "facebook_reel_id": "1838706754063138",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only"
   }
 ]
