@@ -34,3 +34,6 @@ rawvideo/
 # OS
 .DS_Store
 Thumbs.db
+
+# rendered review media (delivered on the owner's Drive, not in Git)
+deliverables/book_promo_preview/

@@ -243,5 +243,24 @@
     "legacy_7lang_path": "disabled — the 8-language engine owns localization now",
     "mux_full_mp4": false,
     "package_contents": "8 dubbed mp3 + 8 translated srt + manifest (small, Drive-friendly). Full dubbed MP4 optional via mux_full_mp4."
+  },
+  "book_promo": {
+    "enabled": true,
+    "platform": "youtube_shorts",
+    "facebook_reels": false,
+    "placement": "end_card_after_story",
+    "voiceover": true,
+    "asin": "B0GYB2WDDW",
+    "url": "https://www.amazon.com/dp/B0GYB2WDDW",
+    "title": "HISTORY UNSEALED: 25 Hidden Turning Points That Secretly Rewrote America & The Modern World",
+    "edition": "Collector's Illustrated Edition",
+    "price": "Kindle $8.99 / FREE with Kindle Unlimited",
+    "card_seconds": [
+      6.8,
+      10.0
+    ],
+    "cover_source": "live Amazon JPEG cached in assets/book_amazon_B0GYB2WDDW.jpg, local art fallback",
+    "enforced_by": "book_promo_youtube.py — appended to the YouTube master only; shared master renders with show_outro=False / show_midroll_ad=False",
+    "owner_note": "YouTube only. Facebook Reels carries no book commercial."
   }
 }
