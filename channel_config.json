@@ -262,5 +262,38 @@
     "cover_source": "live Amazon JPEG cached in assets/book_amazon_B0GYB2WDDW.jpg, local art fallback",
     "enforced_by": "book_promo_youtube.py — appended to the YouTube master only; shared master renders with show_outro=False / show_midroll_ad=False",
     "owner_note": "YouTube only. Facebook Reels carries no book commercial."
+  },
+  "voice_rotation": {
+    "enabled": true,
+    "pool_size": 20,
+    "mode": "random_no_repeat",
+    "voices": [
+      "en-US-ChristopherNeural",
+      "en-US-GuyNeural",
+      "en-US-EricNeural",
+      "en-US-RogerNeural",
+      "en-US-SteffanNeural",
+      "en-US-DavisNeural",
+      "en-US-AriaNeural",
+      "en-US-JennyNeural",
+      "en-US-MichelleNeural",
+      "en-US-JaneNeural",
+      "en-US-NancyNeural",
+      "en-GB-RyanNeural",
+      "en-GB-SoniaNeural",
+      "en-GB-LibbyNeural",
+      "en-AU-NatashaNeural",
+      "en-AU-WilliamNeural",
+      "en-CA-ClaraNeural",
+      "en-CA-LiamNeural",
+      "en-IE-EmilyNeural",
+      "en-NZ-MollyNeural"
+    ],
+    "english_only": true,
+    "free": "edge-tts (no billing)",
+    "sync": "WordBoundary timestamps → zero decalage (voice ↔ captions ↔ visuals locked)",
+    "owner_note": "20 صوت مجاني، كل فيديو صوت random بلا تكرار مباشر، بلا ديكالاج مع الصورة",
+    "state": "state/last_voice.json",
+    "history_field": "voice"
   }
 }

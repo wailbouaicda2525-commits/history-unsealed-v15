@@ -440,20 +440,21 @@ def _silence_mp3(path: Path) -> str:
     return str(path)
 
 
-def make_voiceover(work_dir: str | Path, enabled: bool = True) -> Tuple[str, float]:
+def make_voiceover(work_dir: str | Path, enabled: bool = True, voice: str | None = None) -> Tuple[str, float]:
     """Narrator CTA in English. Falls back to silence if TTS is unreachable."""
     wd = Path(work_dir)
     wd.mkdir(parents=True, exist_ok=True)
     mp3 = wd / "book_promo_voice.mp3"
+    v = voice or BOOK["voice"]
     if enabled:
         try:
             from english_only import assert_english, assert_english_voice
             assert_english(BOOK["voiceover"], "book promo voiceover")
-            assert_english_voice(BOOK["voice"])
+            assert_english_voice(v)
             from voice_engine_v15 import synthesize_voice_v15
             _words, dur, _audio = None, 0.0, None
             res = synthesize_voice_v15(BOOK["voiceover"], str(mp3),
-                                       voice=BOOK["voice"], rate="+0%", pitch="-2Hz")
+                                       voice=v, rate="+0%", pitch="-2Hz")
             if isinstance(res, tuple):
                 for item in res:
                     if isinstance(item, (int, float)) and 0.5 < float(item) < 60:
@@ -538,11 +539,14 @@ def render_clip(out_mp4: str | Path, work_dir: str | Path,
 
 
 def append_to_youtube(yt_master: str | Path, work_dir: str | Path,
-                      with_voice: bool = True, allow_download: bool = True) -> str:
+                      with_voice: bool = True, allow_download: bool = True,
+                      voice: str | None = None) -> str:
     """Concatenate the commercial after the story — YouTube master ONLY.
 
     Returns the new YouTube master path (or the untouched one if anything fails,
     so a promo problem can never block the publish).
+    If voice is given (from voice_rotation), the promo uses the SAME voice as
+    the story → no decalage, consistent per-video identity.
     """
     from platform_specs import ffmpeg_video_args, spec, clamp_duration
 
@@ -551,7 +555,7 @@ def append_to_youtube(yt_master: str | Path, work_dir: str | Path,
     ceiling = spec(PLATFORM).max_seconds
     story = probe_duration(src) or 0.0
 
-    voice, vdur = make_voiceover(wd, enabled=with_voice)
+    voice, vdur = make_voiceover(wd, enabled=with_voice, voice=voice)
     card_s = min(MAX_CARD_S, max(MIN_CARD_S, vdur + 1.7))
     if story and story + card_s > ceiling:
         card_s = max(0.0, ceiling - story - 0.3)

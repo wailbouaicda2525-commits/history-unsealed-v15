@@ -123,7 +123,7 @@ def main():
     check("scriptwriter calls the gate before returning", sw.index("assert_english_script(out)") < sw.index("return out", sw.index("assert_english_script(out)")))
     rd = (ROOT / "run_daily_v20.py").read_text(encoding="utf-8")
     check("daily runner validates narration", 'assert_english(script["narration"], "narration")' in rd)
-    check("daily runner validates the voice", "assert_english_voice(cfg[\"voice\"])" in rd)
+    check("daily runner validates the voice", "assert_english_voice(chosen_voice)" in rd)
     check("daily runner validates publish metadata", "assert_english_metadata(yt_title, yt_desc, tags)" in rd)
     up = (ROOT / "uploader_v15.py").read_text(encoding="utf-8")
     check("YouTube uploader validates metadata", "assert_english_metadata(title, description, tags)" in up)
