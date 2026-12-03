@@ -1,8 +1,8 @@
 {
-  "title": "1992",
-  "kicker": "1992 \u2192 1992",
-  "subject": "/tmp/v20_daily_work/images/arch_04.jpg",
-  "seed": 1992096,
+  "title": "THE GRIFFIN",
+  "kicker": "JAN 1797",
+  "subject": "/tmp/v20_daily_work/images/arch_01.jpg",
+  "seed": 1797096,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {

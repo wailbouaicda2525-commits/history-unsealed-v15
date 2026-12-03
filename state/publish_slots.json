@@ -70,5 +70,17 @@
     "run_id": "47107123907",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-03-16": {
+    "slot": "2026-12-03-16",
+    "published_utc": "2026-12-03T16:59:53Z",
+    "slot_start_utc": "2026-12-03T16:00:00Z",
+    "slot_end_utc": "2026-12-03T20:00:00Z",
+    "video_id": "TY47e8cIWU4",
+    "facebook_reel_id": "2186528295400719",
+    "title": "Two Frigates vs. a 74‑Gun Ship: How a Gale Sank France’s Mightiest Vessel",
+    "run_id": "47152393974",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
