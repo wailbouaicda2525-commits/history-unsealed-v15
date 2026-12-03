@@ -432,5 +432,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:action_of_13_january_1797",
+    "date": "2026-12-03",
+    "title": "Two Frigates vs. a 74\u2011Gun Ship: How a Gale Sank France\u2019s Mightiest Vessel",
+    "video_id": "TY47e8cIWU4",
+    "facebook_reel_id": "2186528295400719",
+    "voice": "en-US-GuyNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
