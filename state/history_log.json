@@ -477,5 +477,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:italian_invasion_of_british_somaliland",
+    "date": "2026-12-03",
+    "title": "Italian Tanks Storm Somaliland in 8 Days \u2013 The Forgotten Victory",
+    "video_id": "hyxAjCNkCro",
+    "facebook_reel_id": "3419065471614931",
+    "voice": "en-IE-EmilyNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
