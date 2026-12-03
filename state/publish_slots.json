@@ -46,5 +46,17 @@
     "run_id": "46965011013",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-03-00": {
+    "slot": "2026-12-03-00",
+    "published_utc": "2026-12-03T01:09:20Z",
+    "slot_start_utc": "2026-12-03T00:00:00Z",
+    "slot_end_utc": "2026-12-03T04:00:00Z",
+    "video_id": "81CBIad1I_M",
+    "facebook_reel_id": "1501149678582855",
+    "title": "How One Irish Governor Stopped Morocco’s 1774 Siege of Melilla",
+    "run_id": "47004522696",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
