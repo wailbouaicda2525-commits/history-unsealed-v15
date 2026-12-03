@@ -82,5 +82,17 @@
     "run_id": "47152393974",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-03-20": {
+    "slot": "2026-12-03-20",
+    "published_utc": "2026-12-03T20:55:25Z",
+    "slot_start_utc": "2026-12-03T20:00:00Z",
+    "slot_end_utc": "2026-12-04T00:00:00Z",
+    "video_id": "hyxAjCNkCro",
+    "facebook_reel_id": "3419065471614931",
+    "title": "Italian Tanks Storm Somaliland in 8 Days – The Forgotten Victory",
+    "run_id": "47197564654",
+    "trigger": "api_cron",
+    "forced": false
   }
 }

@@ -1,8 +1,8 @@
 {
-  "title": "THE GRIFFIN",
-  "kicker": "JAN 1797",
-  "subject": "/tmp/v20_daily_work/images/arch_01.jpg",
-  "seed": 1797096,
+  "title": "STORM",
+  "kicker": "AUG 1940",
+  "subject": "/tmp/v20_daily_work/poster_ai_subject.png",
+  "seed": 1940096,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
