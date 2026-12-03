@@ -58,5 +58,17 @@
     "run_id": "47004522696",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-03-12": {
+    "slot": "2026-12-03-12",
+    "published_utc": "2026-12-03T13:00:32Z",
+    "slot_start_utc": "2026-12-03T12:00:00Z",
+    "slot_end_utc": "2026-12-03T16:00:00Z",
+    "video_id": "5VtHNykHTnc",
+    "facebook_reel_id": "1199588062633371",
+    "title": "How Russia Built a Secret Disaster Academy in 1992",
+    "run_id": "47107123907",
+    "trigger": "api_cron",
+    "forced": false
   }
 }

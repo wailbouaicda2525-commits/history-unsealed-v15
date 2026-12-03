@@ -1,8 +1,8 @@
 {
-  "title": "MELILLA 1774",
-  "kicker": "DEC 1774 \u2013 MAR",
-  "subject": "/tmp/v20_daily_work/images/arch_02.jpg",
-  "seed": 1774096,
+  "title": "1992",
+  "kicker": "1992 \u2192 1992",
+  "subject": "/tmp/v20_daily_work/images/arch_04.jpg",
+  "seed": 1992096,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {

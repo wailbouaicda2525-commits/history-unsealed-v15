@@ -1,59 +1,75 @@
 1
-00:00:00,549 --> 00:00:03,187
-Tres segundos antes de que cayera Melilla,
+00:00:00,561 --> 00:00:03,389
+A tres segundos del desastre, Rusia erigió
 
 2
-00:00:03,269 --> 00:00:05,656
-un gobernador irlandés ordenó disparar
+00:00:03,476 --> 00:00:06,170
+una academia secreta para entrenar a los
 
 3
-00:00:05,730 --> 00:00:07,992
-los cañones. En diciembre de 1774 el
+00:00:06,253 --> 00:00:08,745
+guerreros de emergencias. En marzo de
 
 4
-00:00:08,062 --> 00:00:10,700
-sultán Mohammed ben Abdallah marchó con un
+00:00:08,822 --> 00:00:11,313
+1992, el Ministerio de Situaciones de
 
 5
-00:00:10,782 --> 00:00:12,918
-enorme ejército de soldados reales
+00:00:11,391 --> 00:00:14,017
+Emergencia fundó la Academia de Defensa
 
 6
-00:00:12,984 --> 00:00:15,497
-marroquíes y mercenarios argelinos hacia
+00:00:14,098 --> 00:00:16,859
+Civil en Novogorsk, un suburbio de Moscú.
 
 7
-00:00:15,575 --> 00:00:17,396
-el puesto español de la costa
+00:00:16,944 --> 00:00:19,638
+Más de 1.200 oficiales y suboficiales se
 
 8
-00:00:17,453 --> 00:00:19,714
-mediterránea. El gobernador Don Juan
+00:00:19,721 --> 00:00:22,415
+gradúan cada año, aprendiendo a comandar
 
 9
-00:00:19,784 --> 00:00:21,983
-Sherlocke comandó apenas quinientos
+00:00:22,498 --> 00:00:24,922
+brigadas de bomberos, escuadrones de
 
 10
-00:00:22,051 --> 00:00:24,501
-hombres, pero los muros de la fortaleza
+00:00:24,997 --> 00:00:27,691
+rescate y unidades de riesgo químico. El
 
 11
-00:00:24,577 --> 00:00:27,027
-eran gruesos y las tripulaciones de los
+00:00:27,774 --> 00:00:30,400
+campus ocupa 55 hectáreas, con zonas de
 
 12
-00:00:27,103 --> 00:00:29,742
-cañones incansables. Durante tres brutales
+00:00:30,482 --> 00:00:32,771
+desastre simuladas, simuladores de
 
 13
-00:00:29,823 --> 00:00:32,336
-meses los defensores repelieron ola tras
+00:00:32,842 --> 00:00:34,930
+inundación y una enorme sala de
 
 14
-00:00:32,414 --> 00:00:35,053
-ola, perdiendo hombres pero manteniendo la
+00:00:34,994 --> 00:00:37,284
+explosiones. Desde su creación, la
 
 15
-00:00:35,134 --> 00:00:35,511
-línea.
+00:00:37,355 --> 00:00:39,913
+academia ha suministrado más de 15.000
+
+16
+00:00:39,993 --> 00:00:42,417
+especialistas que respondieron a las
+
+17
+00:00:42,492 --> 00:00:44,983
+inundaciones de 1999, al incendio del
+
+18
+00:00:45,060 --> 00:00:47,754
+teatro de Moscú en 2002 y a innumerables
+
+19
+00:00:47,837 --> 00:00:49,453
+accidentes industriales.
