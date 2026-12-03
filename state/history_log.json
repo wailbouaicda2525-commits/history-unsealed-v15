@@ -387,5 +387,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:civil_defense_academy_of_the_ministry_of_emergency_situations",
+    "date": "2026-12-03",
+    "title": "How Russia Built a Secret Disaster Academy in 1992",
+    "video_id": "5VtHNykHTnc",
+    "facebook_reel_id": "1199588062633371",
+    "voice": "en-GB-SoniaNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
