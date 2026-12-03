@@ -342,5 +342,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:siege_of_melilla_1774_1775_",
+    "date": "2026-12-03",
+    "title": "How One Irish Governor Stopped Morocco\u2019s 1774 Siege of Melilla",
+    "video_id": "81CBIad1I_M",
+    "facebook_reel_id": "1501149678582855",
+    "voice": "en-CA-ClaraNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
