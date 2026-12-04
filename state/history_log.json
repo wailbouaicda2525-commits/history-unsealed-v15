@@ -522,5 +522,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_gibraltar_1621_",
+    "date": "2026-12-04",
+    "title": "Nine Spanish Galleons vs 50 Dutch Traders: 1621 Gibraltar Clash",
+    "video_id": "I7aaOR9XHPc",
+    "facebook_reel_id": "1159893233573292",
+    "voice": "en-CA-ClaraNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
