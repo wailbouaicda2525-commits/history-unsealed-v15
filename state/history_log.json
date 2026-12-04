@@ -567,5 +567,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_ty_ho_bay",
+    "date": "2026-12-04",
+    "title": "Pirate Armada vs. Western Navies: 1855 Ty\u2011ho Bay Clash",
+    "video_id": "U6PZDQzPuL8",
+    "facebook_reel_id": "4428757864049492",
+    "voice": "en-US-SteffanNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
