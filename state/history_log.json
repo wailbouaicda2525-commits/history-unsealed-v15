@@ -612,5 +612,49 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:action_of_22_august_1795",
+    "date": "2026-12-04",
+    "title": "British Frigate Forces Batavian Surrender in 1795 Baltic Clash",
+    "video_id": "oZaxrRZ8u2E",
+    "facebook_reel_id": "1983287212645204",
+    "voice": "en-CA-ClaraNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
