@@ -1,8 +1,8 @@
 {
-  "title": "STORM",
-  "kicker": "AUG 1940",
-  "subject": "/tmp/v20_daily_work/poster_ai_subject.png",
-  "seed": 1940096,
+  "title": "GIBRALTAR 1621",
+  "kicker": "AUG 1621",
+  "subject": "/tmp/v20_daily_work/images/arch_01.jpg",
+  "seed": 1621128,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {

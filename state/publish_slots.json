@@ -94,5 +94,17 @@
     "run_id": "47197564654",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-04-12": {
+    "slot": "2026-12-04-12",
+    "published_utc": "2026-12-04T12:54:24Z",
+    "slot_start_utc": "2026-12-04T12:00:00Z",
+    "slot_end_utc": "2026-12-04T16:00:00Z",
+    "video_id": "I7aaOR9XHPc",
+    "facebook_reel_id": "1159893233573292",
+    "title": "Nine Spanish Galleons vs 50 Dutch Traders: 1621 Gibraltar Clash",
+    "run_id": "47335657006",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
