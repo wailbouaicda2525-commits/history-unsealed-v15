@@ -1,8 +1,8 @@
 {
-  "title": "TY\u2011HO BAY",
-  "kicker": "1855",
+  "title": "1795 BATTLE",
+  "kicker": "AUG 1795",
   "subject": "/tmp/v20_daily_work/images/arch_01.jpg",
-  "seed": 1855128,
+  "seed": 1795128,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
