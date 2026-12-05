@@ -701,5 +701,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:siege_of_kruj_1477_1478_",
+    "date": "2026-12-05",
+    "title": "How One Siege Fell After 15 Months of Blood",
+    "video_id": "YrwpVPK5ajs",
+    "facebook_reel_id": "1853663932727056",
+    "voice": "en-US-SteffanNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
