@@ -1,8 +1,8 @@
 {
-  "title": "THE SIEGE",
-  "kicker": "1345\u20111346",
+  "title": "MONTROSE'S",
+  "kicker": "SEP 1644",
   "subject": "/tmp/v20_daily_work/poster_ai_subject.png",
-  "seed": 1944160,
+  "seed": 1644160,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {

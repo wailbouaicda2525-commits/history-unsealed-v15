@@ -166,5 +166,17 @@
     "run_id": "47542911679",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-05-20": {
+    "slot": "2026-12-05-20",
+    "published_utc": "2026-12-05T20:50:10Z",
+    "slot_start_utc": "2026-12-05T20:00:00Z",
+    "slot_end_utc": "2026-12-06T00:00:00Z",
+    "video_id": "IygQk_f4Qr4",
+    "facebook_reel_id": "1711583523930094",
+    "title": "Montrose's Lightning Strike Crushes Covenanter Army",
+    "run_id": "47566294029",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
