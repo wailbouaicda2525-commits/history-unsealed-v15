@@ -1,7 +1,7 @@
 {
   "title": "THE SIEGE",
-  "kicker": "1477\u20111478",
-  "subject": "/tmp/v20_daily_work/images/arch_02.jpg",
+  "kicker": "1345\u20111346",
+  "subject": "/tmp/v20_daily_work/poster_ai_subject.png",
   "seed": 1944160,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",

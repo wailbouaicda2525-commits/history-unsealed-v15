@@ -154,5 +154,17 @@
     "run_id": "47520470577",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-05-16": {
+    "slot": "2026-12-05-16",
+    "published_utc": "2026-12-05T16:55:12Z",
+    "slot_start_utc": "2026-12-05T16:00:00Z",
+    "slot_end_utc": "2026-12-05T20:00:00Z",
+    "video_id": "KgQIqbw5mjw",
+    "facebook_reel_id": "1487633513553695",
+    "title": "How Venice Finally Crushed Zadar After 16 Months",
+    "run_id": "47542911679",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
