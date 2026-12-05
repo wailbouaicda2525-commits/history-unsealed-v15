@@ -746,5 +746,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:siege_of_zadar_1345_1346_",
+    "date": "2026-12-05",
+    "title": "How Venice Finally Crushed Zadar After 16 Months",
+    "video_id": "KgQIqbw5mjw",
+    "facebook_reel_id": "1487633513553695",
+    "voice": "en-CA-LiamNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
