@@ -791,5 +791,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_aberdeen_1644_",
+    "date": "2026-12-05",
+    "title": "Montrose's Lightning Strike Crushes Covenanter Army",
+    "video_id": "IygQk_f4Qr4",
+    "facebook_reel_id": "1711583523930094",
+    "voice": "en-US-GuyNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
