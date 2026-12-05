@@ -1,8 +1,8 @@
 {
-  "title": "1795 BATTLE",
-  "kicker": "AUG 1795",
-  "subject": "/tmp/v20_daily_work/images/arch_01.jpg",
-  "seed": 1795128,
+  "title": "ISANDLWANA",
+  "kicker": "JAN 1879",
+  "subject": "/tmp/v20_daily_work/images/arch_04.jpg",
+  "seed": 1879160,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {

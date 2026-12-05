@@ -130,5 +130,17 @@
     "run_id": "47420129066",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-05-00": {
+    "slot": "2026-12-05-00",
+    "published_utc": "2026-12-05T00:56:51Z",
+    "slot_start_utc": "2026-12-05T00:00:00Z",
+    "slot_end_utc": "2026-12-05T04:00:00Z",
+    "video_id": "0dkCg90CWgQ",
+    "facebook_reel_id": "1193563353098686",
+    "title": "Zulu Horns Crushed the British at Isandlwana – 1879",
+    "run_id": "47455481081",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
