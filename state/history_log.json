@@ -656,5 +656,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_isandlwana",
+    "date": "2026-12-05",
+    "title": "Zulu Horns Crushed the British at Isandlwana \u2013 1879",
+    "video_id": "0dkCg90CWgQ",
+    "facebook_reel_id": "1193563353098686",
+    "voice": "en-US-MichelleNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
