@@ -1,8 +1,8 @@
 {
-  "title": "ISANDLWANA",
-  "kicker": "JAN 1879",
-  "subject": "/tmp/v20_daily_work/images/arch_04.jpg",
-  "seed": 1879160,
+  "title": "THE SIEGE",
+  "kicker": "1477\u20111478",
+  "subject": "/tmp/v20_daily_work/images/arch_02.jpg",
+  "seed": 1944160,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {

@@ -142,5 +142,17 @@
     "run_id": "47455481081",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-05-12": {
+    "slot": "2026-12-05-12",
+    "published_utc": "2026-12-05T12:54:18Z",
+    "slot_start_utc": "2026-12-05T12:00:00Z",
+    "slot_end_utc": "2026-12-05T16:00:00Z",
+    "video_id": "YrwpVPK5ajs",
+    "facebook_reel_id": "1853663932727056",
+    "title": "How One Siege Fell After 15 Months of Blood",
+    "run_id": "47520470577",
+    "trigger": "api_cron",
+    "forced": false
   }
 }

@@ -1,59 +1,75 @@
 1
-00:00:00,549 --> 00:00:03,030
-A tres segundos de un ejercicio de
+00:00:00,549 --> 00:00:03,144
+Tres días antes de la victoria otomana,
 
 2
-00:00:03,107 --> 00:00:05,880
-campamento rutinario, 20 000 guerreros
+00:00:03,225 --> 00:00:05,754
+cayó un comandante veneciano. Desde la
 
 3
-00:00:05,966 --> 00:00:08,885
-zulúes se lanzan en la clásica formación
+00:00:05,832 --> 00:00:08,495
+primavera de 1477, Evrenosoğlu Ahmed Bey
 
 4
-00:00:08,975 --> 00:00:11,894
-de cuernos y pecho. La columna británica
+00:00:08,577 --> 00:00:11,306
+dirigió un enorme ejército otomano contra
 
 5
-00:00:11,984 --> 00:00:14,904
-en Isandlwana cuenta con 1 800 soldados,
+00:00:11,391 --> 00:00:14,186
+la guarnición veneciano‑albanesa en Krujë,
 
 6
-00:00:14,994 --> 00:00:17,986
-350 civiles y dos cañones de montaña de 7
+00:00:14,273 --> 00:00:16,802
+el último bastión de la resistencia de
 
 7
-00:00:18,079 --> 00:00:20,998
-libras. Sus rifles Martini‑Henry escupen
+00:00:16,880 --> 00:00:19,343
+Skanderbeg. Venecia envió a Francesco
 
 8
-00:00:21,088 --> 00:00:24,153
-fuego, pero los zulúes rodean los flancos,
+00:00:19,419 --> 00:00:21,882
+Contarini con 10 000 hombres; el 6 de
 
 9
-00:00:24,248 --> 00:00:27,167
-lanzando lanzas y golpeando con escudos.
+00:00:21,958 --> 00:00:24,687
+septiembre rompieron el asedio, solo para
 
 10
-00:00:27,257 --> 00:00:29,593
-En una hora, más de 1 300 tropas
+00:00:24,772 --> 00:00:27,301
+ser aniquilados cuando los otomanos se
 
 11
-00:00:29,665 --> 00:00:32,365
-británicas yacen muertas, la línea de
+00:00:27,379 --> 00:00:29,576
+reagruparon. Contarini murió, los
 
 12
-00:00:32,449 --> 00:00:35,149
-fuego delantera aniquilada. Las bajas
+00:00:29,644 --> 00:00:32,440
+suministros se agotaron y el hambre devoró
 
 13
-00:00:35,232 --> 00:00:38,297
-zulúes varían entre 1 000 y 3 000, pero la
+00:00:32,526 --> 00:00:34,989
+a los defensores. En junio de 1478 el
 
 14
-00:00:38,392 --> 00:00:41,384
-victoria rompe la confianza del Imperio y
+00:00:35,065 --> 00:00:37,661
+sultán Mehmed II llegó, y la guarnición
 
 15
-00:00:41,477 --> 00:00:44,177
-obliga a una segunda invasión masiva.
+00:00:37,741 --> 00:00:40,204
+hambrienta se rindió a cambio de paso
+
+16
+00:00:40,280 --> 00:00:42,743
+seguro. La promesa se quebró: cientos
+
+17
+00:00:42,819 --> 00:00:45,615
+fueron ejecutados o hechos prisioneros. La
+
+18
+00:00:45,701 --> 00:00:48,297
+fortaleza cayó el 16 de junio, poniendo
+
+19
+00:00:48,377 --> 00:00:51,040
+fin al reclamo veneciano un año después.
