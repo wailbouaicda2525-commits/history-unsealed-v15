@@ -1,8 +1,8 @@
 {
-  "title": "MONTROSE'S",
-  "kicker": "SEP 1644",
+  "title": "ALEXANDER'S ARMADA",
+  "kicker": "330 BC",
   "subject": "/tmp/v20_daily_work/poster_ai_subject.png",
-  "seed": 1644160,
+  "seed": 1944192,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
