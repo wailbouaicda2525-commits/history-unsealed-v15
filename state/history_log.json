@@ -836,5 +836,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:siege_of_leningrad",
+    "date": "2026-12-06",
+    "title": "How a Frozen Highway Kept Leningrad Alive for 872 Days",
+    "video_id": "YunhhkgxIQY",
+    "facebook_reel_id": "914969104975132",
+    "voice": "en-IE-EmilyNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
