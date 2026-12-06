@@ -1,8 +1,8 @@
 {
-  "title": "THE ROAD",
-  "kicker": "1941\u201144",
-  "subject": "/tmp/v20_daily_work/images/arch_02.jpg",
-  "seed": 1941192,
+  "title": "30,000 FROZEN",
+  "kicker": "NOV\u2011DEC 1950",
+  "subject": "/tmp/v20_daily_work/images/arch_01.jpg",
+  "seed": 1950192,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {

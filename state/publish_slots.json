@@ -190,5 +190,17 @@
     "run_id": "47650128372",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-06-16": {
+    "slot": "2026-12-06-16",
+    "published_utc": "2026-12-06T16:55:38Z",
+    "slot_start_utc": "2026-12-06T16:00:00Z",
+    "slot_end_utc": "2026-12-06T20:00:00Z",
+    "video_id": "mqC8G93Q-uE",
+    "facebook_reel_id": "1503850385014126",
+    "title": "30,000 Frozen at -35°C: How the Chosin Few Escaped Death",
+    "run_id": "47673969098",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
