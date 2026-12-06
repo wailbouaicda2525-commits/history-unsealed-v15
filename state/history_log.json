@@ -881,5 +881,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_chosin_reservoir",
+    "date": "2026-12-06",
+    "title": "30,000 Frozen at -35\u00b0C: How the Chosin Few Escaped Death",
+    "video_id": "mqC8G93Q-uE",
+    "facebook_reel_id": "1503850385014126",
+    "voice": "en-GB-SoniaNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
