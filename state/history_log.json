@@ -926,5 +926,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:la_barri_re_de_clichy",
+    "date": "2026-12-06",
+    "title": "When a Painter Became a Warrior at Clichy",
+    "video_id": "v1YAPg6XsXs",
+    "facebook_reel_id": "1783537529413134",
+    "voice": "en-CA-LiamNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
