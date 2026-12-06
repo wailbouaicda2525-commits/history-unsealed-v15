@@ -1,8 +1,8 @@
 {
-  "title": "30,000 FROZEN",
-  "kicker": "NOV\u2011DEC 1950",
-  "subject": "/tmp/v20_daily_work/images/arch_01.jpg",
-  "seed": 1950192,
+  "title": "THE CLICHY",
+  "kicker": "1814 \u2192 1820",
+  "subject": "/tmp/v20_daily_work/poster_ai_subject.png",
+  "seed": 1814192,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {

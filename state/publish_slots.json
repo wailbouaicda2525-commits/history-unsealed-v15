@@ -202,5 +202,17 @@
     "run_id": "47673969098",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-06-20": {
+    "slot": "2026-12-06-20",
+    "published_utc": "2026-12-06T20:50:06Z",
+    "slot_start_utc": "2026-12-06T20:00:00Z",
+    "slot_end_utc": "2026-12-07T00:00:00Z",
+    "video_id": "v1YAPg6XsXs",
+    "facebook_reel_id": "1783537529413134",
+    "title": "When a Painter Became a Warrior at Clichy",
+    "run_id": "47698581840",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
