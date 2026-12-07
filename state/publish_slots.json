@@ -226,5 +226,17 @@
     "run_id": "47723405960",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-07-12": {
+    "slot": "2026-12-07-12",
+    "published_utc": "2026-12-07T12:52:13Z",
+    "slot_start_utc": "2026-12-07T12:00:00Z",
+    "slot_end_utc": "2026-12-07T16:00:00Z",
+    "video_id": "HtS64EP5gl4",
+    "facebook_reel_id": "2593971761087385",
+    "title": "How a Single Spanish Ship Stopped a British Squadron in 1797",
+    "run_id": "47821653213",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
