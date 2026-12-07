@@ -1,5 +1,5 @@
 {
-  "voice": "en-GB-LibbyNeural",
-  "event_id": "ww:battle_of_plassey",
+  "voice": "en-US-GuyNeural",
+  "event_id": "ww:action_of_25_january_1797",
   "pool_size": 20
 }
