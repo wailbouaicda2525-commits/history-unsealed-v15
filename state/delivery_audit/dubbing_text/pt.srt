@@ -1,71 +1,67 @@
 1
-00:00:00,549 --> 00:00:03,326
-Três segundos antes da guerra civil, um
+00:00:00,549 --> 00:00:03,405
+Uma única bandeira abaixada acabou a luta
 
 2
-00:00:03,412 --> 00:00:06,118
-estrondo de canhão ecoou pelas ruas de
+00:00:03,494 --> 00:00:06,002
+da frota. Em 30 de agosto de 1799, a
 
 3
-00:00:06,201 --> 00:00:08,979
-Paris. Em 13 Vendémiaire, Ano 4, 30 mil
+00:00:06,079 --> 00:00:08,309
+marinha batava, sob o comando do
 
 4
-00:00:09,065 --> 00:00:11,984
-soldados revolucionários sob o comando do
+00:00:08,378 --> 00:00:11,304
+Schout-bij-nacht Samuel Story, enfrentou a
 
 5
-00:00:12,075 --> 00:00:14,567
-General Napoleão enfrentaram 20 mil
+00:00:11,395 --> 00:00:14,042
+Royal Navy na trincheira de maré de De
 
 6
-00:00:14,644 --> 00:00:16,994
-insurgentes realistas armados com
+00:00:14,124 --> 00:00:17,051
+Vlieter, entre Texel e o continente. Story
 
 7
-00:00:17,067 --> 00:00:19,417
-mosquetes e fúria desesperada. Os
+00:00:17,141 --> 00:00:19,998
+comandava 13 navios, 3 mil homens e cerca
 
 8
-00:00:19,490 --> 00:00:22,338
-realistas avançaram pelos Tuileries, mas
+00:00:20,086 --> 00:00:22,943
+de doze canhões por embarcação. As forças
 
 9
-00:00:22,426 --> 00:00:24,919
-Napoleão ordenou que uma bateria de
+00:00:23,031 --> 00:00:25,539
+britânicas, lideradas pelo almirante
 
 10
-00:00:24,996 --> 00:00:27,987
-artilharia de campanha disparasse um único
+00:00:25,617 --> 00:00:28,474
+Mitchell, levaram cinco navios e dois mil
 
 11
-00:00:28,079 --> 00:00:30,643
-projétil cronometrado na multidão. A
+00:00:28,562 --> 00:00:31,349
+fuzileiros. Com a maré subindo e a linha
 
 12
-00:00:30,722 --> 00:00:33,713
-explosão rompeu a carga, matando mais de 2
+00:00:31,435 --> 00:00:34,222
+holandesa presa na lama, Story ordenou a
 
 13
-00:00:33,805 --> 00:00:36,440
-mil pessoas e forçando a retirada dos
+00:00:34,308 --> 00:00:36,608
+rendição sem disparar um tiro. Os
 
 14
-00:00:36,522 --> 00:00:39,157
-rebeldes. O Diretório sobreviveu, e o
+00:00:36,679 --> 00:00:38,769
+britânicos capturaram todas as
 
 15
-00:00:39,238 --> 00:00:41,802
-jovem general ganhou reputação que o
+00:00:38,834 --> 00:00:41,551
+embarcações, encerrando a fase naval da
 
 16
-00:00:41,881 --> 00:00:44,801
-catapultou ao centro da atenção nacional.
+00:00:41,635 --> 00:00:44,561
+invasão anglo‑russa e aprisionando mais de
 
 17
-00:00:44,891 --> 00:00:47,811
-Em menos de uma hora, um único tiro mudou
-
-18
-00:00:47,901 --> 00:00:49,396
-a história da França.
+00:00:44,652 --> 00:00:45,697
+1.200 batavios.

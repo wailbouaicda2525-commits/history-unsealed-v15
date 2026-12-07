@@ -1,8 +1,8 @@
 {
-  "title": "THE",
-  "kicker": "OCT 1795",
+  "title": "ONE FLAG",
+  "kicker": "AUG 1799",
   "subject": "/tmp/v20_daily_work/poster_ai_subject.png",
-  "seed": 1944224,
+  "seed": 1799224,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {

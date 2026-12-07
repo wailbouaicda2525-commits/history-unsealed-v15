@@ -1,67 +1,75 @@
 1
-00:00:00,549 --> 00:00:03,489
-Drei Sekunden vom Bürgerkrieg entfernt
+00:00:00,549 --> 00:00:03,100
+Ein einziger Flaggenhintergang beendete
 
 2
-00:00:03,580 --> 00:00:06,287
-ertönte ein Kanonenschlag durch die
+00:00:03,178 --> 00:00:05,795
+den Kampf der Flotte. Am 30. August 1799
 
 3
-00:00:06,371 --> 00:00:09,311
-Straßen von Paris. Am 13. Vendémiaire,
+00:00:05,876 --> 00:00:08,034
+stand die Batavische Marine unter
 
 4
-00:00:09,402 --> 00:00:12,652
-Jahr 4, standen 30.000 Revolutionssoldaten
+00:00:08,101 --> 00:00:10,652
+Schout-bij-nacht Samuel Story der Royal
 
 5
-00:00:12,752 --> 00:00:15,924
-unter General Napoleon 20.000 königlichen
+00:00:10,731 --> 00:00:13,151
+Navy im Watt von De Vlieter, zwischen
 
 6
-00:00:16,022 --> 00:00:19,040
-Aufständischen gegenüber, bewaffnet mit
+00:00:13,226 --> 00:00:15,777
+Texel und dem Festland gegenüber. Story
 
 7
-00:00:19,133 --> 00:00:21,918
-Musketen und verzweifeltem Zorn. Die
+00:00:15,856 --> 00:00:18,407
+kommandierte 13 Schiffe, 3.000 Mann und
 
 8
-00:00:22,005 --> 00:00:25,022
-Royalisten stürmten die Tuileries, doch
+00:00:18,486 --> 00:00:21,102
+etwa ein Dutzend Kanonen pro Schiff. Die
 
 9
-00:00:25,115 --> 00:00:26,740
-Napoleon befahl einer
+00:00:21,183 --> 00:00:23,669
+Briten unter Admiral Mitchell brachten
 
 10
-00:00:26,790 --> 00:00:29,653
-Feldartillerie-Batterie, eine einzeln
+00:00:23,746 --> 00:00:25,185
+fünf Schiffe und 2.000
 
 11
-00:00:29,741 --> 00:00:32,991
-getimte Ladung in die Menge zu feuern. Die
+00:00:25,229 --> 00:00:27,846
+Marineinfanteristen. Bei steigender Flut
 
 12
-00:00:33,091 --> 00:00:35,954
-Explosion zerschlug den Sturm, tötete
+00:00:27,927 --> 00:00:30,281
+steckte die niederländische Linie im
 
 13
-00:00:36,043 --> 00:00:39,292
-über 2.000 Menschen und zwang die Rebellen
+00:00:30,354 --> 00:00:32,251
+Schlamm, und Story befahl die
 
 14
-00:00:39,393 --> 00:00:42,333
-zum Rückzug. Das Direktorium überlebte
+00:00:32,310 --> 00:00:35,057
+Kapitulation, ohne einen Schuss zu feuern.
 
 15
-00:00:42,424 --> 00:00:45,596
-und der junge General erlangte einen Ruf,
+00:00:35,142 --> 00:00:37,628
+Die Briten nahmen alle Schiffe an sich
 
 16
-00:00:45,694 --> 00:00:48,247
-der ihn ins nationale Rampenlicht
+00:00:37,705 --> 00:00:40,256
+und beendeten damit die Marinephase der
 
 17
-00:00:48,326 --> 00:00:49,409
-katapultierte.
+00:00:40,334 --> 00:00:42,755
+Anglo‑Russischen Invasion, wobei über
+
+18
+00:00:42,829 --> 00:00:45,053
+1.200 Batavieren in Gefangenschaft
+
+19
+00:00:45,122 --> 00:00:45,711
+gerieten.

@@ -250,5 +250,17 @@
     "run_id": "47868338034",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-07-20": {
+    "slot": "2026-12-07-20",
+    "published_utc": "2026-12-07T20:54:56Z",
+    "slot_start_utc": "2026-12-07T20:00:00Z",
+    "slot_end_utc": "2026-12-08T00:00:00Z",
+    "video_id": "bNFmDk-K8p0",
+    "facebook_reel_id": "2663375507417667",
+    "title": "Why a Dutch Fleet Surrendered Without a Shot in 1799",
+    "run_id": "47913153236",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
