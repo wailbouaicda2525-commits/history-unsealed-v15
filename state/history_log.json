@@ -1104,5 +1104,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:vlieter_incident",
+    "date": "2026-12-07",
+    "title": "Why a Dutch Fleet Surrendered Without a Shot in 1799",
+    "video_id": "bNFmDk-K8p0",
+    "facebook_reel_id": "2663375507417667",
+    "voice": "en-US-MichelleNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
