@@ -1,8 +1,8 @@
 {
-  "title": "THE CLICHY",
-  "kicker": "1814 \u2192 1820",
+  "title": "THE",
+  "kicker": "1757",
   "subject": "/tmp/v20_daily_work/poster_ai_subject.png",
-  "seed": 1814192,
+  "seed": 1757224,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {

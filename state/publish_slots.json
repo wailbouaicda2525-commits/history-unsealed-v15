@@ -214,5 +214,17 @@
     "run_id": "47698581840",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-07-00": {
+    "slot": "2026-12-07-00",
+    "published_utc": "2026-12-07T01:03:00Z",
+    "slot_start_utc": "2026-12-07T00:00:00Z",
+    "slot_end_utc": "2026-12-07T04:00:00Z",
+    "video_id": "nSwl3wYWx1g",
+    "facebook_reel_id": "2338783166972684",
+    "title": "How One Betrayal Won India for the British",
+    "run_id": "47723405960",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
