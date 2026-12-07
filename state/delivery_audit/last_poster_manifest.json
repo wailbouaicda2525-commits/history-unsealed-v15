@@ -1,8 +1,8 @@
 {
-  "title": "THE SPANISH",
-  "kicker": "1797",
-  "subject": "/tmp/v20_daily_work/images/arch_01.jpg",
-  "seed": 1797224,
+  "title": "THE",
+  "kicker": "OCT 1795",
+  "subject": "/tmp/v20_daily_work/poster_ai_subject.png",
+  "seed": 1944224,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {

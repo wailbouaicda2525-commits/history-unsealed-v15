@@ -1,71 +1,75 @@
 1
-00:00:00,549 --> 00:00:02,697
-À trois secondes du désastre, un seul
+00:00:00,549 --> 00:00:03,391
+Trois secondes avant la guerre civile, un
 
 2
-00:00:02,764 --> 00:00:05,203
-vaisseau de ligne espagnol affronte quatre
+00:00:03,479 --> 00:00:06,184
+coup de canon retentit dans les rues de
 
 3
-00:00:05,278 --> 00:00:07,485
-navires de guerre britanniques dans le
+00:00:06,267 --> 00:00:08,833
+Paris. Le 13 vendémiaire an 4, 30 000
 
 4
-00:00:07,553 --> 00:00:09,993
-golfe de Cadix. Le 25 janvier 1797, le San
+00:00:08,912 --> 00:00:11,131
+soldats révolutionnaires sous le
 
 5
-00:00:10,068 --> 00:00:12,275
-Francisco de Asís, 74 canons, commandé
+00:00:11,199 --> 00:00:13,418
+commandement du général Napoléon
 
 6
-00:00:12,343 --> 00:00:14,376
-par le capitaine Alonso de Torres y
+00:00:13,487 --> 00:00:16,191
+affrontèrent 20 000 insurgés royalistes
 
 7
-00:00:14,439 --> 00:00:16,762
-Guerra, est poursuivi par trois frégates
+00:00:16,275 --> 00:00:18,632
+armés de mousquets et d’une fureur
 
 8
-00:00:16,833 --> 00:00:18,924
-de cinquième rang et une corvette de
+00:00:18,705 --> 00:00:21,548
+désespérée. Les royalistes percutèrent le
 
 9
-00:00:18,989 --> 00:00:21,079
-sixième rang sous le commandement de
+00:00:21,636 --> 00:00:24,271
+Tuileries, mais Napoléon ordonna à une
 
 10
-00:00:21,144 --> 00:00:23,177
-l'earl George Stewart. Les frégates
+00:00:24,352 --> 00:00:27,195
+batterie d’artillerie de terrain de tirer
 
 11
-00:00:23,240 --> 00:00:25,040
-déversent un barrage furieux et
+00:00:27,283 --> 00:00:29,918
+une seule obus, minuté, dans la foule.
 
 12
-00:00:25,096 --> 00:00:27,419
-intermittent pendant des heures, mais la
+00:00:29,999 --> 00:00:32,912
+L’explosion brisa la charge, tuant plus de
 
 13
-00:00:27,490 --> 00:00:29,813
-coque espagnole tient bon. Au coucher du
+00:00:33,002 --> 00:00:35,637
+2 000 hommes et forçant les rebelles à
 
 14
-00:00:29,885 --> 00:00:31,918
-soleil, les vaisseaux britanniques,
+00:00:35,718 --> 00:00:38,006
+battre en retraite. Le Directoire
 
 15
-00:00:31,981 --> 00:00:34,304
-criblés de tirs, battent en retraite. Le
+00:00:38,077 --> 00:00:40,781
+survécut, et le jeune général gagna une
 
 16
-00:00:34,376 --> 00:00:36,524
-San Francisco de Asís rentre à Cadix,
+00:00:40,865 --> 00:00:43,292
+réputation qui le propulsa sous les
 
 17
-00:00:36,591 --> 00:00:38,798
-légèrement endommagé, et son capitaine
+00:00:43,367 --> 00:00:45,932
+projecteurs nationaux. En moins d’une
 
 18
-00:00:38,866 --> 00:00:40,144
-obtient une promotion.
+00:00:46,012 --> 00:00:48,854
+heure, un seul tir remodela l’histoire de
+
+19
+00:00:48,942 --> 00:00:49,428
+France.

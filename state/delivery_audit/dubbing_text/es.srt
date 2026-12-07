@@ -1,67 +1,83 @@
 1
-00:00:00,549 --> 00:00:02,888
-A tres segundos del desastre, un solo
+00:00:00,549 --> 00:00:03,096
+Tres segundos antes de la guerra civil, un
 
 2
-00:00:02,961 --> 00:00:05,490
-navío de línea español enfrentó a cuatro
+00:00:03,175 --> 00:00:05,540
+cañón resonó en las calles de París. El
 
 3
-00:00:05,568 --> 00:00:08,224
-buques británicos en el golfo de Cádiz. El
+00:00:05,613 --> 00:00:07,736
+13 de Vendémiaire del Año 4, 30 000
 
 4
-00:00:08,306 --> 00:00:10,835
-25 de enero de 1797, el San Francisco de
+00:00:07,801 --> 00:00:10,349
+soldados revolucionarios bajo el mando del
 
 5
-00:00:10,913 --> 00:00:13,443
-Asís de 74 cañones, al mando del capitán
+00:00:10,427 --> 00:00:12,853
+General Napoleón se enfrentaron a 20 000
 
 6
-00:00:13,521 --> 00:00:16,114
-Alonso de Torres y Guerra, fue perseguido
+00:00:12,928 --> 00:00:14,930
+insurgentes realistas armados con
 
 7
-00:00:16,194 --> 00:00:18,597
-por tres fragatas de quinta tasa y una
+00:00:14,992 --> 00:00:17,054
+mosquetes y furia desesperada. Los
 
 8
-00:00:18,671 --> 00:00:21,137
-corbeta de sexta tasa bajo el mando del
+00:00:17,118 --> 00:00:19,665
+realistas avanzaron por el Tuileries, pero
 
 9
-00:00:21,213 --> 00:00:23,363
-conde George Stewart. Las fragatas
+00:00:19,744 --> 00:00:21,684
+Napoleón ordenó a una batería de
 
 10
-00:00:23,430 --> 00:00:26,085
-lanzaron un furioso bombardeo intermitente
+00:00:21,744 --> 00:00:24,110
+artillería de campaña que disparara una
 
 11
-00:00:26,168 --> 00:00:28,444
-durante horas, pero el casco español
+00:00:24,183 --> 00:00:26,730
+sola bala cronometrada contra la multitud.
 
 12
-00:00:28,514 --> 00:00:30,664
-resistió. Al atardecer, los buques
+00:00:26,809 --> 00:00:29,235
+La explosión rompió la carga, mató a más
 
 13
-00:00:30,731 --> 00:00:32,881
-británicos, llenos de impactos, se
+00:00:29,310 --> 00:00:31,796
+de 2 000 personas y obligó a los rebeldes
 
 14
-00:00:32,947 --> 00:00:35,160
-retiraron. El San Francisco de Asís
+00:00:31,873 --> 00:00:34,421
+a retirarse. La Dirigencia sobrevivió y el
 
 15
-00:00:35,229 --> 00:00:37,379
-regresó cojeando a Cádiz con daños
+00:00:34,499 --> 00:00:36,925
+joven general ganó una reputación que lo
 
 16
-00:00:37,445 --> 00:00:39,469
-menores, y su capitán obtuvo una
+00:00:37,000 --> 00:00:39,487
+lanzó a la fama nacional. En menos de una
 
 17
-00:00:39,531 --> 00:00:40,163
-promoción.
+00:00:39,564 --> 00:00:42,111
+hora, un solo disparo remodeló la historia
+
+18
+00:00:42,190 --> 00:00:44,313
+de Francia. Nuestro libro ilustrado
+
+19
+00:00:44,378 --> 00:00:46,440
+oficial, History Unsealed, ya está
+
+20
+00:00:46,504 --> 00:00:48,627
+disponible en Amazon — enlace en la
+
+21
+00:00:48,692 --> 00:00:49,420
+descripción.

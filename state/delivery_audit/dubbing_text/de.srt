@@ -1,71 +1,67 @@
 1
-00:00:00,549 --> 00:00:03,000
-Drei Sekunden vom Desaster entfernt stand
+00:00:00,549 --> 00:00:03,489
+Drei Sekunden vom Bürgerkrieg entfernt
 
 2
-00:00:03,076 --> 00:00:05,587
-ein einzelnes spanisches Linienschiff vier
+00:00:03,580 --> 00:00:06,287
+ertönte ein Kanonenschlag durch die
 
 3
-00:00:05,665 --> 00:00:07,877
-britischen Kriegsschiffen im Golf von
+00:00:06,371 --> 00:00:09,311
+Straßen von Paris. Am 13. Vendémiaire,
 
 4
-00:00:07,945 --> 00:00:10,397
-Cádiz gegenüber. Am 25. Januar 1797 jagte
+00:00:09,402 --> 00:00:12,652
+Jahr 4, standen 30.000 Revolutionssoldaten
 
 5
-00:00:10,473 --> 00:00:12,804
-die 74‑Kanonen schwere San Francisco de
+00:00:12,752 --> 00:00:15,924
+unter General Napoleon 20.000 königlichen
 
 6
-00:00:12,877 --> 00:00:15,208
-Asís, kommandiert von Kapitän Alonso de
+00:00:16,022 --> 00:00:19,040
+Aufständischen gegenüber, bewaffnet mit
 
 7
-00:00:15,280 --> 00:00:16,536
-Torres y Guerra, drei
+00:00:19,133 --> 00:00:21,918
+Musketen und verzweifeltem Zorn. Die
 
 8
-00:00:16,575 --> 00:00:18,369
-fünfte‑Rang‑Fregatten und eine
+00:00:22,005 --> 00:00:25,022
+Royalisten stürmten die Tuileries, doch
 
 9
-00:00:18,424 --> 00:00:20,756
-sechste‑Rang‑Korvette unter Earl George
+00:00:25,115 --> 00:00:26,740
+Napoleon befahl einer
 
 10
-00:00:20,828 --> 00:00:22,801
-Stewart. Die Fregatten eröffneten
+00:00:26,790 --> 00:00:29,653
+Feldartillerie-Batterie, eine einzeln
 
 11
-00:00:22,862 --> 00:00:24,357
-stundenlang ein heftiges,
+00:00:29,741 --> 00:00:32,991
+getimte Ladung in die Menge zu feuern. Die
 
 12
-00:00:24,403 --> 00:00:26,675
-intermittierendes Sperrfeuer, doch der
+00:00:33,091 --> 00:00:35,954
+Explosion zerschlug den Sturm, tötete
 
 13
-00:00:26,746 --> 00:00:29,257
-spanische Rumpf hielt. Bei Sonnenuntergang
+00:00:36,043 --> 00:00:39,292
+über 2.000 Menschen und zwang die Rebellen
 
 14
-00:00:29,334 --> 00:00:31,308
-zogen die britischen Schiffe, von
+00:00:39,393 --> 00:00:42,333
+zum Rückzug. Das Direktorium überlebte
 
 15
-00:00:31,369 --> 00:00:33,760
-Geschossen durchlöchert, zurück. Die San
+00:00:42,424 --> 00:00:45,596
+und der junge General erlangte einen Ruf,
 
 16
-00:00:33,834 --> 00:00:36,046
-Francisco de Asís kehrte mit leichten
+00:00:45,694 --> 00:00:48,247
+der ihn ins nationale Rampenlicht
 
 17
-00:00:36,115 --> 00:00:38,566
-Schäden nach Cádiz zurück und ihr Kapitän
-
-18
-00:00:38,642 --> 00:00:40,137
-erhielt eine Beförderung.
+00:00:48,326 --> 00:00:49,409
+katapultierte.

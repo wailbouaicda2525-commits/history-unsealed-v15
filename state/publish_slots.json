@@ -238,5 +238,17 @@
     "run_id": "47821653213",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-07-16": {
+    "slot": "2026-12-07-16",
+    "published_utc": "2026-12-07T16:56:46Z",
+    "slot_start_utc": "2026-12-07T16:00:00Z",
+    "slot_end_utc": "2026-12-07T20:00:00Z",
+    "video_id": "eQOaw6zzdcI",
+    "facebook_reel_id": "1203745568989711",
+    "title": "How One Cannon Shot Launched Napoleon’s Rise",
+    "run_id": "47868338034",
+    "trigger": "api_cron",
+    "forced": false
   }
 }

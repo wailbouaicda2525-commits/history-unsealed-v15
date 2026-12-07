@@ -1,67 +1,71 @@
 1
-00:00:00,549 --> 00:00:02,860
-Três segundos do desastre, um navio de
+00:00:00,549 --> 00:00:03,326
+Três segundos antes da guerra civil, um
 
 2
-00:00:02,932 --> 00:00:05,426
-linha espanhol solitário enfrentou quatro
+00:00:03,412 --> 00:00:06,118
+estrondo de canhão ecoou pelas ruas de
 
 3
-00:00:05,503 --> 00:00:07,875
-navios de guerra britânicos no Golfo de
+00:00:06,201 --> 00:00:08,979
+Paris. Em 13 Vendémiaire, Ano 4, 30 mil
 
 4
-00:00:07,949 --> 00:00:10,260
-Cádiz. Em 25 de janeiro de 1797, o San
+00:00:09,065 --> 00:00:11,984
+soldados revolucionários sob o comando do
 
 5
-00:00:10,332 --> 00:00:12,704
-Francisco de Asís, de 74 canhões, sob o
+00:00:12,075 --> 00:00:14,567
+General Napoleão enfrentaram 20 mil
 
 6
-00:00:12,778 --> 00:00:15,028
-comando do capitão Alonso de Torres y
+00:00:14,644 --> 00:00:16,994
+insurgentes realistas armados com
 
 7
-00:00:15,098 --> 00:00:17,531
-Guerra, foi perseguido por três fragatas
+00:00:17,067 --> 00:00:19,417
+mosquetes e fúria desesperada. Os
 
 8
-00:00:17,606 --> 00:00:19,614
-de quinta‑classe e uma corveta de
+00:00:19,490 --> 00:00:22,338
+realistas avançaram pelos Tuileries, mas
 
 9
-00:00:19,676 --> 00:00:22,109
-sexta‑classe comandada pelo conde George
+00:00:22,426 --> 00:00:24,919
+Napoleão ordenou que uma bateria de
 
 10
-00:00:22,184 --> 00:00:24,253
-Stewart. As fragatas dispararam um
+00:00:24,996 --> 00:00:27,987
+artilharia de campanha disparasse um único
 
 11
-00:00:24,317 --> 00:00:26,872
-barrento furioso e intermitente por horas,
+00:00:28,079 --> 00:00:30,643
+projétil cronometrado na multidão. A
 
 12
-00:00:26,951 --> 00:00:29,445
-mas o casco espanhol manteve-se firme. Ao
+00:00:30,722 --> 00:00:33,713
+explosão rompeu a carga, matando mais de 2
 
 13
-00:00:29,522 --> 00:00:31,833
-pôr‑do‑sol, as embarcações britânicas,
+00:00:33,805 --> 00:00:36,440
+mil pessoas e forçando a retirada dos
 
 14
-00:00:31,905 --> 00:00:34,277
-fustigadas pelos tiros, recuaram. O San
+00:00:36,522 --> 00:00:39,157
+rebeldes. O Diretório sobreviveu, e o
 
 15
-00:00:34,351 --> 00:00:36,662
-Francisco de Asís voltou cambaleante a
+00:00:39,238 --> 00:00:41,802
+jovem general ganhou reputação que o
 
 16
-00:00:36,734 --> 00:00:39,045
-Cádiz com danos menores, e seu capitão
+00:00:41,881 --> 00:00:44,801
+catapultou ao centro da atenção nacional.
 
 17
-00:00:39,117 --> 00:00:40,151
-recebeu promoção.
+00:00:44,891 --> 00:00:47,811
+Em menos de uma hora, um único tiro mudou
+
+18
+00:00:47,901 --> 00:00:49,396
+a história da França.
