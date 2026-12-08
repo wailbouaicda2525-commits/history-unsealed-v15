@@ -1,8 +1,8 @@
 {
-  "title": "CANNON BLAST",
-  "kicker": "JULY 1864",
-  "subject": "/tmp/v20_daily_work/poster_ai_subject.png",
-  "seed": 1864256,
+  "title": "THE HO BO",
+  "kicker": "JAN 1966",
+  "subject": "/tmp/v20_daily_work/images/arch_02.jpg",
+  "seed": 1944256,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {

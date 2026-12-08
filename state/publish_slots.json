@@ -274,5 +274,17 @@
     "run_id": "48061213898",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-08-16": {
+    "slot": "2026-12-08-16",
+    "published_utc": "2026-12-08T16:51:18Z",
+    "slot_start_utc": "2026-12-08T16:00:00Z",
+    "slot_end_utc": "2026-12-08T20:00:00Z",
+    "video_id": "i7c_lz-7C4E",
+    "facebook_reel_id": "1420002350210280",
+    "title": "The Hidden Tunnels That Nearly Halted the War",
+    "run_id": "48107818024",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
