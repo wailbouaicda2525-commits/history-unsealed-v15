@@ -1194,5 +1194,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:operation_crimp",
+    "date": "2026-12-08",
+    "title": "The Hidden Tunnels That Nearly Halted the War",
+    "video_id": "i7c_lz-7C4E",
+    "facebook_reel_id": "1420002350210280",
+    "voice": "en-US-MichelleNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
