@@ -1239,5 +1239,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_vienna",
+    "date": "2026-12-08",
+    "title": "How One Polish King Stopped the Ottoman Siege of Vienna",
+    "video_id": "DvJm53zhrVs",
+    "facebook_reel_id": "30514762038112239",
+    "voice": "en-NZ-MollyNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
