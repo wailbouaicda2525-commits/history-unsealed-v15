@@ -1,8 +1,8 @@
 {
-  "title": "THE HO BO",
-  "kicker": "JAN 1966",
-  "subject": "/tmp/v20_daily_work/images/arch_02.jpg",
-  "seed": 1944256,
+  "title": "THE SIEGE",
+  "kicker": "SEPT 1683",
+  "subject": "/tmp/v20_daily_work/images/arch_03.jpg",
+  "seed": 1683256,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {

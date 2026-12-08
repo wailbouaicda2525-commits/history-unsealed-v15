@@ -286,5 +286,17 @@
     "run_id": "48107818024",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-08-20": {
+    "slot": "2026-12-08-20",
+    "published_utc": "2026-12-08T20:55:30Z",
+    "slot_start_utc": "2026-12-08T20:00:00Z",
+    "slot_end_utc": "2026-12-09T00:00:00Z",
+    "video_id": "DvJm53zhrVs",
+    "facebook_reel_id": "30514762038112239",
+    "title": "How One Polish King Stopped the Ottoman Siege of Vienna",
+    "run_id": "48155504039",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
