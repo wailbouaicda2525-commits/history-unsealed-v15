@@ -1,75 +1,67 @@
 1
-00:00:00,549 --> 00:00:03,100
-Ein einziger Flaggenhintergang beendete
+00:00:00,550 --> 00:00:03,478
+Ein einzelner Kanonenschlag ertönte nur
 
 2
-00:00:03,178 --> 00:00:05,795
-den Kampf der Flotte. Am 30. August 1799
+00:00:03,568 --> 00:00:06,721
+vier Meilen vom Weißen Haus, und Präsident
 
 3
-00:00:05,876 --> 00:00:08,034
-stand die Batavische Marine unter
+00:00:06,819 --> 00:00:09,896
+Abraham Lincoln trat auf das Wehrwerk von
 
 4
-00:00:08,101 --> 00:00:10,652
-Schout-bij-nacht Samuel Story der Royal
+00:00:09,991 --> 00:00:12,319
+Fort Stevens, um das Gefecht zu
 
 5
-00:00:10,731 --> 00:00:13,151
-Navy im Watt von De Vlieter, zwischen
+00:00:12,391 --> 00:00:15,093
+beobachten. Am 11. und 12. Juli 1864
 
 6
-00:00:13,226 --> 00:00:15,777
-Texel und dem Festland gegenüber. Story
+00:00:15,177 --> 00:00:18,254
+führte der konföderierte Oberbefehlshaber
 
 7
-00:00:15,856 --> 00:00:18,407
-kommandierte 13 Schiffe, 3.000 Mann und
+00:00:18,349 --> 00:00:21,052
+General Jubal Early 15 000 Mann nach
 
 8
-00:00:18,486 --> 00:00:21,102
-etwa ein Dutzend Kanonen pro Schiff. Die
+00:00:21,135 --> 00:00:24,288
+Washington, D.C., im Zuge der Talfeldzüge.
 
 9
-00:00:21,183 --> 00:00:23,669
-Briten unter Admiral Mitchell brachten
+00:00:24,386 --> 00:00:27,238
+Die Unionsstreitkräfte unter Maj.-Gen.
 
 10
-00:00:23,746 --> 00:00:25,185
-fünf Schiffe und 2.000
+00:00:27,327 --> 00:00:29,504
+Alexander McDowell McCook und
 
 11
-00:00:25,229 --> 00:00:27,846
-Marineinfanteristen. Bei steigender Flut
+00:00:29,571 --> 00:00:32,423
+Verstärkungen von Maj.-Gen. Horatio G.
 
 12
-00:00:27,927 --> 00:00:30,281
-steckte die niederländische Linie im
+00:00:32,512 --> 00:00:35,364
+Wright hielten Fort Stevens mit 10 000
 
 13
-00:00:30,354 --> 00:00:32,251
-Schlamm, und Story befahl die
+00:00:35,452 --> 00:00:38,455
+Soldaten, Artillerie und Erdwällen. Nach
 
 14
-00:00:32,310 --> 00:00:35,057
-Kapitulation, ohne einen Schuss zu feuern.
+00:00:38,548 --> 00:00:41,401
+zweitägigen Gefechten und misslungenen
 
 15
-00:00:35,142 --> 00:00:37,628
-Die Briten nahmen alle Schiffe an sich
+00:00:41,489 --> 00:00:44,266
+Angriffen zog Early zurück, die Stadt
 
 16
-00:00:37,705 --> 00:00:40,256
-und beendeten damit die Marinephase der
+00:00:44,352 --> 00:00:46,829
+blieb unversehrt, doch die Nation
 
 17
-00:00:40,334 --> 00:00:42,755
-Anglo‑Russischen Invasion, wobei über
-
-18
-00:00:42,829 --> 00:00:45,053
-1.200 Batavieren in Gefangenschaft
-
-19
-00:00:45,122 --> 00:00:45,711
-gerieten.
+00:00:46,906 --> 00:00:47,732
+erzitterte.

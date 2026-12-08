@@ -262,5 +262,17 @@
     "run_id": "47913153236",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-08-12": {
+    "slot": "2026-12-08-12",
+    "published_utc": "2026-12-08T12:57:36Z",
+    "slot_start_utc": "2026-12-08T12:00:00Z",
+    "slot_end_utc": "2026-12-08T16:00:00Z",
+    "video_id": "mVScL_eDkYg",
+    "facebook_reel_id": "1201774978854784",
+    "title": "A Cannon Blast 4 Miles From the White House Shook Lincoln",
+    "run_id": "48061213898",
+    "trigger": "api_cron",
+    "forced": false
   }
 }

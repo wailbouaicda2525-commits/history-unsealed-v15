@@ -1,8 +1,8 @@
 {
-  "title": "ONE FLAG",
-  "kicker": "AUG 1799",
+  "title": "CANNON BLAST",
+  "kicker": "JULY 1864",
   "subject": "/tmp/v20_daily_work/poster_ai_subject.png",
-  "seed": 1799224,
+  "seed": 1864256,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
