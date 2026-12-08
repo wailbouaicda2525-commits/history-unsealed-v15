@@ -1149,5 +1149,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_fort_stevens",
+    "date": "2026-12-08",
+    "title": "A Cannon Blast 4 Miles From the White House Shook Lincoln",
+    "video_id": "mVScL_eDkYg",
+    "facebook_reel_id": "1201774978854784",
+    "voice": "en-IE-EmilyNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
