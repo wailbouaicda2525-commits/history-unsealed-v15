@@ -1284,5 +1284,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:siege_of_stralsund_1628_",
+    "date": "2026-12-09",
+    "title": "How a Tiny Scottish Garrison Stopped Wallenstein\u2019s Army",
+    "video_id": "Tw6fdq3Khk0",
+    "facebook_reel_id": "1058336957280459",
+    "voice": "en-CA-LiamNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
