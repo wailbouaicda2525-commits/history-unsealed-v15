@@ -298,5 +298,17 @@
     "run_id": "48155504039",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-09-12": {
+    "slot": "2026-12-09-12",
+    "published_utc": "2026-12-09T12:56:45Z",
+    "slot_start_utc": "2026-12-09T12:00:00Z",
+    "slot_end_utc": "2026-12-09T16:00:00Z",
+    "video_id": "Tw6fdq3Khk0",
+    "facebook_reel_id": "1058336957280459",
+    "title": "How a Tiny Scottish Garrison Stopped Wallenstein’s Army",
+    "run_id": "48303161407",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
