@@ -1,8 +1,8 @@
 {
-  "title": "ONE BOMB",
-  "kicker": "JUNE 1942",
+  "title": "NORWAY 1943",
+  "kicker": "OCT 1943",
   "subject": "/tmp/v20_daily_work/images/arch_04.jpg",
-  "seed": 1942320,
+  "seed": 1943320,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
