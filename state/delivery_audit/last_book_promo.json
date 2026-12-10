@@ -1,16 +1,16 @@
 {
   "file": "/tmp/v20_daily_work/book_promo_card.mp4",
-  "seconds": 10.0,
-  "frames": 300,
-  "size_mb": 10.61,
+  "seconds": 8.5,
+  "frames": 255,
+  "size_mb": 9.39,
   "real_amazon_cover": true,
   "cover": "/home/runner/work/history-unsealed-v15/history-unsealed-v15/assets/book_amazon_B0GYB2WDDW.jpg",
-  "voiceover_seconds": 8.33,
+  "voiceover_seconds": 6.79,
   "book_url": "https://www.amazon.com/dp/B0GYB2WDDW",
   "platform": "youtube_shorts",
   "youtube_master": "/tmp/v20_daily_work/short_youtube_with_book_promo.mp4",
-  "story_seconds": 44.37,
-  "total_seconds": 54.37,
+  "story_seconds": 46.73,
+  "total_seconds": 55.23,
   "ceiling_seconds": 180.0,
   "facebook_has_promo": false
 }

@@ -322,5 +322,17 @@
     "run_id": "48441075640",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-10-12": {
+    "slot": "2026-12-10-12",
+    "published_utc": "2026-12-10T12:57:43Z",
+    "slot_start_utc": "2026-12-10T12:00:00Z",
+    "slot_end_utc": "2026-12-10T16:00:00Z",
+    "video_id": "o-OUKV3CTZc",
+    "facebook_reel_id": "1152500334431051",
+    "title": "How One Dive Bomber Turned the Tide at Midway",
+    "run_id": "48547172928",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
