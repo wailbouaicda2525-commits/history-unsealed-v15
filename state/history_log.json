@@ -1464,5 +1464,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_milne_bay",
+    "date": "2026-12-10",
+    "title": "How a Tiny Australian Garrison Turned the Tide at Milne Bay",
+    "video_id": "384JDe2WiA4",
+    "facebook_reel_id": "1856030522298223",
+    "voice": "en-AU-NatashaNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
