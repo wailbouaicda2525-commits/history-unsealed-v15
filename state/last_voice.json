@@ -1,5 +1,5 @@
 {
-  "voice": "en-US-SteffanNeural",
-  "event_id": "ww:battle_of_midway",
+  "voice": "en-US-JennyNeural",
+  "event_id": "ww:operation_leader",
   "pool_size": 20
 }

@@ -1419,5 +1419,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:operation_leader",
+    "date": "2026-12-10",
+    "title": "How a Single Raid Crippled Germany\u2019s Arctic Shipping",
+    "video_id": "sTSWwS8ep3Q",
+    "facebook_reel_id": "1103704519378420",
+    "voice": "en-US-JennyNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
