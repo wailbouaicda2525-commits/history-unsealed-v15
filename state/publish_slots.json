@@ -310,5 +310,17 @@
     "run_id": "48303161407",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-10-00": {
+    "slot": "2026-12-10-00",
+    "published_utc": "2026-12-10T00:53:59Z",
+    "slot_start_utc": "2026-12-10T00:00:00Z",
+    "slot_end_utc": "2026-12-10T04:00:00Z",
+    "video_id": "_X4wMtKe5EU",
+    "facebook_reel_id": null,
+    "title": "How One Captain Captured 50 Ships in 1702",
+    "run_id": "48441075640",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
