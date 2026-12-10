@@ -346,5 +346,17 @@
     "run_id": "48594649805",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-10-20": {
+    "slot": "2026-12-10-20",
+    "published_utc": "2026-12-10T20:56:12Z",
+    "slot_start_utc": "2026-12-10T20:00:00Z",
+    "slot_end_utc": "2026-12-11T00:00:00Z",
+    "video_id": "384JDe2WiA4",
+    "facebook_reel_id": "1856030522298223",
+    "title": "How a Tiny Australian Garrison Turned the Tide at Milne Bay",
+    "run_id": "48641713777",
+    "trigger": "api_cron",
+    "forced": false
   }
 }

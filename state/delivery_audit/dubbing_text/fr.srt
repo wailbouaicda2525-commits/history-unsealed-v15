@@ -1,67 +1,75 @@
 1
-00:00:00,549 --> 00:00:02,897
-Le 4 octobre 1943, le porte-avions USS
+00:00:00,549 --> 00:00:03,345
+Trois jours après le débarquement, un seul
 
 2
-00:00:02,969 --> 00:00:05,379
-Ranger a lancé 85 avions depuis le Home
+00:00:03,432 --> 00:00:05,962
+bataillon australien a arrêté l’assaut
 
 3
-00:00:05,454 --> 00:00:07,493
-Fleet britannique. Après deux ans
+00:00:06,040 --> 00:00:08,770
+d’infanterie navale japonaise. Le 25 août
 
 4
-00:00:07,556 --> 00:00:09,966
-d’inactivité, ils ont surpris un convoi
+00:00:08,855 --> 00:00:11,651
+1942, deux chars et une force de la Kaigun
 
 5
-00:00:10,041 --> 00:00:12,142
-près de Bodø, coulant cinq navires
+00:00:11,738 --> 00:00:14,268
+Tokubetsu Rikusentai ont pris d’assaut
 
 6
-00:00:12,207 --> 00:00:14,617
-allemands et norvégiens et immobilisant
+00:00:14,347 --> 00:00:17,143
+les aérodromes de Milne Bay, s’attendant à
 
 7
-00:00:14,691 --> 00:00:16,978
-sept autres. Deux chasseurs allemands
+00:00:17,230 --> 00:00:19,494
+seulement quelques compagnies. Les
 
 8
-00:00:17,049 --> 00:00:19,520
-cherchant en mer ont été abattus, tandis
+00:00:19,564 --> 00:00:21,961
+avertissements décodés par Ultra ont
 
 9
-00:00:19,597 --> 00:00:22,069
-que les Alliés ont perdu trois avions en
+00:00:22,035 --> 00:00:24,832
+permis aux Alliés de renforcer la garnison
 
 10
-00:00:22,145 --> 00:00:24,617
-combat et un lors de l’atterrissage. Des
+00:00:24,918 --> 00:00:27,049
+de 1 500 hommes avec des troupes
 
 11
-00:00:24,693 --> 00:00:27,103
-agents norvégiens et des messages radio
+00:00:27,115 --> 00:00:29,778
+vétéranes de l’AIF. Des combats acharnés
 
 12
-00:00:27,178 --> 00:00:29,712
-décodés ont guidé le raid, visant la voie
+00:00:29,861 --> 00:00:32,391
+dans la jungle ont poussé les Japonais
 
 13
-00:00:29,790 --> 00:00:32,324
-d’approvisionnement en minerai de fer. En
+00:00:32,469 --> 00:00:35,133
+vers l’intérieur, mais le soutien aérien
 
 14
-00:00:32,402 --> 00:00:34,750
-quelques heures, le système de convois
+00:00:35,215 --> 00:00:37,279
+allié a décimé leurs navires de
 
 15
-00:00:34,823 --> 00:00:36,800
-arctiques a vacillé, coupant les
+00:00:37,343 --> 00:00:39,541
+ravitaillement et leurs barges de
 
 16
-00:00:36,861 --> 00:00:39,271
-livraisons vitales et forçant la marine
+00:00:39,608 --> 00:00:42,339
+débarquement. En infériorité numérique, à
 
 17
-00:00:39,346 --> 00:00:41,818
-allemande à rediriger sa flotte du Nord.
+00:00:42,423 --> 00:00:44,953
+court de munitions et avec plus de 600
+
+18
+00:00:45,032 --> 00:00:47,762
+pertes, les Japonais se sont retirés le 7
+
+19
+00:00:47,846 --> 00:00:48,512
+septembre.
