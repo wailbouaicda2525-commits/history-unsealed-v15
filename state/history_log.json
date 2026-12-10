@@ -1329,5 +1329,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:newfoundland_expedition_1702_",
+    "date": "2026-12-10",
+    "title": "How One Captain Captured 50 Ships in 1702",
+    "video_id": "_X4wMtKe5EU",
+    "facebook_reel_id": null,
+    "voice": "en-IE-EmilyNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
