@@ -370,5 +370,17 @@
     "run_id": "48682917760",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-11-16": {
+    "slot": "2026-12-11-16",
+    "published_utc": "2026-12-11T16:55:09Z",
+    "slot_start_utc": "2026-12-11T16:00:00Z",
+    "slot_end_utc": "2026-12-11T20:00:00Z",
+    "video_id": "6oG7WmIerEQ",
+    "facebook_reel_id": "2625671904572436",
+    "title": "How 30,000 Soldiers Escaped Le Havre in Four Days",
+    "run_id": "48826675787",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
