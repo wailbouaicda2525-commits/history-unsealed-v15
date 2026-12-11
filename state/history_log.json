@@ -1554,5 +1554,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:operation_cycle",
+    "date": "2026-12-11",
+    "title": "How 30,000 Soldiers Escaped Le Havre in Four Days",
+    "video_id": "6oG7WmIerEQ",
+    "facebook_reel_id": "2625671904572436",
+    "voice": "en-CA-ClaraNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
