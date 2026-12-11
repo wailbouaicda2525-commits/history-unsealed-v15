@@ -1509,5 +1509,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:relief_of_goes",
+    "date": "2026-12-11",
+    "title": "3000 Soldiers Walked Through Water to Save a Siege",
+    "video_id": "9fJvLRNFtOI",
+    "facebook_reel_id": "2693345494471483",
+    "voice": "en-US-GuyNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
