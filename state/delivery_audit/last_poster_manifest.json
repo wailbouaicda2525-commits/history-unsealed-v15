@@ -1,8 +1,8 @@
 {
-  "title": "LE HAVRE",
-  "kicker": "JUNE 1940",
-  "subject": "/tmp/v20_daily_work/images/arch_02.jpg",
-  "seed": 1940352,
+  "title": "540 SOLDIERS",
+  "kicker": "JULY 1950",
+  "subject": "/tmp/v20_daily_work/poster_ai_subject.png",
+  "seed": 1950352,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {

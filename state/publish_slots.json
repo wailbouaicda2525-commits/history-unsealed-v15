@@ -382,5 +382,17 @@
     "run_id": "48826675787",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-11-20": {
+    "slot": "2026-12-11-20",
+    "published_utc": "2026-12-11T20:53:44Z",
+    "slot_start_utc": "2026-12-11T20:00:00Z",
+    "slot_end_utc": "2026-12-12T00:00:00Z",
+    "video_id": "7_QCkV3jdI8",
+    "facebook_reel_id": "1152108867463009",
+    "title": "540 Soldiers vs 5,000 Tanks: The First Korean War Clash",
+    "run_id": "48870405426",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
