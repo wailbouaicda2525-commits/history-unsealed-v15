@@ -358,5 +358,17 @@
     "run_id": "48641713777",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-11-00": {
+    "slot": "2026-12-11-00",
+    "published_utc": "2026-12-11T00:52:00Z",
+    "slot_start_utc": "2026-12-11T00:00:00Z",
+    "slot_end_utc": "2026-12-11T04:00:00Z",
+    "video_id": "9fJvLRNFtOI",
+    "facebook_reel_id": "2693345494471483",
+    "title": "3000 Soldiers Walked Through Water to Save a Siege",
+    "run_id": "48682917760",
+    "trigger": "api_cron",
+    "forced": false
   }
 }

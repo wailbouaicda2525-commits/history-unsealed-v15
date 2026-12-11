@@ -1,8 +1,8 @@
 {
-  "title": "THE JAPANESE",
-  "kicker": "AUG 1942",
-  "subject": "/tmp/v20_daily_work/images/arch_04.jpg",
-  "seed": 1942320,
+  "title": "3000 SOLDIERS",
+  "kicker": "AUG 1572",
+  "subject": "/tmp/v20_daily_work/images/arch_02.jpg",
+  "seed": 1572352,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
