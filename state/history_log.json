@@ -1689,5 +1689,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_tabqa",
+    "date": "2026-12-12",
+    "title": "How One Assault Saved the Tabqa Dam from ISIS",
+    "video_id": "yVfVyV8lkR8",
+    "facebook_reel_id": "1470570158497164",
+    "voice": "en-US-RogerNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
