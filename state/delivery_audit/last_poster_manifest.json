@@ -1,8 +1,8 @@
 {
-  "title": "168 SPANIARDS",
-  "kicker": "NOV 1532",
-  "subject": "/tmp/v20_daily_work/poster_ai_subject.png",
-  "seed": 1532384,
+  "title": "THE DAM",
+  "kicker": "MARCH\u2011MAY 2017",
+  "subject": "/tmp/v20_daily_work/images/arch_03.jpg",
+  "seed": 2016384,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
