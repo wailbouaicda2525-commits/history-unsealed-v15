@@ -430,5 +430,17 @@
     "run_id": "48998467756",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-12-20": {
+    "slot": "2026-12-12-20",
+    "published_utc": "2026-12-12T20:53:45Z",
+    "slot_start_utc": "2026-12-12T20:00:00Z",
+    "slot_end_utc": "2026-12-13T00:00:00Z",
+    "video_id": "P14h0T7bYVI",
+    "facebook_reel_id": "1162682200081678",
+    "title": "How Alexander Turned a Tiny Gap Into Persia's End",
+    "run_id": "49023161647",
+    "trigger": "api_cron",
+    "forced": false
   }
 }

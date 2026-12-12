@@ -1,8 +1,8 @@
 {
-  "title": "COAL CREEK WAR",
-  "kicker": "1891 \u2192 1892",
-  "subject": "/tmp/v20_daily_work/images/arch_02.jpg",
-  "seed": 1891384,
+  "title": "THE",
+  "kicker": "331 BC",
+  "subject": "/tmp/v20_daily_work/images/arch_05.jpg",
+  "seed": 331384,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
