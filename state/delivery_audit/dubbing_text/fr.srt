@@ -1,59 +1,63 @@
 1
-00:00:00,551 --> 00:00:03,852
-Cinq minutes avant l’anéantissement, 540
+00:00:00,549 --> 00:00:03,004
+Trois secondes avant l'empire, 168
 
 2
-00:00:03,954 --> 00:00:07,089
-soldats américains se tiennent seuls à
+00:00:03,080 --> 00:00:05,464
+Espagnols tiennent l'escorte d'un
 
 3
-00:00:07,186 --> 00:00:10,322
-Osan. Le 5 juillet 1950, la Task Force
+00:00:05,537 --> 00:00:08,426
+empereur. Le 16 novembre 1532, Francisco
 
 4
-00:00:10,419 --> 00:00:13,472
-Smith avance au sud de Séoul avec une
+00:00:08,516 --> 00:00:11,477
+Pizarro arrive dans la place de pierre de
 
 5
-00:00:13,566 --> 00:00:16,867
-seule batterie d’artillerie, sans canons
+00:00:11,569 --> 00:00:14,530
+Cajamarca avec seulement 168 hommes, huit
 
 6
-00:00:16,969 --> 00:00:20,435
-antichars et seulement des roquettes de 60
+00:00:14,622 --> 00:00:17,150
+cavaliers et quelques arquebusiers.
 
 7
-00:00:20,542 --> 00:00:23,347
-mm obsolètes. Une colonne de chars
+00:00:17,228 --> 00:00:20,189
+Atahualpa, souverain d'un empire de trois
 
 8
-00:00:23,434 --> 00:00:26,487
-soviétiques T‑34/85 fonce, brisant la
+00:00:20,281 --> 00:00:23,314
+millions, est entouré de 10 000 assistants
 
 9
-00:00:26,582 --> 00:00:30,047
-ligne mince. Les Américains ouvrent le feu
+00:00:23,408 --> 00:00:26,369
+désarmés et de 2 000 guerriers armés hors
 
 10
-00:00:30,155 --> 00:00:32,465
-sur environ 5 000 fantassins
+00:00:26,461 --> 00:00:29,422
+de la ville. Pizarro ordonne le feu ; 500
 
 11
-00:00:32,536 --> 00:00:35,920
-nord‑coréens, gagnant un bref répit avant
+00:00:29,514 --> 00:00:32,042
+conseillers incas tombent, le reste
 
 12
-00:00:36,024 --> 00:00:38,747
-que les chars ne les contournent.
+00:00:32,120 --> 00:00:35,009
+s'enfuit en panique. En quelques minutes
 
 13
-00:00:38,831 --> 00:00:42,297
-Submergés et sur‑armés, la force se replie
+00:00:35,098 --> 00:00:37,987
+le roi inca est lié à un trône d’or, son
 
 14
-00:00:42,404 --> 00:00:45,540
-en désordre, laissant la route libre à
+00:00:38,077 --> 00:00:40,749
+armée dispersée. Cette prise ouvre la
 
 15
-00:00:45,637 --> 00:00:48,112
-l’avancée ennemie vers le sud.
+00:00:40,832 --> 00:00:43,649
+porte à la conquête espagnole du Pérou,
+
+16
+00:00:43,736 --> 00:00:45,469
+renversant un continent.
