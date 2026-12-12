@@ -1734,5 +1734,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:coal_creek_war",
+    "date": "2026-12-12",
+    "title": "When Coal Miners Went to War Against Convicts in 1891",
+    "video_id": "lNyyNPIp1go",
+    "facebook_reel_id": "1577158950886176",
+    "voice": "en-US-AriaNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
