@@ -1644,5 +1644,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_cajamarca",
+    "date": "2026-12-12",
+    "title": "168 Spaniards vs an Emperor\u2019s Guard \u2013 How One Plaza Changed Peru",
+    "video_id": "SG9vUYXhKKM",
+    "facebook_reel_id": "1182241577482268",
+    "voice": "en-US-GuyNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
