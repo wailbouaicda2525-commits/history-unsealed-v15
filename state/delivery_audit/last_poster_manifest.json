@@ -1,8 +1,8 @@
 {
-  "title": "THE DAM",
-  "kicker": "MARCH\u2011MAY 2017",
-  "subject": "/tmp/v20_daily_work/images/arch_03.jpg",
-  "seed": 2016384,
+  "title": "COAL CREEK WAR",
+  "kicker": "1891 \u2192 1892",
+  "subject": "/tmp/v20_daily_work/images/arch_02.jpg",
+  "seed": 1891384,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {

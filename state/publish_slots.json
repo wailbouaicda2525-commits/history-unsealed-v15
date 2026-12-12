@@ -418,5 +418,17 @@
     "run_id": "48974891930",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-12-16": {
+    "slot": "2026-12-12-16",
+    "published_utc": "2026-12-12T16:53:29Z",
+    "slot_start_utc": "2026-12-12T16:00:00Z",
+    "slot_end_utc": "2026-12-12T20:00:00Z",
+    "video_id": "lNyyNPIp1go",
+    "facebook_reel_id": "1577158950886176",
+    "title": "When Coal Miners Went to War Against Convicts in 1891",
+    "run_id": "48998467756",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
