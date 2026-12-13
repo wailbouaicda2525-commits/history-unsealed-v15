@@ -1914,5 +1914,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:attack_on_camp_holloway",
+    "date": "2026-12-13",
+    "title": "How One Night Turned a Small Base Into a War Flashpoint",
+    "video_id": "Fv0yn5rsMWM",
+    "facebook_reel_id": "1881682983034130",
+    "voice": "en-US-SteffanNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
