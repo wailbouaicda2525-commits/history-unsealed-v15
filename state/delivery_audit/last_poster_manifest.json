@@ -1,8 +1,8 @@
 {
-  "title": "THE",
-  "kicker": "331 BC",
-  "subject": "/tmp/v20_daily_work/images/arch_05.jpg",
-  "seed": 331384,
+  "title": "20,000 VS",
+  "kicker": "AUG 1030",
+  "subject": "/tmp/v20_daily_work/poster_ai_subject.png",
+  "seed": 1944416,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {

@@ -442,5 +442,17 @@
     "run_id": "49023161647",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-13-00": {
+    "slot": "2026-12-13-00",
+    "published_utc": "2026-12-13T00:53:27Z",
+    "slot_start_utc": "2026-12-13T00:00:00Z",
+    "slot_end_utc": "2026-12-13T04:00:00Z",
+    "video_id": "mEpneZqqpkA",
+    "facebook_reel_id": "1119342557807167",
+    "title": "When a 20,000‑Man Byzantine Army Fell to 1,000 Bedouins",
+    "run_id": "49046473127",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
