@@ -466,5 +466,17 @@
     "run_id": "49110235267",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-13-16": {
+    "slot": "2026-12-13-16",
+    "published_utc": "2026-12-13T16:51:10Z",
+    "slot_start_utc": "2026-12-13T16:00:00Z",
+    "slot_end_utc": "2026-12-13T20:00:00Z",
+    "video_id": "Fv0yn5rsMWM",
+    "facebook_reel_id": "1881682983034130",
+    "title": "How One Night Turned a Small Base Into a War Flashpoint",
+    "run_id": "49135010744",
+    "trigger": "api_cron",
+    "forced": false
   }
 }

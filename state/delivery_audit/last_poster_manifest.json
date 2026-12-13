@@ -1,8 +1,8 @@
 {
-  "title": "40,000",
-  "kicker": "MAY 1940",
-  "subject": "/tmp/v20_daily_work/images/arch_02.jpg",
-  "seed": 1944416,
+  "title": "IGNITED",
+  "kicker": "FEB 1965",
+  "subject": "/tmp/v20_daily_work/poster_ai_subject.png",
+  "seed": 1965416,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
