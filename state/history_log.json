@@ -1869,5 +1869,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:siege_of_lille_1940_",
+    "date": "2026-12-13",
+    "title": "40,000 French Soldiers Held the Line and Saved Dunkirk",
+    "video_id": "ys77lhUAuRw",
+    "facebook_reel_id": "2289796644908908",
+    "voice": "en-GB-RyanNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
