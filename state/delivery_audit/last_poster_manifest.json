@@ -1,8 +1,8 @@
 {
-  "title": "IGNITED",
-  "kicker": "FEB 1965",
-  "subject": "/tmp/v20_daily_work/poster_ai_subject.png",
-  "seed": 1965416,
+  "title": "THE 1941",
+  "kicker": "1941 \u2192 1949",
+  "subject": "/tmp/v20_daily_work/images/arch_03.jpg",
+  "seed": 1941416,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {

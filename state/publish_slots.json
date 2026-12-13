@@ -478,5 +478,17 @@
     "run_id": "49135010744",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-13-20": {
+    "slot": "2026-12-13-20",
+    "published_utc": "2026-12-13T20:51:44Z",
+    "slot_start_utc": "2026-12-13T20:00:00Z",
+    "slot_end_utc": "2026-12-14T00:00:00Z",
+    "video_id": "X1VEMMaKAMk",
+    "facebook_reel_id": "1582363240366165",
+    "title": "How One Runway Shaped the Chinese Civil War",
+    "run_id": "49160560201",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
