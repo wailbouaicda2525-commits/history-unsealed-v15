@@ -1959,5 +1959,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:changchun_dafangshen_airport",
+    "date": "2026-12-13",
+    "title": "How One Runway Shaped the Chinese Civil War",
+    "video_id": "X1VEMMaKAMk",
+    "facebook_reel_id": "1582363240366165",
+    "voice": "en-US-RogerNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
