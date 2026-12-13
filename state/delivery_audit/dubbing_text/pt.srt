@@ -1,59 +1,63 @@
 1
-00:00:00,500 --> 00:00:02,888
-Três minutos da glória, o imperador
+00:00:00,550 --> 00:00:03,031
+Três dias de troca de tiros, um bolso
 
 2
-00:00:02,962 --> 00:00:05,827
-Romanos III marchou com 20.000 tropas pelo
+00:00:03,108 --> 00:00:05,924
+segurou um exército. De 28 a 31 de maio de
 
 3
-00:00:05,915 --> 00:00:08,167
-verão sírio rumo a Alepo. Ignorou
+00:00:06,011 --> 00:00:08,694
+1940, os corpos IV e V franceses — cerca
 
 4
-00:00:08,236 --> 00:00:10,965
-conselhos, rejeitou ofertas de tributo e
+00:00:08,777 --> 00:00:11,593
+de 40.000 homens sob o general René Prioux
 
 5
-00:00:11,050 --> 00:00:13,642
-acampou em Azaz em 20 de julho. O emir
+00:00:11,680 --> 00:00:13,893
+— foram cercados em Lille. Quatro
 
 6
-00:00:13,722 --> 00:00:16,519
-Mirdasid Shibl al‑Dawla, com apenas 700 a
+00:00:13,962 --> 00:00:16,309
+divisões de infantaria alemã e três
 
 7
-00:00:16,606 --> 00:00:19,334
-2.000 cavalaria leve, atravessou o calor
+00:00:16,381 --> 00:00:18,929
+divisões de panzer avançaram, lançando
 
 8
-00:00:19,419 --> 00:00:21,738
-do deserto e emboscou os batedores
+00:00:19,008 --> 00:00:21,825
+onda após onda de artilharia e tanques. Os
 
 9
-00:00:21,810 --> 00:00:24,130
-bizantinos. Fome e sede corroíam o
+00:00:21,912 --> 00:00:24,527
+franceses mantiveram a linha, repelindo
 
 10
-00:00:24,201 --> 00:00:26,725
-acampamento enquanto flechas beduínas
+00:00:24,608 --> 00:00:27,424
+cada ataque, comprando tempo precioso para
 
 11
-00:00:26,803 --> 00:00:29,191
-choviam. Em 10 de agosto o exército
+00:00:27,511 --> 00:00:30,059
+que a Força Expedicionária Britânica e
 
 12
-00:00:29,265 --> 00:00:31,585
-imperial tentou recuar, mas o caos
+00:00:30,138 --> 00:00:32,955
+outras unidades aliadas escapassem rumo ao
 
 13
-00:00:31,656 --> 00:00:34,180
-irrompeu. Romanos fugiu graças ao seu
+00:00:33,042 --> 00:00:35,657
+Lys e depois a Dunquerque. À meia‑noite
 
 14
-00:00:34,258 --> 00:00:36,578
-guarda‑corpo, enquanto os soldados
+00:00:35,738 --> 00:00:38,085
+de 1º de junho, o bolso caiu, mas o
 
 15
-00:00:36,650 --> 00:00:38,560
-restantes foram aniquilados.
+00:00:38,158 --> 00:00:40,773
+sacrifício permitiu que mais de 300.000
+
+16
+00:00:40,854 --> 00:00:43,536
+tropas escapassem das garras da derrota.

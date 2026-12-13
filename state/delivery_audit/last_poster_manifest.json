@@ -1,7 +1,7 @@
 {
-  "title": "20,000 VS",
-  "kicker": "AUG 1030",
-  "subject": "/tmp/v20_daily_work/poster_ai_subject.png",
+  "title": "40,000",
+  "kicker": "MAY 1940",
+  "subject": "/tmp/v20_daily_work/images/arch_02.jpg",
   "seed": 1944416,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",

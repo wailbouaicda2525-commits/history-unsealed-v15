@@ -1,63 +1,67 @@
 1
-00:00:00,500 --> 00:00:03,022
-A tres minutos de la gloria, el emperador
+00:00:00,550 --> 00:00:03,177
+Tres días de fuego, un bolsillo mantuvo a
 
 2
-00:00:03,100 --> 00:00:05,500
-Romano III marchó con veinte mil tropas
+00:00:03,258 --> 00:00:05,821
+raya a un ejército. Del 28 al 31 de mayo
 
 3
-00:00:05,574 --> 00:00:07,973
-por el verano sirio hacia Alepo. Ignoró
+00:00:05,901 --> 00:00:08,079
+de 1940, el IV y V Cuerpo francés,
 
 4
-00:00:08,048 --> 00:00:10,324
-los consejos, rechazó las ofrendas de
+00:00:08,147 --> 00:00:10,774
+alrededor de 40.000 hombres bajo el mando
 
 5
-00:00:10,394 --> 00:00:12,671
-tributo y acampó en Azaz el veinte de
+00:00:10,855 --> 00:00:13,482
+del general René Prioux, quedó rodeado en
 
 6
-00:00:12,741 --> 00:00:15,141
-julio. El emir Mirdasid Shibl al‑Dawla,
+00:00:13,563 --> 00:00:16,126
+Lille. Cuatro divisiones de infantería y
 
 7
-00:00:15,215 --> 00:00:17,737
-con solo setecientos a dos mil caballería
+00:00:16,205 --> 00:00:18,384
+tres divisiones de panzer alemanas
 
 8
-00:00:17,815 --> 00:00:19,969
-ligera, se deslizó por el calor del
+00:00:18,451 --> 00:00:21,078
+lanzaron oleada tras oleada de artillería
 
 9
-00:00:20,035 --> 00:00:22,312
-desierto y emboscó a los exploradores
+00:00:21,160 --> 00:00:23,659
+y tanques. Los franceses sostuvieron la
 
 10
-00:00:22,382 --> 00:00:24,843
-bizantinos. El hambre y la sed consumían
+00:00:23,736 --> 00:00:26,363
+línea, repeliendo cada asalto y comprando
 
 11
-00:00:24,919 --> 00:00:27,257
-el campamento mientras llovían flechas
+00:00:26,444 --> 00:00:28,623
+tiempo precioso para que el Cuerpo
 
 12
-00:00:27,329 --> 00:00:29,729
-beduinas. El diez de agosto el ejército
+00:00:28,690 --> 00:00:31,317
+Expedicionario Británico y otras unidades
 
 13
-00:00:29,803 --> 00:00:32,264
-imperial intentó retirarse, pero estalló
+00:00:31,398 --> 00:00:33,833
+aliadas se dirigieran al Lys y luego a
 
 14
-00:00:32,340 --> 00:00:34,493
-el caos. Romano escapó gracias a su
+00:00:33,909 --> 00:00:36,600
+Dunkerque. A medianoche del 1 de junio, el
 
 15
-00:00:34,560 --> 00:00:37,021
-guardaespaldas, mientras el resto de los
+00:00:36,683 --> 00:00:38,797
+bolsillo cayó, pero el sacrificio
 
 16
-00:00:37,097 --> 00:00:38,573
-soldados fue aniquilado.
+00:00:38,863 --> 00:00:41,041
+permitió que más de 300.000 tropas
+
+17
+00:00:41,109 --> 00:00:43,544
+escaparan de las fauces de la derrota.
