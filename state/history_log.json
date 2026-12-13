@@ -1824,5 +1824,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_azaz_1030_",
+    "date": "2026-12-13",
+    "title": "When a 20,000\u2011Man Byzantine Army Fell to 1,000 Bedouins",
+    "video_id": "mEpneZqqpkA",
+    "facebook_reel_id": "1119342557807167",
+    "voice": "en-AU-WilliamNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
