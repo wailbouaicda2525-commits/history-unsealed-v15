@@ -2004,5 +2004,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:second_battle_of_ream_s_station",
+    "date": "2026-12-14",
+    "title": "How a Lost Railroad Turned the Tide at Ream's Station",
+    "video_id": "fLKApbayRgc",
+    "facebook_reel_id": "1725996165746904",
+    "voice": "en-CA-ClaraNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]

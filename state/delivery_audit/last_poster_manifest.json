@@ -1,8 +1,8 @@
 {
-  "title": "THE 1941",
-  "kicker": "1941 \u2192 1949",
-  "subject": "/tmp/v20_daily_work/images/arch_03.jpg",
-  "seed": 1941416,
+  "title": "THE RAILROAD",
+  "kicker": "AUG 1864",
+  "subject": "/tmp/v20_daily_work/images/arch_02.jpg",
+  "seed": 1864448,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
