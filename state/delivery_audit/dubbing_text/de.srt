@@ -1,63 +1,75 @@
 1
-00:00:00,549 --> 00:00:03,683
-Drei Sekunden vom Sieg der Union entfernt
+00:00:00,549 --> 00:00:03,566
+Drei Tage vor dem Untergang landete eine
 
 2
-00:00:03,779 --> 00:00:06,608
-zerbrach ein konföderierter Sturm die
+00:00:03,660 --> 00:00:06,527
+13 000 Mann starke US‑Division auf dem
 
 3
-00:00:06,695 --> 00:00:09,906
-Linie. Am 25. August 1864 sandte Maj.-Gen.
+00:00:06,615 --> 00:00:09,709
+eisigen Attu, dem einzigen Bodenkampf des
 
 4
-00:00:10,005 --> 00:00:13,139
-Winfield S. Hancock 4 500 Unionssoldaten,
+00:00:09,804 --> 00:00:12,898
+Zweiten Weltkriegs in Nordamerika. Etwa 2
 
 5
-00:00:13,236 --> 00:00:16,140
-um die Petersburg‑Eisenbahn bei Ream's
+00:00:12,993 --> 00:00:15,106
+900 hartgesottene japanische
 
 6
-00:00:16,230 --> 00:00:19,288
-Station zu zerstören, die Lebensader von
+00:00:15,171 --> 00:00:17,510
+Gebirgsinfanteristen hatten die
 
 7
-00:00:19,382 --> 00:00:22,593
-Lees Armee. Lt.-Gen. A. P. Hill sammelte 5
+00:00:17,582 --> 00:00:20,751
+zerklüfteten Grate der Insel befestigt und
 
 8
-00:00:22,692 --> 00:00:24,756
-000 Konföderierte, traf die
+00:00:20,849 --> 00:00:23,490
+ihre Geschütze in Schneeverwehungen
 
 9
-00:00:24,820 --> 00:00:27,801
-Unionserdwälle und trieb sie 1,5 Meilen
+00:00:23,572 --> 00:00:25,835
+vergraben. Starke Winde fegten
 
 10
-00:00:27,893 --> 00:00:30,874
-zurück. Die Union verlor das Bahnstück,
+00:00:25,905 --> 00:00:28,923
+30‑Fuß‑Schneestürme, die jeden Vormarsch
 
 11
-00:00:30,966 --> 00:00:33,948
-was Lee zwang, die Nachschubwege in den
+00:00:29,016 --> 00:00:32,034
+zu einem Kriechen machten. Nach brutalen
 
 12
-00:00:34,040 --> 00:00:37,174
-letzten Belagerungswochen umzustellen. An
+00:00:32,127 --> 00:00:35,296
+Artilleriefeuer und kanadischer Aufklärung
 
 13
-00:00:37,271 --> 00:00:40,481
-diesem Tag fielen etwa 1 200 Unions- und 1
+00:00:35,394 --> 00:00:38,412
+schob die US‑Infanterie vorrücken, wobei
 
 14
-00:00:40,580 --> 00:00:43,561
-000 konföderierte Soldaten. Das Gefecht
+00:00:38,505 --> 00:00:41,297
+sie 549 Getötete und 1 200 Verwundete
 
 15
-00:00:43,654 --> 00:00:46,558
-zeigte, dass ein taktischer Rückschlag
+00:00:41,383 --> 00:00:44,401
+erlitt. Der letzte Banzai‑Ansturm am 30.
 
 16
-00:00:46,648 --> 00:00:49,324
-eine ganze Kampagne schwächen kann.
+00:00:44,495 --> 00:00:47,663
+Mai zerschmetterte die US‑Linien, doch der
+
+17
+00:00:47,761 --> 00:00:50,100
+Nahkampf ließ nur 29 japanische
+
+18
+00:00:50,173 --> 00:00:53,190
+Überlebende zurück. Die Insel wurde nach
+
+19
+00:00:53,284 --> 00:00:55,773
+20 Tagen eisiger Hölle gesichert.

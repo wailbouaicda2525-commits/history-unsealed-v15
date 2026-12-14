@@ -502,5 +502,17 @@
     "run_id": "49186014731",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-14-12": {
+    "slot": "2026-12-14-12",
+    "published_utc": "2026-12-14T12:52:29Z",
+    "slot_start_utc": "2026-12-14T12:00:00Z",
+    "slot_end_utc": "2026-12-14T16:00:00Z",
+    "video_id": "STNeE5nwCMc",
+    "facebook_reel_id": "29750239581263461",
+    "title": "Why the Deadliest Snow Battle Happened on American Soil",
+    "run_id": "49287534877",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
