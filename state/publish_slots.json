@@ -514,5 +514,17 @@
     "run_id": "49287534877",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-15-00": {
+    "slot": "2026-12-15-00",
+    "published_utc": "2026-12-15T00:54:20Z",
+    "slot_start_utc": "2026-12-15T00:00:00Z",
+    "slot_end_utc": "2026-12-15T04:00:00Z",
+    "video_id": "VWr5VkdqQC4",
+    "facebook_reel_id": "1171783768941308",
+    "title": "Machine Guns vs 50,000 Mahdists: Omdurman's Blood‑Soaked Hour",
+    "run_id": "49430454884",
+    "trigger": "api_cron",
+    "forced": false
   }
 }

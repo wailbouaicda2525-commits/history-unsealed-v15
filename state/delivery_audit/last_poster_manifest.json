@@ -1,8 +1,8 @@
 {
-  "title": "ATTU",
-  "kicker": "MAY 1943",
-  "subject": "/tmp/v20_daily_work/images/arch_01.jpg",
-  "seed": 1943448,
+  "title": "BATTLE OF",
+  "kicker": "SEP 1898",
+  "subject": "/tmp/v20_daily_work/images/arch_03.jpg",
+  "seed": 1898480,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
