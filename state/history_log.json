@@ -2139,5 +2139,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_kaiapit",
+    "date": "2026-12-15",
+    "title": "How One Tiny Airfield Turned the Tide in New Guinea",
+    "video_id": "UTH4_K97NIY",
+    "facebook_reel_id": "1018624540800677",
+    "voice": "en-CA-LiamNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
