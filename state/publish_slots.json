@@ -526,5 +526,17 @@
     "run_id": "49430454884",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-15-20": {
+    "slot": "2026-12-15-20",
+    "published_utc": "2026-12-15T20:57:08Z",
+    "slot_start_utc": "2026-12-15T20:00:00Z",
+    "slot_end_utc": "2026-12-16T00:00:00Z",
+    "video_id": "UTH4_K97NIY",
+    "facebook_reel_id": "1018624540800677",
+    "title": "How One Tiny Airfield Turned the Tide in New Guinea",
+    "run_id": "49641271720",
+    "trigger": "api_cron",
+    "forced": false
   }
 }

@@ -1,8 +1,8 @@
 {
-  "title": "BATTLE OF",
-  "kicker": "SEP 1898",
+  "title": "KAIAPIT",
+  "kicker": "SEP 1943",
   "subject": "/tmp/v20_daily_work/images/arch_03.jpg",
-  "seed": 1898480,
+  "seed": 1943480,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
