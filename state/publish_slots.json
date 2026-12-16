@@ -550,5 +550,17 @@
     "run_id": "49684826859",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-16-12": {
+    "slot": "2026-12-16-12",
+    "published_utc": "2026-12-16T12:54:23Z",
+    "slot_start_utc": "2026-12-16T12:00:00Z",
+    "slot_end_utc": "2026-12-16T16:00:00Z",
+    "video_id": "8EXgqXKdcIM",
+    "facebook_reel_id": "1884461256231146",
+    "title": "Why a Tiny Ridge Delayed the Pacific Campaign",
+    "run_id": "49797944188",
+    "trigger": "api_cron",
+    "forced": false
   }
 }

@@ -1,59 +1,71 @@
 1
-00:00:00,550 --> 00:00:03,791
-Nur drei Minuten vom Hafen entfernt befahl
+00:00:00,549 --> 00:00:03,094
+Drei Regentage, ein Grat hielt den
 
 2
-00:00:03,891 --> 00:00:06,978
-Oberst General Sir Bernard Freyberg, die
+00:00:03,173 --> 00:00:06,168
+Pazifik. Vom 21. Juli bis zum 14. August
 
 3
-00:00:07,074 --> 00:00:10,161
-2. Division Neuseelands zu besetzen. Die
+00:00:06,261 --> 00:00:09,181
+1943 kämpfte die US‑162. Infanterie den
 
 4
-00:00:10,256 --> 00:00:13,420
-Partisanen stießen von Osten vor, während
+00:00:09,272 --> 00:00:12,417
+steilen, von Dschungel bedeckten Roosevelt
 
 5
-00:00:13,518 --> 00:00:16,759
-die Neuseeländer von Norden vorrückten und
+00:00:12,514 --> 00:00:15,210
+Ridge über dem Tambu Bay. Japanische
 
 6
-00:00:16,859 --> 00:00:20,023
-sich über die vom Krieg gezeichnete Stadt
+00:00:15,293 --> 00:00:18,138
+Verteidiger, verstärkt aus Lae, hatten
 
 7
-00:00:20,121 --> 00:00:22,668
-trafen. In den zerbombten Straßen
+00:00:18,226 --> 00:00:20,623
+eine 1,2‑km‑Front in versteckten
 
 8
-00:00:22,747 --> 00:00:25,988
-leisteten 13.000 Chetnik‑Irregularen unter
+00:00:20,697 --> 00:00:23,692
+Schützengräben. Die Amerikaner starteten
 
 9
-00:00:26,088 --> 00:00:29,098
-Momčilo Đujić einen letzten Widerstand,
+00:00:23,784 --> 00:00:26,555
+fünf Angriffe, jeder dauerte Stunden,
 
 10
-00:00:29,191 --> 00:00:31,892
-bevor sie sich massenhaft Freybergs
+00:00:26,641 --> 00:00:29,336
+erlitten 1.200 Verluste, während die
 
 11
-00:00:31,975 --> 00:00:35,139
-Truppen ergaben. Insgesamt kämpften 8.000
+00:00:29,420 --> 00:00:32,490
+Japaner etwa 800 verloren. Die alliierten
 
 12
-00:00:35,237 --> 00:00:38,170
-alliierte Soldaten und 13.000 Chetniks
+00:00:32,585 --> 00:00:35,131
+Politiker gerieten unter Druck, da
 
 13
-00:00:38,260 --> 00:00:41,116
-entlang einer 12‑Kilometer‑Front. Die
+00:00:35,209 --> 00:00:37,830
+australische Kommandanten schnellen
 
 14
-00:00:41,204 --> 00:00:44,291
-Verluste betrugen 350 alliierte Tote und
+00:00:37,911 --> 00:00:40,607
+Fortschritt forderten. Am 14. August
 
 15
-00:00:44,386 --> 00:00:46,161
-1.200 Chetnik‑Verluste.
+00:00:40,690 --> 00:00:43,086
+eroberte ein koordinierter Sturm
+
+16
+00:00:43,161 --> 00:00:46,306
+schließlich den Gipfel, öffnete die Straße
+
+17
+00:00:46,403 --> 00:00:49,398
+nach Salamaua und ebnete den Weg für die
+
+18
+00:00:49,491 --> 00:00:50,539
+Lae‑Offensive.

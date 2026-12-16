@@ -1,8 +1,8 @@
 {
-  "title": "13,000 CHETNIKS",
-  "kicker": "MAY 1945",
-  "subject": "/tmp/v20_daily_work/images/arch_03.jpg",
-  "seed": 1945512,
+  "title": "US VERSUS JAPAN",
+  "kicker": "JUL\u2011AUG 1943",
+  "subject": "/tmp/v20_daily_work/images/arch_01.jpg",
+  "seed": 1943512,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
