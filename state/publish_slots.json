@@ -562,5 +562,17 @@
     "run_id": "49797944188",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-16-16": {
+    "slot": "2026-12-16-16",
+    "published_utc": "2026-12-16T16:50:39Z",
+    "slot_start_utc": "2026-12-16T16:00:00Z",
+    "slot_end_utc": "2026-12-16T20:00:00Z",
+    "video_id": "O_B100x-xDM",
+    "facebook_reel_id": "1172825452177612",
+    "title": "How the Oder–Neisse River Became the Red Army’s Deadliest Gate",
+    "run_id": "49847988301",
+    "trigger": "api_cron",
+    "forced": false
   }
 }

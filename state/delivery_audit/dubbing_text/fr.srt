@@ -1,71 +1,71 @@
 1
-00:00:00,549 --> 00:00:03,424
-Trois jours de pluie, une crête a retenu
+00:00:00,549 --> 00:00:03,241
+Quatre jours, un fleuve est devenu un
 
 2
-00:00:03,513 --> 00:00:06,244
-le Pacifique. Du 21 juillet au 14 août
+00:00:03,324 --> 00:00:06,089
+champ de mort. Du 16 au 19 avril 1945,
 
 3
-00:00:06,329 --> 00:00:08,989
-1943, la 162e Infanterie américaine a
+00:00:06,174 --> 00:00:09,085
+trois fronts soviétiques ont fracassé la
 
 4
-00:00:09,071 --> 00:00:11,731
-gravi la raide et jungleuse Roosevelt
+00:00:09,175 --> 00:00:12,012
+ligne allemande de l'Oder‑Neisse. Le 2e
 
 5
-00:00:11,813 --> 00:00:14,616
-Ridge surplombant la baie de Tambu. Les
+00:00:12,100 --> 00:00:14,938
+Front biélorusse de Rokossovsky, le 1er
 
 6
-00:00:14,703 --> 00:00:17,722
-défenseurs japonais, renforcés depuis Lae,
+00:00:15,026 --> 00:00:18,081
+Front biélorusse de Zhukov et le 1er Front
 
 7
-00:00:17,816 --> 00:00:20,691
-étaient retranchés le long d’un front de
+00:00:18,176 --> 00:00:21,159
+ukrainien de Konev ont engagé 1,2 million
 
 8
-00:00:20,780 --> 00:00:23,727
-1,2 km, tirant depuis des trous de renard
+00:00:21,251 --> 00:00:23,943
+d'hommes, 3 500 chars et 9 000 pièces
 
 9
-00:00:23,818 --> 00:00:26,766
-dissimulés. Les Américains ont lancé cinq
+00:00:24,027 --> 00:00:26,792
+d'artillerie contre le groupe d'armées
 
 10
-00:00:26,857 --> 00:00:29,732
-assauts, chacun durant plusieurs heures,
+00:00:26,877 --> 00:00:29,497
+Vistule et le centre de Schörner. La
 
 11
-00:00:29,821 --> 00:00:32,481
-subissant 1 200 pertes tandis que les
+00:00:29,578 --> 00:00:32,633
+Wehrmacht, forte de 800 000 hommes, a subi
 
 12
-00:00:32,563 --> 00:00:35,223
-Japonais en ont perdu environ 800. La
+00:00:32,728 --> 00:00:35,638
+plus de 150 000 pertes lors de violentes
 
 13
-00:00:35,305 --> 00:00:37,749
-politique alliée était tendue, les
+00:00:35,728 --> 00:00:38,784
+traversées de rivière et de combats maison
 
 14
-00:00:37,825 --> 00:00:40,772
-commandants australiens réclamant plus de
+00:00:38,879 --> 00:00:41,716
+par maison. Au quatrième lever du jour,
 
 15
-00:00:40,863 --> 00:00:43,739
-rapidité. Enfin, le 14 août, une poussée
+00:00:41,804 --> 00:00:44,496
+la pointe soviétique avait franchi la
 
 16
-00:00:43,828 --> 00:00:46,703
-coordonnée a saisi le sommet, ouvrant la
+00:00:44,580 --> 00:00:47,563
+dernière barrière naturelle avant Berlin,
 
 17
-00:00:46,792 --> 00:00:49,092
-route vers Salamaua et préparant
+00:00:47,655 --> 00:00:50,493
+ouvrant la voie à l'assaut final sur la
 
 18
-00:00:49,163 --> 00:00:50,529
-l’offensive de Lae.
+00:00:50,580 --> 00:00:51,890
+capitale du Reich.
