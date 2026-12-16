@@ -2274,5 +2274,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_the_oder_neisse",
+    "date": "2026-12-16",
+    "title": "How the Oder\u2013Neisse River Became the Red Army\u2019s Deadliest Gate",
+    "video_id": "O_B100x-xDM",
+    "facebook_reel_id": "1172825452177612",
+    "voice": "en-AU-NatashaNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
