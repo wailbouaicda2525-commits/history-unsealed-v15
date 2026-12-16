@@ -2184,5 +2184,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:race_for_trieste",
+    "date": "2026-12-16",
+    "title": "How 13,000 Chetniks Fell to a New Zealand Division in 1945",
+    "video_id": "DFccN5S_8kk",
+    "facebook_reel_id": "1477843343979294",
+    "voice": "en-IE-EmilyNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
