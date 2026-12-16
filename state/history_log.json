@@ -2229,5 +2229,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_roosevelt_ridge",
+    "date": "2026-12-16",
+    "title": "Why a Tiny Ridge Delayed the Pacific Campaign",
+    "video_id": "8EXgqXKdcIM",
+    "facebook_reel_id": "1884461256231146",
+    "voice": "en-US-JennyNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
