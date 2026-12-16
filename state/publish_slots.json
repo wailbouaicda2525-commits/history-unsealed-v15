@@ -538,5 +538,17 @@
     "run_id": "49641271720",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-16-00": {
+    "slot": "2026-12-16-00",
+    "published_utc": "2026-12-16T00:52:21Z",
+    "slot_start_utc": "2026-12-16T00:00:00Z",
+    "slot_end_utc": "2026-12-16T04:00:00Z",
+    "video_id": "DFccN5S_8kk",
+    "facebook_reel_id": "1477843343979294",
+    "title": "How 13,000 Chetniks Fell to a New Zealand Division in 1945",
+    "run_id": "49684826859",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
