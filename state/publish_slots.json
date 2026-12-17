@@ -574,5 +574,17 @@
     "run_id": "49847988301",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-17-00": {
+    "slot": "2026-12-17-00",
+    "published_utc": "2026-12-17T00:55:50Z",
+    "slot_start_utc": "2026-12-17T00:00:00Z",
+    "slot_end_utc": "2026-12-17T04:00:00Z",
+    "video_id": "mAaGaf829Jc",
+    "facebook_reel_id": "1070978276031157",
+    "title": "How One Hill Held Back an Entire Army in 1952",
+    "run_id": "49942743185",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
