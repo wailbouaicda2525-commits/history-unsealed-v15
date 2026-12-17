@@ -3,20 +3,20 @@
   "platforms": {
     "youtube_shorts": {
       "video": "1080x1920",
-      "seconds": 47.7,
+      "seconds": 61.8,
       "ceiling": 180.0,
       "ok": true,
       "poster": "1080x1920",
-      "poster_mb": 0.57,
+      "poster_mb": 0.54,
       "poster_ok": true
     },
     "facebook_reels": {
       "video": "1080x1920",
-      "seconds": 39.93,
+      "seconds": 51.8,
       "ceiling": 90.0,
       "ok": true,
       "poster": "1080x1920",
-      "poster_mb": 0.39,
+      "poster_mb": 0.34,
       "poster_ok": true
     },
     "youtube_thumbnail": {
