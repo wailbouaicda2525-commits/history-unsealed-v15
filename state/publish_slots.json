@@ -610,5 +610,17 @@
     "run_id": "50102847912",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-17-20": {
+    "slot": "2026-12-17-20",
+    "published_utc": "2026-12-17T20:58:40Z",
+    "slot_start_utc": "2026-12-17T20:00:00Z",
+    "slot_end_utc": "2026-12-18T00:00:00Z",
+    "video_id": "Bo-h6b7Jae4",
+    "facebook_reel_id": "2219772081949257",
+    "title": "How 450 Marines Held Wake Island Against a Japanese Armada",
+    "run_id": "50151706241",
+    "trigger": "api_cron",
+    "forced": false
   }
 }

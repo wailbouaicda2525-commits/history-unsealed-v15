@@ -1,8 +1,8 @@
 {
-  "title": "THE BATTLE",
-  "kicker": "1776",
-  "subject": "/tmp/v20_daily_work/images/arch_01.jpg",
-  "seed": 1776544,
+  "title": "WAKE ISLAND",
+  "kicker": "DEC 1941",
+  "subject": "/tmp/v20_daily_work/images/arch_03.jpg",
+  "seed": 1941544,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
