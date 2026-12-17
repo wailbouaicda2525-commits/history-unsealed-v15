@@ -598,5 +598,17 @@
     "run_id": "50054170291",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-17-16": {
+    "slot": "2026-12-17-16",
+    "published_utc": "2026-12-17T16:48:58Z",
+    "slot_start_utc": "2026-12-17T16:00:00Z",
+    "slot_end_utc": "2026-12-17T20:00:00Z",
+    "video_id": "sQq60eorfyg",
+    "facebook_reel_id": "2267903940830721",
+    "title": "How One Tiny Fleet Delayed the British Advance to the Hudson",
+    "run_id": "50102847912",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
