@@ -2499,5 +2499,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:1990s",
+    "date": "2026-12-18",
+    "title": "Why the 1990s Became the World\u2019s Quietest War",
+    "video_id": "mgfjCRZIMmo",
+    "facebook_reel_id": "1154885297149935",
+    "voice": "en-US-MichelleNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
