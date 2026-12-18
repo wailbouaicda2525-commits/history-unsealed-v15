@@ -622,5 +622,17 @@
     "run_id": "50151706241",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-18-00": {
+    "slot": "2026-12-18-00",
+    "published_utc": "2026-12-18T00:59:25Z",
+    "slot_start_utc": "2026-12-18T00:00:00Z",
+    "slot_end_utc": "2026-12-18T04:00:00Z",
+    "video_id": "mgfjCRZIMmo",
+    "facebook_reel_id": "1154885297149935",
+    "title": "Why the 1990s Became the World’s Quietest War",
+    "run_id": "50193706268",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
