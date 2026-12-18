@@ -2634,5 +2634,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_la_marf_e",
+    "date": "2026-12-18",
+    "title": "Why One Broken Cannon Crushed France in 1641",
+    "video_id": "H5__TrKDW8w",
+    "facebook_reel_id": "1855411945603833",
+    "voice": "en-AU-NatashaNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
