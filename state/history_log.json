@@ -2589,5 +2589,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:raid_on_st_malo",
+    "date": "2026-12-18",
+    "title": "British Fleet Burns French Shipping in One Week",
+    "video_id": "BAQ9WyqXmLs",
+    "facebook_reel_id": "1660013425051734",
+    "voice": "en-AU-WilliamNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
