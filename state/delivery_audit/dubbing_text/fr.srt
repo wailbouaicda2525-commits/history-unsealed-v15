@@ -1,63 +1,59 @@
 1
-00:00:00,551 --> 00:00:03,432
-Trois minutes de tirs de canon, et un
+00:00:00,500 --> 00:00:02,460
+À trois secondes des falaises de
 
 2
-00:00:03,521 --> 00:00:06,713
-audacieux commandant macédonien a réécrit
+00:00:02,521 --> 00:00:05,032
+Saint‑Malo, la flotte de l’amiral Richard
 
 3
-00:00:06,811 --> 00:00:09,848
-la carte de la Méditerranée. En 306 av.
+00:00:05,110 --> 00:00:07,437
+Howe a accosté. Plus de 30 000 soldats
 
 4
-00:00:09,942 --> 00:00:12,589
-J.-C., Démétrios, fils d’Antigone,
+00:00:07,509 --> 00:00:09,531
+britanniques, menés par le duc de
 
 5
-00:00:12,670 --> 00:00:15,707
-débarqua à Chypre avec 70 navires et 30
+00:00:09,593 --> 00:00:12,105
+Marlborough et Lord Sackville, ont marché
 
 6
-00:00:15,801 --> 00:00:19,070
-000 hommes, visant à s’emparer de l’île du
+00:00:12,182 --> 00:00:14,571
+sur la plage bretonne. Le plan d’assaut
 
 7
-00:00:19,172 --> 00:00:21,896
-frère de Ptolémée, Ménélas. Ménélas
+00:00:14,645 --> 00:00:16,973
+sur la ville a été abandonné, mais les
 
 8
-00:00:21,981 --> 00:00:24,939
-tenait la ville fortifiée de Salamine,
+00:00:17,045 --> 00:00:19,005
+marins ont transformé le port en
 
 9
-00:00:25,031 --> 00:00:27,911
-tandis que Ptolémée pressait avec une
+00:00:19,066 --> 00:00:21,638
+cimetière. En sept jours, ils ont incendié
 
 10
-00:00:28,000 --> 00:00:30,881
-flotte de secours de 120 vaisseaux de
+00:00:21,718 --> 00:00:24,107
+ou capturé plus de 30 navires marchands
 
 11
-00:00:30,970 --> 00:00:33,772
-guerre. Démétrios divisa ses forces,
+00:00:24,180 --> 00:00:26,018
+français, paralysant une ligne
 
 12
-00:00:33,859 --> 00:00:37,051
-laissant une petite garde pour Ménélas et
+00:00:26,075 --> 00:00:28,525
+d’approvisionnement vitale. Les défenses
 
 13
-00:00:37,150 --> 00:00:40,186
-concentrant 90 navires contre Ptolémée.
+00:00:28,601 --> 00:00:30,928
+françaises, 12 000 hommes, observaient
 
 14
-00:00:40,280 --> 00:00:43,316
-L’affrontement fut brutal : il coula ou
+00:00:31,000 --> 00:00:33,451
+impuissantes le bombardement britannique
 
 15
-00:00:43,410 --> 00:00:46,524
-captura 80 vaisseaux ennemis et força la
-
-16
-00:00:46,621 --> 00:00:49,034
-retraite de l’armée égyptienne.
+00:00:33,526 --> 00:00:34,016
+du quai.

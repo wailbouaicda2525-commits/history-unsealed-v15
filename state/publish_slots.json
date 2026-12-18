@@ -646,5 +646,17 @@
     "run_id": "50296462961",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-18-16": {
+    "slot": "2026-12-18-16",
+    "published_utc": "2026-12-18T16:54:42Z",
+    "slot_start_utc": "2026-12-18T16:00:00Z",
+    "slot_end_utc": "2026-12-18T20:00:00Z",
+    "video_id": "BAQ9WyqXmLs",
+    "facebook_reel_id": "1660013425051734",
+    "title": "British Fleet Burns French Shipping in One Week",
+    "run_id": "50339704389",
+    "trigger": "api_cron",
+    "forced": false
   }
 }

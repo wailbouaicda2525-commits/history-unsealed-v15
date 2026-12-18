@@ -1,8 +1,8 @@
 {
-  "title": "SAVED CYPRUS",
-  "kicker": "306 BC",
-  "subject": "/tmp/v20_daily_work/images/arch_05.jpg",
-  "seed": 1944576,
+  "title": "BRITISH RAID",
+  "kicker": "JUNE 1758",
+  "subject": "/tmp/v20_daily_work/poster_ai_subject.png",
+  "seed": 1758576,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
