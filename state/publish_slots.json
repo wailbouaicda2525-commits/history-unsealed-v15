@@ -658,5 +658,17 @@
     "run_id": "50339704389",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-18-20": {
+    "slot": "2026-12-18-20",
+    "published_utc": "2026-12-18T21:02:50Z",
+    "slot_start_utc": "2026-12-18T20:00:00Z",
+    "slot_end_utc": "2026-12-19T00:00:00Z",
+    "video_id": "H5__TrKDW8w",
+    "facebook_reel_id": "1855411945603833",
+    "title": "Why One Broken Cannon Crushed France in 1641",
+    "run_id": "50383158189",
+    "trigger": "api_cron",
+    "forced": false
   }
 }

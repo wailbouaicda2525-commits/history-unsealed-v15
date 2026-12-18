@@ -1,59 +1,71 @@
 1
-00:00:00,500 --> 00:00:02,460
-À trois secondes des falaises de
+00:00:00,549 --> 00:00:03,068
+Trois coups de canon retentirent, et
 
 2
-00:00:02,521 --> 00:00:05,032
-Saint‑Malo, la flotte de l’amiral Richard
+00:00:03,146 --> 00:00:05,946
+l’aile droite française s’effondra. Le 6
 
 3
-00:00:05,110 --> 00:00:07,437
-Howe a accosté. Plus de 30 000 soldats
+00:00:06,032 --> 00:00:08,692
+juillet 1641, près de Sedan, le duc de
 
 4
-00:00:07,509 --> 00:00:09,531
-britanniques, menés par le duc de
+00:00:08,774 --> 00:00:11,644
+Châtillon menait 12 000 hommes contre une
 
 5
-00:00:09,593 --> 00:00:12,105
-Marlborough et Lord Sackville, ont marché
+00:00:11,732 --> 00:00:14,392
+force impérial‑espagnole de 9 000 sous
 
 6
-00:00:12,182 --> 00:00:14,571
-sur la plage bretonne. Le plan d’assaut
+00:00:14,474 --> 00:00:16,854
+Lamboy, renforcée par des rebelles
 
 7
-00:00:14,645 --> 00:00:16,973
-sur la ville a été abandonné, mais les
+00:00:16,927 --> 00:00:19,797
+français dirigés par le comte de Soissons
 
 8
-00:00:17,045 --> 00:00:19,005
-marins ont transformé le port en
+00:00:19,886 --> 00:00:22,685
+et Bouillon. L’artillerie lourde déchira
 
 9
-00:00:19,066 --> 00:00:21,638
-cimetière. En sept jours, ils ont incendié
+00:00:22,772 --> 00:00:25,641
+la ligne française, la cavalerie chargea,
 
 10
-00:00:21,718 --> 00:00:24,107
-ou capturé plus de 30 navires marchands
+00:00:25,730 --> 00:00:28,460
+tuant des milliers. Soissons tomba dans
 
 11
-00:00:24,180 --> 00:00:26,018
-français, paralysant une ligne
+00:00:28,544 --> 00:00:31,484
+les derniers instants, pistolet à la main,
 
 12
-00:00:26,075 --> 00:00:28,525
-d’approvisionnement vitale. Les défenses
+00:00:31,574 --> 00:00:34,304
+sa mort scella la défaite. Les rebelles
 
 13
-00:00:28,601 --> 00:00:30,928
-françaises, 12 000 hommes, observaient
+00:00:34,388 --> 00:00:37,118
+perdirent à peine 200 hommes tandis que
 
 14
-00:00:31,000 --> 00:00:33,451
-impuissantes le bombardement britannique
+00:00:37,202 --> 00:00:40,002
+les Français en perdirent plus de 3 000.
 
 15
-00:00:33,526 --> 00:00:34,016
-du quai.
+00:00:40,089 --> 00:00:41,978
+La bataille ne changea rien
+
+16
+00:00:42,037 --> 00:00:44,906
+stratégiquement, mais elle montra comment
+
+17
+00:00:44,995 --> 00:00:47,795
+un seul canon cassé pouvait anéantir une
+
+18
+00:00:47,881 --> 00:00:48,301
+armée.

@@ -1,8 +1,8 @@
 {
-  "title": "BRITISH RAID",
-  "kicker": "JUNE 1758",
-  "subject": "/tmp/v20_daily_work/poster_ai_subject.png",
-  "seed": 1758576,
+  "title": "ONE CANNON",
+  "kicker": "JULY 1641",
+  "subject": "/tmp/v20_daily_work/images/arch_02.jpg",
+  "seed": 1641576,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {

@@ -1,63 +1,75 @@
 1
-00:00:00,500 --> 00:00:02,760
-Drei Sekunden von den Klippen Saint‑Malos
+00:00:00,549 --> 00:00:02,931
+Drei Kanonenschüsse hallten, und die
 
 2
-00:00:02,830 --> 00:00:05,146
-aus schlich die Flotte von Admiral Richard
+00:00:03,005 --> 00:00:05,785
+rechte französische Flanke brach zusammen.
 
 3
-00:00:05,217 --> 00:00:07,147
-Howe an Land. Über 30 000 britische
+00:00:05,871 --> 00:00:08,452
+Am 6. Juli 1641, bei Sedan, standen die
 
 4
-00:00:07,206 --> 00:00:09,081
-Soldaten, angeführt vom Herzog von
+00:00:08,532 --> 00:00:10,981
+12 000 Mann des Herzogs von Châtillon
 
 5
-00:00:09,139 --> 00:00:10,848
-Marlborough und Lord Sackville,
+00:00:11,057 --> 00:00:13,638
+einer kaiserlich‑spanischen Streitmacht
 
 6
-00:00:10,900 --> 00:00:13,161
-marschierten zum bretonischen Strand. Der
+00:00:13,718 --> 00:00:15,902
+von 9 000 unter Lamboy gegenüber,
 
 7
-00:00:13,231 --> 00:00:15,050
-Plan, die Stadt zu stürmen, wurde
+00:00:15,970 --> 00:00:18,485
+unterstützt von französischen Rebellen
 
 8
-00:00:15,106 --> 00:00:17,366
-verworfen, doch die Seeleute verwandelten
+00:00:18,563 --> 00:00:21,277
+unter dem Comte de Soissons und Bouillon.
 
 9
-00:00:17,436 --> 00:00:19,752
-den Hafen in einen Friedhof. Innerhalb von
+00:00:21,361 --> 00:00:23,942
+Schweres Artilleriefeuer riss durch die
 
 10
-00:00:19,823 --> 00:00:21,973
-sieben Tagen verbrannten oder eroberten
+00:00:24,022 --> 00:00:26,537
+französische Linie, und die Kavallerie
 
 11
-00:00:22,040 --> 00:00:23,583
-sie mehr als 30 französische
+00:00:26,615 --> 00:00:29,130
+stürmte vor, tötete Tausende. Soissons
 
 12
-00:00:23,631 --> 00:00:25,836
-Handelsschiffe und schwächten damit eine
+00:00:29,208 --> 00:00:31,855
+fiel in den letzten Momenten, Pistole in
 
 13
-00:00:25,904 --> 00:00:28,220
-wichtige Nachschublinie. Die französischen
+00:00:31,937 --> 00:00:34,122
+der Hand, sein Tod besiegelte die
 
 14
-00:00:28,291 --> 00:00:30,497
-Verteidigungen, 12 000 Mann stark, sahen
+00:00:34,189 --> 00:00:36,969
+Niederlage. Die Rebellen erlitten kaum 200
 
 15
-00:00:30,565 --> 00:00:32,770
-hilflos zu, während die britische Marine
+00:00:37,055 --> 00:00:39,570
+Verluste, während die Franzosen über 3
 
 16
-00:00:32,838 --> 00:00:33,996
-den Kai bombardierte.
+00:00:39,648 --> 00:00:41,898
+000 verloren. Die Schlacht änderte
+
+17
+00:00:41,968 --> 00:00:44,682
+strategisch nichts, zeigte aber, wie eine
+
+18
+00:00:44,766 --> 00:00:46,950
+einzige kaputte Kanone eine Armee
+
+19
+00:00:47,018 --> 00:00:48,275
+zerschmettern kann.
