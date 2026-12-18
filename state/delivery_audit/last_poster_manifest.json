@@ -1,8 +1,8 @@
 {
-  "title": "THE QUIET",
-  "kicker": "1990\u20111999",
-  "subject": "/tmp/v20_daily_work/images/arch_01.jpg",
-  "seed": 1990576,
+  "title": "SAVED CYPRUS",
+  "kicker": "306 BC",
+  "subject": "/tmp/v20_daily_work/images/arch_05.jpg",
+  "seed": 1944576,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {

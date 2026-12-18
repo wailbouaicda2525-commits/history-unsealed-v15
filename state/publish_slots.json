@@ -634,5 +634,17 @@
     "run_id": "50193706268",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-18-12": {
+    "slot": "2026-12-18-12",
+    "published_utc": "2026-12-18T12:58:51Z",
+    "slot_start_utc": "2026-12-18T12:00:00Z",
+    "slot_end_utc": "2026-12-18T16:00:00Z",
+    "video_id": "8Xv3zTxaQgk",
+    "facebook_reel_id": "1068333592957564",
+    "title": "How Demetrius Turned a Tiny Fleet Into a Hellenistic Empire",
+    "run_id": "50296462961",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
