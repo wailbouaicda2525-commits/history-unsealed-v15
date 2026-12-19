@@ -2769,5 +2769,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_zierikzee",
+    "date": "2026-12-19",
+    "title": "How One Tiny Fleet Turned the Tide of a Medieval War",
+    "video_id": "WGX-SiuDYBg",
+    "facebook_reel_id": "970538585996842",
+    "voice": "en-CA-ClaraNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
