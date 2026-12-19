@@ -2724,5 +2724,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_long_tan",
+    "date": "2026-12-19",
+    "title": "108 Australians vs a Viet Cong Regiment in Monsoon Hell",
+    "video_id": "3qraCY14_w0",
+    "facebook_reel_id": "1481019416832164",
+    "voice": "en-US-EricNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
