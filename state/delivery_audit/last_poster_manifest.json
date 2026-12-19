@@ -1,8 +1,8 @@
 {
-  "title": "MONSOON",
-  "kicker": "AUG 1966",
+  "title": "THE BATTLE OF",
+  "kicker": "AUG 1304",
   "subject": "/tmp/v20_daily_work/images/arch_02.jpg",
-  "seed": 1966608,
+  "seed": 1944608,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
