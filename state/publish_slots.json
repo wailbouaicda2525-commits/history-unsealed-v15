@@ -682,5 +682,17 @@
     "run_id": "50419170654",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-19-12": {
+    "slot": "2026-12-19-12",
+    "published_utc": "2026-12-19T12:54:41Z",
+    "slot_start_utc": "2026-12-19T12:00:00Z",
+    "slot_end_utc": "2026-12-19T16:00:00Z",
+    "video_id": "3qraCY14_w0",
+    "facebook_reel_id": "1481019416832164",
+    "title": "108 Australians vs a Viet Cong Regiment in Monsoon Hell",
+    "run_id": "50488083364",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
