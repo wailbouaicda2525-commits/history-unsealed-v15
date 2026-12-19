@@ -2679,5 +2679,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:siege_of_constantinople_1235_1236_",
+    "date": "2026-12-19",
+    "title": "The 1,000-Year Wall That Defeated Two Emperors",
+    "video_id": "QQfED3YkAzs",
+    "facebook_reel_id": "1651726459483573",
+    "voice": "en-US-AriaNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
