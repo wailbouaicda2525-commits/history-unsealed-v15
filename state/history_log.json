@@ -2814,5 +2814,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:operation_dragoon",
+    "date": "2026-12-19",
+    "title": "How One Beach Assault Freed Southern France in 4 Weeks",
+    "video_id": "gRkDZ0-i4a4",
+    "facebook_reel_id": "1068426819621570",
+    "voice": "en-CA-LiamNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
