@@ -1,55 +1,71 @@
 1
-00:00:00,549 --> 00:00:03,336
-Tres horas de olas rompiendo, barcos en
+00:00:00,549 --> 00:00:03,273
+Tres minutos después de que la primera ola
 
 2
-00:00:03,422 --> 00:00:06,282
-llamas y órdenes gritadas decidieron una
+00:00:03,357 --> 00:00:06,017
+rompió, 94 000 tropas aliadas se lanzaron
 
 3
-00:00:06,370 --> 00:00:09,229
-guerra en 1304. El 10 de agosto el conde
+00:00:06,099 --> 00:00:08,758
+a la Côte d'Azur. El Cuerpo VI de EE. UU.
 
 4
-00:00:09,318 --> 00:00:11,962
-de Flandes envió 45 galeras con 5,000
+00:00:08,841 --> 00:00:11,306
+aterrizó en playas desde Saint‑Raphaël
 
 5
-00:00:12,044 --> 00:00:14,903
-hombres al estuario del Escalda. Al otro
+00:00:11,382 --> 00:00:13,976
+hasta Saint‑Tropez, respaldado por 1 300
 
 6
-00:00:14,992 --> 00:00:17,565
-lado, una coalición franco‑holandesa
+00:00:14,057 --> 00:00:16,392
+barcos y 1 200 aviones. Le siguió el
 
 7
-00:00:17,645 --> 00:00:20,146
-reunió 60 embarcaciones, unos 7,000
+00:00:16,464 --> 00:00:18,799
+Ejército francés B, con otros 30 000
 
 8
-00:00:20,224 --> 00:00:23,154
-soldados y algunos cañones tempranos. Los
+00:00:18,871 --> 00:00:21,466
+hombres. El Grupo de Ejércitos alemán G,
 
 9
-00:00:23,245 --> 00:00:25,818
-flamencos intentaron romper la línea
+00:00:21,546 --> 00:00:24,206
+reducido a 55 000 legiones orientales con
 
 10
-00:00:25,898 --> 00:00:28,685
-holandesa en Zierikzee, pero una ráfaga
+00:00:24,288 --> 00:00:26,753
+rifles obsoletos, no pudo responder al
 
 11
-00:00:28,772 --> 00:00:31,631
-repentina volvió sus velas contra ellos.
+00:00:26,829 --> 00:00:28,970
+bombardeo. En 12 días los Aliados
 
 12
-00:00:31,719 --> 00:00:34,364
-Al amanecer del 11, la flota flamenca
+00:00:29,036 --> 00:00:31,760
+capturaron Marsella y Toulon, abriendo dos
 
 13
-00:00:34,446 --> 00:00:37,448
-quedó destrozada, perdiendo 30 barcos y la
+00:00:31,845 --> 00:00:34,180
+puertos de aguas profundas. El 14 de
 
 14
-00:00:37,541 --> 00:00:39,256
-mitad de su tripulación.
+00:00:34,252 --> 00:00:36,652
+septiembre la lucha se estancó en los
+
+15
+00:00:36,726 --> 00:00:39,191
+Vosgos después de que 200 000 soldados
+
+16
+00:00:39,267 --> 00:00:41,992
+aliados empujaran a los alemanes al norte,
+
+17
+00:00:42,076 --> 00:00:44,411
+asegurando el sur de Francia en solo
+
+18
+00:00:44,483 --> 00:00:45,456
+cuatro semanas.

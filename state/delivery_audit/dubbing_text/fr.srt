@@ -1,59 +1,71 @@
 1
-00:00:00,549 --> 00:00:03,219
-Trois heures de vagues fracassantes, de
+00:00:00,549 --> 00:00:03,277
+Trois minutes après le premier ressac, 94
 
 2
-00:00:03,302 --> 00:00:06,041
-navires en flammes et d’ordres criés ont
+00:00:03,361 --> 00:00:05,824
+000 soldats alliés ont envahi la Côte
 
 3
-00:00:06,126 --> 00:00:08,865
-décidé d’une guerre en 1304. Le 10 août,
+00:00:05,900 --> 00:00:08,562
+d'Azur. Le VI Corps américain a débarqué
 
 4
-00:00:08,950 --> 00:00:11,484
-le comte de Flandre envoya 45 galères
+00:00:08,644 --> 00:00:10,574
+des plages de Saint‑Raphaël à
 
 5
-00:00:11,563 --> 00:00:14,370
-transportant 5 000 hommes dans l’estuaire
+00:00:10,634 --> 00:00:13,429
+Saint‑Tropez, soutenu par 1 300 navires et
 
 6
-00:00:14,457 --> 00:00:16,717
-de l’Escaut. De l’autre côté, une
+00:00:13,515 --> 00:00:15,978
+1 200 avions. L'Armée française B est
 
 7
-00:00:16,787 --> 00:00:19,663
-coalition franco‑néerlandaise rassembla 60
+00:00:16,054 --> 00:00:18,849
+arrivée, ajoutant 30 000 hommes. Le groupe
 
 8
-00:00:19,752 --> 00:00:22,149
-vaisseaux, environ 7 000 soldats et
+00:00:18,935 --> 00:00:21,331
+d'Armées allemand G, réduit à 55 000
 
 9
-00:00:22,223 --> 00:00:24,826
-quelques premiers canons. Les Flamands
+00:00:21,405 --> 00:00:24,200
+légions d'ost, armées de fusils obsolètes,
 
 10
-00:00:24,906 --> 00:00:27,714
-tentèrent de percer la ligne néerlandaise
+00:00:24,287 --> 00:00:26,816
+ne pouvait pas répondre au barrage. En
 
 11
-00:00:27,801 --> 00:00:30,335
-à Zierikzee, mais une rafale soudaine
+00:00:26,894 --> 00:00:29,223
+douze jours, les Alliés ont capturé
 
 12
-00:00:30,413 --> 00:00:33,153
-tourna leurs voiles contre eux. À l’aube
+00:00:29,295 --> 00:00:32,090
+Marseille et Toulon, ouvrant deux ports en
 
 13
-00:00:33,237 --> 00:00:35,908
-du 11, la flotte flamande était brisée,
+00:00:32,177 --> 00:00:34,439
+eau profonde. Le 14 septembre, les
 
 14
-00:00:35,991 --> 00:00:38,593
-perdant 30 bateaux et la moitié de son
+00:00:34,509 --> 00:00:37,105
+combats se sont arrêtés dans les Vosges
 
 15
-00:00:38,674 --> 00:00:39,290
-équipage.
+00:00:37,185 --> 00:00:39,714
+après que 200 000 soldats alliés aient
+
+16
+00:00:39,792 --> 00:00:42,055
+poussé les Allemands vers le nord,
+
+17
+00:00:42,125 --> 00:00:44,787
+sécurisant le Sud de la France en quatre
+
+18
+00:00:44,869 --> 00:00:45,468
+semaines.

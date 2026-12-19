@@ -706,5 +706,17 @@
     "run_id": "50511900677",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-19-20": {
+    "slot": "2026-12-19-20",
+    "published_utc": "2026-12-19T21:03:47Z",
+    "slot_start_utc": "2026-12-19T20:00:00Z",
+    "slot_end_utc": "2026-12-20T00:00:00Z",
+    "video_id": "gRkDZ0-i4a4",
+    "facebook_reel_id": "1068426819621570",
+    "title": "How One Beach Assault Freed Southern France in 4 Weeks",
+    "run_id": "50536678104",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
