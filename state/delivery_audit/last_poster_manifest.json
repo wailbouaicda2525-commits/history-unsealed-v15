@@ -1,8 +1,8 @@
 {
-  "title": "THE BEACH",
-  "kicker": "AUG 1944",
-  "subject": "/tmp/v20_daily_work/poster_ai_subject.png",
-  "seed": 1944608,
+  "title": "THE BATTLE OF",
+  "kicker": "1274 BCE",
+  "subject": "/tmp/v20_daily_work/images/arch_01.jpg",
+  "seed": 1274640,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {

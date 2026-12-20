@@ -1,71 +1,63 @@
 1
-00:00:00,549 --> 00:00:03,277
-Trois minutes après le premier ressac, 94
+00:00:00,549 --> 00:00:03,504
+Six 000 chars tonnaient la plaine de
 
 2
-00:00:03,361 --> 00:00:05,824
-000 soldats alliés ont envahi la Côte
+00:00:03,596 --> 00:00:06,551
+l’Oronte, et un signal mal lu envoya
 
 3
-00:00:05,900 --> 00:00:08,562
-d'Azur. Le VI Corps américain a débarqué
+00:00:06,643 --> 00:00:09,927
+l’aile droite de Ramsès II dans un piège
 
 4
-00:00:08,644 --> 00:00:10,574
-des plages de Saint‑Raphaël à
+00:00:10,028 --> 00:00:13,476
+mortel. Le roi égyptien, après avoir saisi
 
 5
-00:00:10,634 --> 00:00:13,429
-Saint‑Tropez, soutenu par 1 300 navires et
+00:00:13,583 --> 00:00:16,375
+Amurru, marchait sur le territoire
 
 6
-00:00:13,515 --> 00:00:15,978
-1 200 avions. L'Armée française B est
+00:00:16,461 --> 00:00:19,909
+hittite avec environ 3 000 chars et 20 000
 
 7
-00:00:16,054 --> 00:00:18,849
-arrivée, ajoutant 30 000 hommes. Le groupe
+00:00:20,016 --> 00:00:23,300
+fantassins. Muwatalli II répliqua avec 2
 
 8
-00:00:18,935 --> 00:00:21,331
-d'Armées allemand G, réduit à 55 000
+00:00:23,401 --> 00:00:26,767
+500 chars et 15 000 soldats d’infanterie,
 
 9
-00:00:21,405 --> 00:00:24,200
-légions d'ost, armées de fusils obsolètes,
+00:00:26,872 --> 00:00:30,156
+plaçant ses troupes derrière une colline
 
 10
-00:00:24,287 --> 00:00:26,816
-ne pouvait pas répondre au barrage. En
+00:00:30,257 --> 00:00:33,705
+près du lac de Homs. Lorsque l’avant-garde
 
 11
-00:00:26,894 --> 00:00:29,223
-douze jours, les Alliés ont capturé
+00:00:33,812 --> 00:00:36,686
+égyptienne avança, les Hittites les
 
 12
-00:00:29,295 --> 00:00:32,090
-Marseille et Toulon, ouvrant deux ports en
+00:00:36,774 --> 00:00:40,223
+enveloppèrent, forçant Ramsès à une charge
 
 13
-00:00:32,177 --> 00:00:34,439
-eau profonde. Le 14 septembre, les
+00:00:40,329 --> 00:00:43,613
+personnelle désespérée. Sa garde d’élite
 
 14
-00:00:34,509 --> 00:00:37,105
-combats se sont arrêtés dans les Vosges
+00:00:43,715 --> 00:00:46,753
+brisa le cercle, et une arrière-garde
 
 15
-00:00:37,185 --> 00:00:39,714
-après que 200 000 soldats alliés aient
+00:00:46,847 --> 00:00:49,802
+arriva juste à temps pour retirer la
 
 16
-00:00:39,792 --> 00:00:42,055
-poussé les Allemands vers le nord,
-
-17
-00:00:42,125 --> 00:00:44,787
-sécurisant le Sud de la France en quatre
-
-18
-00:00:44,869 --> 00:00:45,468
-semaines.
+00:00:49,894 --> 00:00:50,386
+ligne.

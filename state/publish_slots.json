@@ -718,5 +718,17 @@
     "run_id": "50536678104",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-20-00": {
+    "slot": "2026-12-20-00",
+    "published_utc": "2026-12-20T01:18:28Z",
+    "slot_start_utc": "2026-12-20T00:00:00Z",
+    "slot_end_utc": "2026-12-20T04:00:00Z",
+    "video_id": "urSEmrhGjtQ",
+    "facebook_reel_id": "1137556712441406",
+    "title": "6,000 Chariots Collide: The Battle That Split Two Empires",
+    "run_id": "50560137507",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
