@@ -1,67 +1,75 @@
 1
-00:00:00,500 --> 00:00:02,856
-Quatre jours après la percée de Normandie,
+00:00:00,549 --> 00:00:03,295
+Du 11 au 29 novembre 1944, la rive droite
 
 2
-00:00:02,929 --> 00:00:05,174
-les planificateurs alliés ont dû choisir
+00:00:03,380 --> 00:00:06,126
+du Danube s’est transformée en fournaise.
 
 3
-00:00:05,243 --> 00:00:07,038
-: contourner le port fortifié de
+00:00:06,211 --> 00:00:08,958
+Le Front ukrainien Sud‑2 soviétique et la
 
 4
-00:00:07,094 --> 00:00:09,450
-Saint‑Malo ou le prendre de force. Ils ont
+00:00:09,043 --> 00:00:11,655
+3e armée partisana yougoslave ont lancé
 
 5
-00:00:09,523 --> 00:00:11,543
-opté pour l’assaut. Du 4 au 17 août,
+00:00:11,736 --> 00:00:14,349
+120 000 hommes le long d’un front de 20
 
 6
-00:00:11,606 --> 00:00:13,906
-trois divisions d’infanterie américaines,
+00:00:14,429 --> 00:00:16,774
+kilomètres, soutenus par 600 pièces
 
 7
-00:00:13,977 --> 00:00:16,334
-soutenues par l’artillerie libre‑française
+00:00:16,847 --> 00:00:19,593
+d’artillerie. Les 45 000 défenseurs de la
 
 8
-00:00:16,407 --> 00:00:18,258
-et britannique, ont frappé 12 000
+00:00:19,678 --> 00:00:22,022
+Wehrmacht, renforcés par des unités
 
 9
-00:00:18,315 --> 00:00:20,560
-défenseurs allemands retranchés dans les
+00:00:22,095 --> 00:00:24,908
+croates et hongroises, ont combattu chaque
 
 10
-00:00:20,629 --> 00:00:22,761
-murs séculaires et les forts du Mur de
+00:00:24,995 --> 00:00:27,541
+mètre du terrain inondé. Traversées de
 
 11
-00:00:22,827 --> 00:00:25,127
-l’Atlantique. Les bombardiers ont rasé la
+00:00:27,620 --> 00:00:30,366
+rivière, raids nocturnes et bombardements
 
 12
-00:00:25,199 --> 00:00:27,218
-citadelle, tandis que les ingénieurs
+00:00:30,451 --> 00:00:32,930
+incessants ont fait de l’eau un piège
 
 13
-00:00:27,281 --> 00:00:29,581
-déblayaient les décombres pour les chars.
+00:00:33,006 --> 00:00:35,552
+mortel. Le 29, la ligne de l’Axe s’est
 
 14
-00:00:29,652 --> 00:00:32,009
-Le dernier bunker continental est tombé le
+00:00:35,631 --> 00:00:38,176
+effondrée, ouvrant la voie à Zagreb et
 
 15
-00:00:32,082 --> 00:00:34,270
-17 août, mais une garnison obstinée sur
+00:00:38,255 --> 00:00:40,800
+mettant fin à l’impasse syrmienne. Les
 
 16
-00:00:34,338 --> 00:00:36,470
-l’île de Cézembre a résisté jusqu’au 2
+00:00:40,879 --> 00:00:43,157
+pertes ont dépassé 30 000, mais la
 
 17
-00:00:36,536 --> 00:00:37,097
-septembre.
+00:00:43,227 --> 00:00:45,505
+victoire a remodelé les Balkans et
+
+18
+00:00:45,575 --> 00:00:47,987
+accéléré la fin de la guerre dans la
+
+19
+00:00:48,061 --> 00:00:48,530
+région.

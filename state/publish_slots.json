@@ -742,5 +742,17 @@
     "run_id": "50651151442",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-20-20": {
+    "slot": "2026-12-20-20",
+    "published_utc": "2026-12-20T21:02:13Z",
+    "slot_start_utc": "2026-12-20T20:00:00Z",
+    "slot_end_utc": "2026-12-21T00:00:00Z",
+    "video_id": "K44Y4KOpD0s",
+    "facebook_reel_id": "1165404812550465",
+    "title": "How a 20‑km River Became Yugoslavia’s Turning Point",
+    "run_id": "50676714374",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
