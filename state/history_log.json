@@ -2904,5 +2904,49 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_saint_malo",
+    "date": "2026-12-20",
+    "title": "Why the Allies Risked a Fortress Town in August 1944",
+    "video_id": "R4eAomWZdJY",
+    "facebook_reel_id": "2628043421032195",
+    "voice": "en-AU-WilliamNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
