@@ -2859,5 +2859,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_kadesh",
+    "date": "2026-12-20",
+    "title": "6,000 Chariots Collide: The Battle That Split Two Empires",
+    "video_id": "urSEmrhGjtQ",
+    "facebook_reel_id": "1137556712441406",
+    "voice": "en-US-RogerNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "voice": "en-CA-LiamNeural",
-  "event_id": "ww:operation_dragoon",
+  "voice": "en-US-RogerNeural",
+  "event_id": "ww:battle_of_kadesh",
   "pool_size": 20
 }
