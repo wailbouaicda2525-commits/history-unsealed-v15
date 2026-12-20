@@ -730,5 +730,17 @@
     "run_id": "50560137507",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-20-16": {
+    "slot": "2026-12-20-16",
+    "published_utc": "2026-12-20T16:57:06Z",
+    "slot_start_utc": "2026-12-20T16:00:00Z",
+    "slot_end_utc": "2026-12-20T20:00:00Z",
+    "video_id": "R4eAomWZdJY",
+    "facebook_reel_id": "2628043421032195",
+    "title": "Why the Allies Risked a Fortress Town in August 1944",
+    "run_id": "50651151442",
+    "trigger": "api_cron",
+    "forced": false
   }
 }

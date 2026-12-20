@@ -1,8 +1,8 @@
 {
   "title": "THE BATTLE OF",
-  "kicker": "1274 BCE",
+  "kicker": "AUG 1944",
   "subject": "/tmp/v20_daily_work/images/arch_01.jpg",
-  "seed": 1274640,
+  "seed": 1944640,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {

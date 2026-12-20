@@ -1,63 +1,67 @@
 1
-00:00:00,549 --> 00:00:03,504
-Six 000 chars tonnaient la plaine de
+00:00:00,500 --> 00:00:02,856
+Quatre jours après la percée de Normandie,
 
 2
-00:00:03,596 --> 00:00:06,551
-l’Oronte, et un signal mal lu envoya
+00:00:02,929 --> 00:00:05,174
+les planificateurs alliés ont dû choisir
 
 3
-00:00:06,643 --> 00:00:09,927
-l’aile droite de Ramsès II dans un piège
+00:00:05,243 --> 00:00:07,038
+: contourner le port fortifié de
 
 4
-00:00:10,028 --> 00:00:13,476
-mortel. Le roi égyptien, après avoir saisi
+00:00:07,094 --> 00:00:09,450
+Saint‑Malo ou le prendre de force. Ils ont
 
 5
-00:00:13,583 --> 00:00:16,375
-Amurru, marchait sur le territoire
+00:00:09,523 --> 00:00:11,543
+opté pour l’assaut. Du 4 au 17 août,
 
 6
-00:00:16,461 --> 00:00:19,909
-hittite avec environ 3 000 chars et 20 000
+00:00:11,606 --> 00:00:13,906
+trois divisions d’infanterie américaines,
 
 7
-00:00:20,016 --> 00:00:23,300
-fantassins. Muwatalli II répliqua avec 2
+00:00:13,977 --> 00:00:16,334
+soutenues par l’artillerie libre‑française
 
 8
-00:00:23,401 --> 00:00:26,767
-500 chars et 15 000 soldats d’infanterie,
+00:00:16,407 --> 00:00:18,258
+et britannique, ont frappé 12 000
 
 9
-00:00:26,872 --> 00:00:30,156
-plaçant ses troupes derrière une colline
+00:00:18,315 --> 00:00:20,560
+défenseurs allemands retranchés dans les
 
 10
-00:00:30,257 --> 00:00:33,705
-près du lac de Homs. Lorsque l’avant-garde
+00:00:20,629 --> 00:00:22,761
+murs séculaires et les forts du Mur de
 
 11
-00:00:33,812 --> 00:00:36,686
-égyptienne avança, les Hittites les
+00:00:22,827 --> 00:00:25,127
+l’Atlantique. Les bombardiers ont rasé la
 
 12
-00:00:36,774 --> 00:00:40,223
-enveloppèrent, forçant Ramsès à une charge
+00:00:25,199 --> 00:00:27,218
+citadelle, tandis que les ingénieurs
 
 13
-00:00:40,329 --> 00:00:43,613
-personnelle désespérée. Sa garde d’élite
+00:00:27,281 --> 00:00:29,581
+déblayaient les décombres pour les chars.
 
 14
-00:00:43,715 --> 00:00:46,753
-brisa le cercle, et une arrière-garde
+00:00:29,652 --> 00:00:32,009
+Le dernier bunker continental est tombé le
 
 15
-00:00:46,847 --> 00:00:49,802
-arriva juste à temps pour retirer la
+00:00:32,082 --> 00:00:34,270
+17 août, mais une garnison obstinée sur
 
 16
-00:00:49,894 --> 00:00:50,386
-ligne.
+00:00:34,338 --> 00:00:36,470
+l’île de Cézembre a résisté jusqu’au 2
+
+17
+00:00:36,536 --> 00:00:37,097
+septembre.
