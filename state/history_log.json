@@ -3083,5 +3083,49 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_ankara",
+    "date": "2026-12-21",
+    "title": "How One Sultan\u2019s Capture Shattered an Empire",
+    "video_id": "p_grsaNacnk",
+    "facebook_reel_id": "28875738938771933",
+    "voice": "en-GB-SoniaNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
