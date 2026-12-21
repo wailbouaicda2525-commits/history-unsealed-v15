@@ -1,18 +1,18 @@
 {
   "brand": "history_unsealed",
-  "updated_utc": "2026-12-20T15:14:53Z",
+  "updated_utc": "2026-12-21T00:24:03Z",
   "source_short_id": "ys77lhUAuRw",
   "source_short_title": "40,000 French Soldiers Held the Line and Saved Dunkirk #Shorts",
   "source_short_views": 57,
-  "source_short_vpd": 8.0,
+  "source_short_vpd": 7.6,
   "consumed": false,
-  "wiki_or_topic_keyword": "Battle of Dunkirk French Defense",
-  "expanded_angle": "Explore how the 40,000 French soldiers of the 12th Motorized Infantry Division held a crucial defensive line against the German blitzkrieg, buying precious time for the evacuation at Dunkirk, and examine the strategic missteps that led to their sacrifice being largely erased from mainstream histories.",
-  "cold_open_12s_script": "In just twelve seconds: \"While the world watches the heroic British evacuation, a hidden legion of 40,000 French troops stood firm—storming German tanks, holding the line, and silently shaping the fate of Dunkirk. Their story was buried, until now.\"",
+  "wiki_or_topic_keyword": "Dunkirk evacuation",
+  "expanded_angle": "Explore the forgotten 40,000 French soldiers who remained behind to cover the British withdrawal, sacrificing their chance at rescue to hold the line against the Wehrmacht. Reveal how their desperate, unsung defense bought the critical hours needed for Operation Dynamo to succeed, fundamentally altering the outcome of the war.",
+  "cold_open_12s_script": "While 338,000 British soldiers fled to safety, 40,000 French troops were abandoned to die. Their silent sacrifice bought the hours that saved the war, a truth history has dangerously ignored for eighty years.",
   "titles_abc": [
-    "The Forgotten French Front at Dunkirk: 40,000 Heroes",
-    "How 40,000 French Soldiers Saved Dunkirk – Untold History",
-    "Dunkirk’s Secret Shield: The French Soldiers Who Held the Line"
+    "The 40,000 French Soldiers Who Saved Dunkirk",
+    "Why 40,000 French Soldiers Were Left to Die",
+    "The Dunkirk Lie: How 40,000 Saved the War"
   ],
-  "bridge_comment_for_short": "Wow! That was just the tip of the iceberg – discover the full, untold saga of the 40,000 French soldiers who saved Dunkirk in our deep‑dive episode here: {LONG_URL}"
+  "bridge_comment_for_short": "The full story of the 40,000 forgotten heroes is finally here: {LONG_URL}"
 }
