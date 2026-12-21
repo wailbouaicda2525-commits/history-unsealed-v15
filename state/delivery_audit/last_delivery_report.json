@@ -3,25 +3,25 @@
   "platforms": {
     "youtube_shorts": {
       "video": "1080x1920",
-      "seconds": 62.87,
+      "seconds": 51.23,
       "ceiling": 180.0,
       "ok": true,
       "poster": "1080x1920",
-      "poster_mb": 0.58,
+      "poster_mb": 0.51,
       "poster_ok": true
     },
     "facebook_reels": {
       "video": "1080x1920",
-      "seconds": 53.87,
+      "seconds": 42.73,
       "ceiling": 90.0,
       "ok": true,
       "poster": "1080x1920",
-      "poster_mb": 0.74,
+      "poster_mb": 0.45,
       "poster_ok": true
     },
     "youtube_thumbnail": {
       "poster": "1280x720",
-      "poster_mb": 0.37,
+      "poster_mb": 0.24,
       "poster_ok": true
     },
     "facebook_feed": {
