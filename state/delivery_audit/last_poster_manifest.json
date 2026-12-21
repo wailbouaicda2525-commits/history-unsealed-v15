@@ -1,8 +1,8 @@
 {
-  "title": "BATINA 1944",
-  "kicker": "NOV 1944",
+  "title": "THREE RAMS",
+  "kicker": "MAY 1862",
   "subject": "/tmp/v20_daily_work/images/arch_03.jpg",
-  "seed": 1944640,
+  "seed": 1862672,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
