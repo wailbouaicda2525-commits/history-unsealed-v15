@@ -2993,5 +2993,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_plum_point_bend",
+    "date": "2026-12-21",
+    "title": "How Three Confederate Rams Sank a Union Ironclad in Minutes",
+    "video_id": "I06RpXx3ygI",
+    "facebook_reel_id": "1174865068619889",
+    "voice": "en-US-GuyNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
