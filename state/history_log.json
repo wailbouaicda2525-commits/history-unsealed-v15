@@ -3038,5 +3038,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_shizugatake",
+    "date": "2026-12-21",
+    "title": "How One Samurai\u2019s Defiance Changed Japan Forever",
+    "video_id": "pHDeSwFjYys",
+    "facebook_reel_id": "1523482139656479",
+    "voice": "en-US-ChristopherNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
