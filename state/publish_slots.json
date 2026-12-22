@@ -838,5 +838,17 @@
     "run_id": "51111381282",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-22-20": {
+    "slot": "2026-12-22-20",
+    "published_utc": "2026-12-22T20:56:17Z",
+    "slot_start_utc": "2026-12-22T20:00:00Z",
+    "slot_end_utc": "2026-12-23T00:00:00Z",
+    "video_id": "WuAYopQJAio",
+    "facebook_reel_id": "2244226966305556",
+    "title": "Tennis Court on a Ridge Halted Japan’s 1944 India Invasion",
+    "run_id": "51163442682",
+    "trigger": "api_cron",
+    "forced": false
   }
 }

@@ -1,8 +1,8 @@
 {
-  "title": "NELSON'S",
-  "kicker": "OCT 1805",
-  "subject": "/tmp/v20_daily_work/images/arch_03.jpg",
-  "seed": 1805704,
+  "title": "THE TENNIS",
+  "kicker": "APR 1944",
+  "subject": "/tmp/v20_daily_work/images/arch_04.jpg",
+  "seed": 1944704,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
