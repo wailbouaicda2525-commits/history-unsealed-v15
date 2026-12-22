@@ -3307,5 +3307,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_kohima",
+    "date": "2026-12-22",
+    "title": "Tennis Court on a Ridge Halted Japan\u2019s 1944 India Invasion",
+    "video_id": "WuAYopQJAio",
+    "facebook_reel_id": "2244226966305556",
+    "voice": "en-AU-NatashaNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
