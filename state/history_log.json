@@ -3217,5 +3217,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_the_eurymedon",
+    "date": "2026-12-22",
+    "title": "How Cimon Crushed Persia\u2019s Twin Armada in One Day",
+    "video_id": "BCdnkpKCbU8",
+    "facebook_reel_id": "1854718832340199",
+    "voice": "en-GB-SoniaNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
