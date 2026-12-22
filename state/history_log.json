@@ -3172,5 +3172,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:third_battle_of_the_hook",
+    "date": "2026-12-22",
+    "title": "How 30,000 Men Held the Line at The Hook",
+    "video_id": "q1FGc0-uqfA",
+    "facebook_reel_id": "3417072678502763",
+    "voice": "en-IE-EmilyNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
