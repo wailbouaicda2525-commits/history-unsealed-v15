@@ -1,71 +1,75 @@
 1
-00:00:00,550 --> 00:00:02,948
-Drei Minuten Artilleriefeuer, dann
+00:00:00,549 --> 00:00:02,945
+Drei Sekunden vom persischen Vormarsch
 
 2
-00:00:03,022 --> 00:00:05,913
-starteten die Chinesen eine massive Welle
+00:00:03,020 --> 00:00:05,543
+entfernt, wendete Cimon die Schlacht bei
 
 3
-00:00:06,003 --> 00:00:08,894
-von 25.000 Infanteristen gegen den Hügel,
+00:00:05,621 --> 00:00:07,828
+Eurymedon. Er führte 200 athenische
 
 4
-00:00:08,984 --> 00:00:11,311
-der als The Hook bekannt ist. Die
+00:00:07,897 --> 00:00:10,294
+Triremen in die Flussmündung, traf auf
 
 5
-00:00:11,383 --> 00:00:14,063
-Vereinten Nationen, 30.000 Mann stark,
+00:00:10,368 --> 00:00:12,512
+eine persische Flotte von etwa 250
 
 6
-00:00:14,146 --> 00:00:17,037
-wurden von britischem Brigadier Thomas H.
+00:00:12,579 --> 00:00:14,976
+Schiffen und eine Landarmee von 20 000
 
 7
-00:00:17,127 --> 00:00:19,736
-Jones geführt, während amerikanische,
+00:00:15,050 --> 00:00:17,573
+Mann. Innerhalb von Minuten zerschnitten
 
 8
-00:00:19,817 --> 00:00:22,567
-kanadische und türkische Bataillone die
+00:00:17,651 --> 00:00:19,985
+die griechischen Ruder die feindliche
 
 9
-00:00:22,652 --> 00:00:25,403
-Flanken besetzten. Das zerklüftete, von
+00:00:20,057 --> 00:00:22,264
+Linie und versenkten 200 angespülte
 
 10
-00:00:25,488 --> 00:00:28,026
-Kratern gezeichnete Terrain zwang zu
+00:00:22,333 --> 00:00:24,982
+Triremen. Die überlebenden Seeleute flohen
 
 11
-00:00:28,105 --> 00:00:30,785
-Nahkämpfen; jeder Meter kostete Leben.
+00:00:25,064 --> 00:00:27,650
+zur persischen Infanterie, nur um von den
 
 12
-00:00:30,868 --> 00:00:33,689
-Nach 48 unermüdlichen Stunden wichen die
+00:00:27,730 --> 00:00:30,127
+an Land gestürmten Marineinfanteristen
 
 13
-00:00:33,776 --> 00:00:36,174
-UN‑Verteidiger den Angriff zurück,
+00:00:30,201 --> 00:00:32,661
+niedergemetzelt zu werden. Die Griechen
 
 14
-00:00:36,248 --> 00:00:39,069
-richteten 6.000 Verluste an und erlitten
+00:00:32,737 --> 00:00:35,008
+eroberten das Lager, nahmen Tausende
 
 15
-00:00:39,156 --> 00:00:41,906
-selbst 2.800. Der Grat blieb in UN‑Hand
+00:00:35,078 --> 00:00:37,664
+Gefangene und zwangen Persien zum Rückzug
 
 16
-00:00:41,991 --> 00:00:44,530
-und sicherte den zentralen Korridor,
+00:00:37,744 --> 00:00:40,394
+aus der Ägäis für Jahrzehnte. Eine einzige
 
 17
-00:00:44,609 --> 00:00:46,019
-wodurch Zeit für die
+00:00:40,475 --> 00:00:42,368
+Doppel‑Schlacht besiegelte die
 
 18
-00:00:46,063 --> 00:00:49,025
-Waffenstillstandsgespräche gewonnen wurde.
+00:00:42,426 --> 00:00:44,823
+Vorherrschaft des Delischen Bundes und
+
+19
+00:00:44,897 --> 00:00:47,105
+verstummte Xerxes‘ Expansionspläne.

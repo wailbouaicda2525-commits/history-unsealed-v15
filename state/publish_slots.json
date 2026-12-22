@@ -814,5 +814,17 @@
     "run_id": "50936496270",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-22-12": {
+    "slot": "2026-12-22-12",
+    "published_utc": "2026-12-22T12:50:05Z",
+    "slot_start_utc": "2026-12-22T12:00:00Z",
+    "slot_end_utc": "2026-12-22T16:00:00Z",
+    "video_id": "BCdnkpKCbU8",
+    "facebook_reel_id": "1854718832340199",
+    "title": "How Cimon Crushed Persia’s Twin Armada in One Day",
+    "run_id": "51058894577",
+    "trigger": "api_cron",
+    "forced": false
   }
 }

@@ -1,71 +1,75 @@
 1
-00:00:00,550 --> 00:00:03,240
-Trois minutes de feu d'artillerie, puis
+00:00:00,549 --> 00:00:03,122
+À trois secondes de la domination perse,
 
 2
-00:00:03,323 --> 00:00:06,220
-les Chinois ont lancé une vague massive de
+00:00:03,201 --> 00:00:05,517
+Cimon renverse le cours des choses à
 
 3
-00:00:06,310 --> 00:00:09,138
-25 000 fantassins contre la crête appelée
+00:00:05,589 --> 00:00:08,034
+Eurymédon. Il fait entrer 200 trirèmes
 
 4
-00:00:09,225 --> 00:00:11,708
-le Hook. La force des Nations Unies,
+00:00:08,109 --> 00:00:10,683
+athéniennes dans l'embouchure du fleuve,
 
 5
-00:00:11,785 --> 00:00:14,613
-forte de 30 000 hommes, était dirigée par
+00:00:10,762 --> 00:00:13,271
+affronte une flotte perse d'environ 250
 
 6
-00:00:14,700 --> 00:00:17,528
-le brigadier britannique Thomas H. Jones,
+00:00:13,349 --> 00:00:15,922
+navires et une armée terrestre de 20 000
 
 7
-00:00:17,616 --> 00:00:20,444
-avec des bataillons américains, canadiens
+00:00:16,002 --> 00:00:18,446
+hommes. En quelques minutes, les rames
 
 8
-00:00:20,531 --> 00:00:23,428
-et turcs ancrés sur les flancs. Le terrain
+00:00:18,522 --> 00:00:20,838
+grecques tranchent la ligne ennemie,
 
 9
-00:00:23,518 --> 00:00:26,208
-accidenté, criblé de cratères, imposait
+00:00:20,910 --> 00:00:23,547
+coulent 200 trirèmes échouées. Les marins
 
 10
-00:00:26,291 --> 00:00:28,843
-des combats rapprochés ; chaque mètre
+00:00:23,629 --> 00:00:25,559
+survivants se précipitent vers
 
 11
-00:00:28,922 --> 00:00:31,198
-coûtait des vies. Après 48 heures
+00:00:25,618 --> 00:00:28,127
+l'infanterie perse, seulement pour être
 
 12
-00:00:31,268 --> 00:00:33,958
-ininterrompues, les défenseurs de l'ONU
+00:00:28,205 --> 00:00:30,714
+écrasés par les marines qui débarquent.
 
 13
-00:00:34,042 --> 00:00:36,732
-ont repoussé l'assaut, infligeant 6 000
+00:00:30,792 --> 00:00:33,494
+Les Grecs s'emparent du camp, prennent des
 
 14
-00:00:36,815 --> 00:00:39,643
-pertes à l'ennemi tout en subissant 2 800
+00:00:33,577 --> 00:00:36,086
+milliers de prisonniers et contraignent
 
 15
-00:00:39,730 --> 00:00:42,558
-pertes. La crête est restée sous contrôle
+00:00:36,164 --> 00:00:38,480
+la Perse à se retirer de la mer Égée
 
 16
-00:00:42,646 --> 00:00:45,543
-de l'ONU, sécurisant le couloir central et
+00:00:38,551 --> 00:00:41,253
+pendant des décennies. Une double bataille
 
 17
-00:00:45,632 --> 00:00:48,184
-gagnant du temps pour les pourparlers
+00:00:41,337 --> 00:00:43,975
+scelle la suprématie de la Ligue de Délos
 
 18
-00:00:48,263 --> 00:00:49,091
-d'armistice.
+00:00:44,056 --> 00:00:46,629
+et fait taire les projets d'expansion de
+
+19
+00:00:46,709 --> 00:00:47,159
+Xerxès.
