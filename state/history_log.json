@@ -3262,5 +3262,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_trafalgar",
+    "date": "2026-12-22",
+    "title": "Two Columns Broke the Line \u2013 Nelson\u2019s Signal Lives",
+    "video_id": "avbNa1bSQ6M",
+    "facebook_reel_id": "2387442025334319",
+    "voice": "en-US-ChristopherNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]

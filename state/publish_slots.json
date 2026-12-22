@@ -826,5 +826,17 @@
     "run_id": "51058894577",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-22-16": {
+    "slot": "2026-12-22-16",
+    "published_utc": "2026-12-22T16:54:19Z",
+    "slot_start_utc": "2026-12-22T16:00:00Z",
+    "slot_end_utc": "2026-12-22T20:00:00Z",
+    "video_id": "avbNa1bSQ6M",
+    "facebook_reel_id": "2387442025334319",
+    "title": "Two Columns Broke the Line – Nelson’s Signal Lives",
+    "run_id": "51111381282",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
