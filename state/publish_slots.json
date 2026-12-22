@@ -802,5 +802,17 @@
     "run_id": "50893252746",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-22-00": {
+    "slot": "2026-12-22-00",
+    "published_utc": "2026-12-22T00:52:50Z",
+    "slot_start_utc": "2026-12-22T00:00:00Z",
+    "slot_end_utc": "2026-12-22T04:00:00Z",
+    "video_id": "q1FGc0-uqfA",
+    "facebook_reel_id": "3417072678502763",
+    "title": "How 30,000 Men Held the Line at The Hook",
+    "run_id": "50936496270",
+    "trigger": "api_cron",
+    "forced": false
   }
 }

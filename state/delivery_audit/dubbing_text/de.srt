@@ -1,59 +1,71 @@
 1
-00:00:00,549 --> 00:00:02,969
-Drei Sekunden vor einem Bürgerkrieg
+00:00:00,550 --> 00:00:02,948
+Drei Minuten Artilleriefeuer, dann
 
 2
-00:00:03,044 --> 00:00:05,811
-startete die irakische Armee am 25. März
+00:00:03,022 --> 00:00:05,913
+starteten die Chinesen eine massive Welle
 
 3
-00:00:05,896 --> 00:00:08,801
-2008 ihre erste große Offensive. Unter dem
+00:00:06,003 --> 00:00:08,894
+von 25.000 Infanteristen gegen den Hügel,
 
 4
-00:00:08,891 --> 00:00:11,450
-Codenamen Saulat al‑Fursan rückte die
+00:00:08,984 --> 00:00:11,311
+der als The Hook bekannt ist. Die
 
 5
-00:00:11,529 --> 00:00:14,088
-Truppe mit zwei Brigaden und einer 1.
+00:00:11,383 --> 00:00:14,063
+Vereinten Nationen, 30.000 Mann stark,
 
 6
-00:00:14,168 --> 00:00:17,003
-Division aus Anbar, insgesamt etwa 12 000
+00:00:14,146 --> 00:00:17,037
+wurden von britischem Brigadier Thomas H.
 
 7
-00:00:17,091 --> 00:00:19,443
-Mann, in Basra vor. Koalitionsjets
+00:00:17,127 --> 00:00:19,736
+Jones geführt, während amerikanische,
 
 8
-00:00:19,515 --> 00:00:22,420
-kreisten über dem Schlachtfeld und führten
+00:00:19,817 --> 00:00:22,567
+kanadische und türkische Bataillone die
 
 9
-00:00:22,510 --> 00:00:24,585
-Präzisionsschläge aus, während
+00:00:22,652 --> 00:00:25,403
+Flanken besetzten. Das zerklüftete, von
 
 10
-00:00:24,649 --> 00:00:27,347
-eingebettete Übergangsteams den Angriff
+00:00:25,488 --> 00:00:28,026
+Kratern gezeichnete Terrain zwang zu
 
 11
-00:00:27,430 --> 00:00:30,197
-leiteten. Mahdi‑Milizkämpfer verschanzen
+00:00:28,105 --> 00:00:30,785
+Nahkämpfen; jeder Meter kostete Leben.
 
 12
-00:00:30,282 --> 00:00:33,187
-sich, verwandelten die Straßen in Engpässe
+00:00:30,868 --> 00:00:33,689
+Nach 48 unermüdlichen Stunden wichen die
 
 13
-00:00:33,277 --> 00:00:36,044
-und stoppten den Vormarsch nach heftigem
+00:00:33,776 --> 00:00:36,174
+UN‑Verteidiger den Angriff zurück,
 
 14
-00:00:36,129 --> 00:00:38,827
-Kampf. In sechs Tagen fielen über 1 000
+00:00:36,248 --> 00:00:39,069
+richteten 6.000 Verluste an und erlitten
 
 15
-00:00:38,910 --> 00:00:40,639
-Soldaten und Milizionäre.
+00:00:39,156 --> 00:00:41,906
+selbst 2.800. Der Grat blieb in UN‑Hand
+
+16
+00:00:41,991 --> 00:00:44,530
+und sicherte den zentralen Korridor,
+
+17
+00:00:44,609 --> 00:00:46,019
+wodurch Zeit für die
+
+18
+00:00:46,063 --> 00:00:49,025
+Waffenstillstandsgespräche gewonnen wurde.
