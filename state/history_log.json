@@ -3486,5 +3486,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:second_battle_of_fallujah",
+    "date": "2026-12-23",
+    "title": "Inside the Bloodiest Urban Fight of the Iraq War",
+    "video_id": "KXTAi4UOIqE",
+    "facebook_reel_id": "2216592815917362",
+    "voice": "en-US-AriaNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
