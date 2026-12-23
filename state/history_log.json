@@ -3397,5 +3397,49 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_britain",
+    "date": "2026-12-23",
+    "title": "How One Missed Bomb Saved Britain\u2019s Skies",
+    "video_id": "I_0aioev8Lo",
+    "facebook_reel_id": "1481106746919103",
+    "voice": "en-CA-LiamNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
