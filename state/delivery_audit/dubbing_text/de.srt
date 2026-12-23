@@ -1,55 +1,75 @@
 1
-00:00:00,500 --> 00:00:02,856
-Am Karfreitag detonierte eine einzelne
+00:00:00,549 --> 00:00:02,949
+Drei Sekunden vor der Invasion ließ ein
 
 2
-00:00:02,929 --> 00:00:05,472
-Straßenbombe direkt außerhalb des Baghdad
+00:00:03,023 --> 00:00:05,177
+deutscher Bomber eine einzige Bombe
 
 3
-00:00:05,550 --> 00:00:07,783
-International Airport und riss einen
+00:00:05,243 --> 00:00:07,643
+fallen, die ihr Ziel verfehlte und über
 
 4
-00:00:07,852 --> 00:00:10,270
-US-Versorgungskonvoi in Stücke. Zwanzig
+00:00:07,718 --> 00:00:10,302
+einem Bauernhof in Kent detonierte. Am 13.
 
 5
-00:00:10,345 --> 00:00:12,453
-gepanzerte LKWs, beladen mit 1.200
+00:00:10,382 --> 00:00:12,721
+August 1940 startete die Luftwaffe mit
 
 6
-00:00:12,519 --> 00:00:15,123
-metrischen Tonnen Treibstoff und Munition,
+00:00:12,793 --> 00:00:15,316
+350 Flugzeugen, um das Fighter Command zu
 
 7
-00:00:15,204 --> 00:00:17,622
-mussten anhalten, nachdem die Explosion
+00:00:15,394 --> 00:00:17,979
+zerschlagen und vor Operation Sea Lion die
 
 8
-00:00:17,697 --> 00:00:20,053
-ein 12‑Meter‑großes Krater hinterließ.
+00:00:18,059 --> 00:00:20,397
+Lufthoheit zu sichern. Die RAF stellte
 
 9
-00:00:20,126 --> 00:00:22,731
-Schätzungsweise 150 Insurgenten eröffneten
+00:00:20,470 --> 00:00:22,870
+250 Spitfires und Hurricanes, verlor 69
 
 10
-00:00:22,811 --> 00:00:25,354
-aus versteckten Gassen das Feuer, töteten
+00:00:22,944 --> 00:00:25,405
+Piloten, vernichtete aber 127 feindliche
 
 11
-00:00:25,432 --> 00:00:27,913
-drei Soldaten und verwundeten zwölf. Der
+00:00:25,482 --> 00:00:28,005
+Flugzeuge. Bis zum 31. Oktober hatten die
 
 12
-00:00:27,990 --> 00:00:30,222
-Konvoi blieb dreißig Minuten stehen,
+00:00:28,083 --> 00:00:30,606
+Deutschen über 1.600 Einsätze absolviert,
 
 13
-00:00:30,291 --> 00:00:32,833
-sodass die Gegner zwei weitere IEDs legen
+00:00:30,684 --> 00:00:33,022
+konnten jedoch das britische Radarnetz
 
 14
-00:00:32,912 --> 00:00:35,517
-konnten, die zwei weitere LKWs zerstörten.
+00:00:33,095 --> 00:00:35,556
+oder die Flugplätze nicht zerstören. Die
+
+15
+00:00:35,632 --> 00:00:38,217
+verfehlte Bombe zwang Hitler, die Invasion
+
+16
+00:00:38,297 --> 00:00:40,512
+zu verschieben, und der Blitz begann
+
+17
+00:00:40,581 --> 00:00:42,919
+stattdessen. Großbritannien überlebte,
+
+18
+00:00:42,992 --> 00:00:45,207
+weil der Himmel in britischen Händen
+
+19
+00:00:45,276 --> 00:00:45,645
+blieb.

@@ -1,59 +1,67 @@
 1
-00:00:00,500 --> 00:00:02,885
-Sebuah bom jalan raya meledak pada Jumat
+00:00:00,549 --> 00:00:03,258
+Tiga detik sebelum invasi, sebuah pembom
 
 2
-00:00:02,959 --> 00:00:05,344
-Agung, meluncur melalui konvoi suplai AS
+00:00:03,342 --> 00:00:06,051
+Jerman menjatuhkan satu bom yang meleset
 
 3
-00:00:05,417 --> 00:00:07,504
-tepat di luar Bandara Internasional
+00:00:06,135 --> 00:00:08,979
+dan meledak di sebuah pertanian Kent. Pada
 
 4
-00:00:07,569 --> 00:00:09,655
-Baghdad. Dua puluh truk lapis baja,
+00:00:09,067 --> 00:00:11,844
+13 Agustus 1940 Luftwaffe meluncurkan 350
 
 5
-00:00:09,720 --> 00:00:12,105
-membawa 1.200 metrik ton bahan bakar dan
+00:00:11,930 --> 00:00:14,301
+pesawat untuk menghancurkan Fighter
 
 6
-00:00:12,179 --> 00:00:14,623
-amunisi, terpaksa berhenti ketika ledakan
+00:00:14,374 --> 00:00:17,151
+Command, berusaha menguasai udara sebelum
 
 7
-00:00:14,699 --> 00:00:17,203
-membuat kawah 12 meter. Insurgensi sekitar
+00:00:17,237 --> 00:00:19,743
+Operasi Sea Lion. RAF mengerahkan 250
 
 8
-00:00:17,280 --> 00:00:19,069
-150 pejuang menembak dari gang
+00:00:19,821 --> 00:00:22,327
+Spitfire dan Hurricane, kehilangan 69
 
 9
-00:00:19,124 --> 00:00:21,509
-tersembunyi, menewaskan tiga tentara dan
+00:00:22,404 --> 00:00:24,978
+pilot namun menenggelamkan 127 pesawat
 
 10
-00:00:21,583 --> 00:00:24,027
-melukai dua belas. Konvoi terhenti selama
+00:00:25,058 --> 00:00:27,428
+musuh. Pada 31 Oktober mereka telah
 
 11
-00:00:24,103 --> 00:00:26,309
-tiga puluh menit, memberi musuh waktu
+00:00:27,501 --> 00:00:30,211
+melakukan lebih dari 1.600 sortie, namun
 
 12
-00:00:26,377 --> 00:00:28,702
-menanam dua IED lagi yang menghancurkan
+00:00:30,295 --> 00:00:32,801
+gagal melumpuhkan jaringan radar atau
 
 13
-00:00:28,774 --> 00:00:31,040
-dua truk lainnya. Buku bergambar resmi
+00:00:32,878 --> 00:00:35,723
+lapangan terbang Inggris. Bom yang meleset
 
 14
-00:00:31,110 --> 00:00:33,555
-kami, History Unsealed, tersedia sekarang
+00:00:35,811 --> 00:00:38,520
+memaksa Hitler menunda invasi, dan Blitz
 
 15
-00:00:33,630 --> 00:00:35,538
-di Amazon — tautan di deskripsi.
+00:00:38,604 --> 00:00:41,449
+pun dimulai. Inggris selamat karena langit
+
+16
+00:00:41,537 --> 00:00:44,246
+tetap di tangan mereka. History Unsealed
+
+17
+00:00:44,330 --> 00:00:45,617
+tersedia di Amazon.

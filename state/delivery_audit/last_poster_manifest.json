@@ -1,8 +1,8 @@
 {
-  "title": "STOPPED",
-  "kicker": "APR 2004",
-  "subject": "/tmp/v20_daily_work/images/arch_01.jpg",
-  "seed": 2004736,
+  "title": "THE INVASION",
+  "kicker": "JUL 1940",
+  "subject": "/tmp/v20_daily_work/images/arch_04.jpg",
+  "seed": 1940736,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {

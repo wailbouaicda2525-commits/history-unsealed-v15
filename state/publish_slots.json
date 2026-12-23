@@ -862,5 +862,17 @@
     "run_id": "51209724573",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-23-12": {
+    "slot": "2026-12-23-12",
+    "published_utc": "2026-12-23T12:51:59Z",
+    "slot_start_utc": "2026-12-23T12:00:00Z",
+    "slot_end_utc": "2026-12-23T16:00:00Z",
+    "video_id": "I_0aioev8Lo",
+    "facebook_reel_id": "1481106746919103",
+    "title": "How One Missed Bomb Saved Britain’s Skies",
+    "run_id": "51333634894",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
