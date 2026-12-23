@@ -886,5 +886,17 @@
     "run_id": "51383455533",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-23-20": {
+    "slot": "2026-12-23-20",
+    "published_utc": "2026-12-23T20:55:11Z",
+    "slot_start_utc": "2026-12-23T20:00:00Z",
+    "slot_end_utc": "2026-12-24T00:00:00Z",
+    "video_id": "KXTAi4UOIqE",
+    "facebook_reel_id": "2216592815917362",
+    "title": "Inside the Bloodiest Urban Fight of the Iraq War",
+    "run_id": "51432268630",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
