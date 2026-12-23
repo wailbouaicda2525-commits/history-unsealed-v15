@@ -850,5 +850,17 @@
     "run_id": "51163442682",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-23-00": {
+    "slot": "2026-12-23-00",
+    "published_utc": "2026-12-23T00:47:17Z",
+    "slot_start_utc": "2026-12-23T00:00:00Z",
+    "slot_end_utc": "2026-12-23T04:00:00Z",
+    "video_id": "V4F7KAAkz-g",
+    "facebook_reel_id": "1482853523426159",
+    "title": "Good Friday Ambush: How One IED Stalled the US Supply Line",
+    "run_id": "51209724573",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
