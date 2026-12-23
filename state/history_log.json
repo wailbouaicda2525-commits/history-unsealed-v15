@@ -3441,5 +3441,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:siege_of_genoa_1800_",
+    "date": "2026-12-23",
+    "title": "How a Starving Genoa Fueled Napoleon\u2019s Marengo Victory",
+    "video_id": "2l4iqWI3H7w",
+    "facebook_reel_id": "1198460522929725",
+    "voice": "en-US-EricNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
