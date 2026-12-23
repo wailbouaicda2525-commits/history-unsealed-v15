@@ -1,8 +1,8 @@
 {
-  "title": "THE INVASION",
-  "kicker": "JUL 1940",
-  "subject": "/tmp/v20_daily_work/images/arch_04.jpg",
-  "seed": 1940736,
+  "title": "THE SIEGE",
+  "kicker": "APR\u2013JUN 1800",
+  "subject": "/tmp/v20_daily_work/images/arch_03.jpg",
+  "seed": 1800736,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
