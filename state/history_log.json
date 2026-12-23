@@ -3352,5 +3352,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:2004_good_friday_ambush",
+    "date": "2026-12-23",
+    "title": "Good Friday Ambush: How One IED Stalled the US Supply Line",
+    "video_id": "V4F7KAAkz-g",
+    "facebook_reel_id": "1482853523426159",
+    "voice": "en-AU-WilliamNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
