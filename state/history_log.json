@@ -3621,5 +3621,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_st_quentin_1557_",
+    "date": "2026-12-24",
+    "title": "30,000 Spaniards Crush French Pride at Saint\u2011Quentin 1557",
+    "video_id": "2eiLGobYor0",
+    "facebook_reel_id": "2061106087902663",
+    "voice": "en-US-RogerNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
