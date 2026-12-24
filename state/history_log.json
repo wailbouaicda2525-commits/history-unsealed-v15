@@ -3576,5 +3576,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_leyte",
+    "date": "2026-12-24",
+    "title": "How One Island Turned the Tide in the Pacific War",
+    "video_id": "DJsXVLA8Oo0",
+    "facebook_reel_id": "1199786952628523",
+    "voice": "en-US-ChristopherNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
