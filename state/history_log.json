@@ -3531,5 +3531,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_kassala_1940_",
+    "date": "2026-12-24",
+    "title": "How a 2,000\u2011Man Garrison Stopped 12,000 Italians at Kassala",
+    "video_id": "UAJxMsHg7tE",
+    "facebook_reel_id": "1726320042466342",
+    "voice": "en-US-EricNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
