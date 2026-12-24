@@ -922,5 +922,17 @@
     "run_id": "51626062033",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-24-20": {
+    "slot": "2026-12-24-20",
+    "published_utc": "2026-12-24T21:00:40Z",
+    "slot_start_utc": "2026-12-24T20:00:00Z",
+    "slot_end_utc": "2026-12-25T00:00:00Z",
+    "video_id": "2eiLGobYor0",
+    "facebook_reel_id": "2061106087902663",
+    "title": "30,000 Spaniards Crush French Pride at Saint‑Quentin 1557",
+    "run_id": "51662667480",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
