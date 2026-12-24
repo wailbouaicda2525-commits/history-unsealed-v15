@@ -898,5 +898,17 @@
     "run_id": "51432268630",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-24-12": {
+    "slot": "2026-12-24-12",
+    "published_utc": "2026-12-24T12:53:36Z",
+    "slot_start_utc": "2026-12-24T12:00:00Z",
+    "slot_end_utc": "2026-12-24T16:00:00Z",
+    "video_id": "UAJxMsHg7tE",
+    "facebook_reel_id": "1726320042466342",
+    "title": "How a 2,000‑Man Garrison Stopped 12,000 Italians at Kassala",
+    "run_id": "51586216775",
+    "trigger": "api_cron",
+    "forced": false
   }
 }

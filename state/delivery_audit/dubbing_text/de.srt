@@ -1,63 +1,83 @@
 1
-00:00:00,549 --> 00:00:03,359
-Drei Sekunden aus der Hölle der Stadt, ein
+00:00:00,549 --> 00:00:03,163
+Drei Sekunden vor einer Wüstenbelagerung
 
 2
-00:00:03,446 --> 00:00:05,856
-Marine leitete den Durchbruch. Am 7.
+00:00:03,244 --> 00:00:05,662
+stand eine winzige anglo‑sudanesische
 
 3
-00:00:05,930 --> 00:00:08,406
-November 2004 stürmten US‑Marines und
+00:00:05,737 --> 00:00:08,221
+Garnison von etwa zweitausend Mann den
 
 4
-00:00:08,483 --> 00:00:11,093
-Armee‑Einheiten eine von Aufständischen
+00:00:08,297 --> 00:00:10,520
+zwölftausend italienischen Truppen
 
 5
-00:00:11,174 --> 00:00:13,784
-geleerte Stadt und fanden ein Labyrinth
+00:00:10,588 --> 00:00:13,334
+gegenüber. Am 4. Juli 1940 verließ General
 
 6
-00:00:13,865 --> 00:00:16,542
-befestigter Straßen. Über 10.000 Kämpfer
+00:00:13,418 --> 00:00:15,968
+Platt Kassala, das von rund zweitausend
 
 7
-00:00:16,624 --> 00:00:18,967
-und Zivilisten drängten sich in ein
+00:00:16,046 --> 00:00:18,595
+Soldaten und Polizisten ohne Artillerie
 
 8
-00:00:19,039 --> 00:00:21,448
-30‑Kilometer‑Quadrat‑Gitter. Die USA
+00:00:18,674 --> 00:00:21,223
+und Luftunterstützung verteidigt wurde.
 
 9
-00:00:21,523 --> 00:00:23,731
-setzten über 13.000 Soldaten ein,
+00:00:21,302 --> 00:00:23,459
+Die Italiener setzten Infanterie,
 
 10
-00:00:23,800 --> 00:00:26,477
-unterstützt von britischer Panzerung und
+00:00:23,526 --> 00:00:25,748
+Kavallerie, Panzer, Artillerie und
 
 11
-00:00:26,560 --> 00:00:29,370
-irakischen Sicherheitskräften, und nutzten
+00:00:25,817 --> 00:00:27,778
+Flugzeuge ein. Die zahlenmäßig
 
 12
-00:00:29,457 --> 00:00:31,064
-Panzer, Luftangriffe und
+00:00:27,838 --> 00:00:29,995
+unterlegenen Verteidiger kämpften
 
 13
-00:00:31,113 --> 00:00:33,790
-Weißphosphor‑Granaten, um jeden Block zu
+00:00:30,062 --> 00:00:32,676
+erbittert, richteten schwere Verluste an
 
 14
-00:00:33,873 --> 00:00:36,550
-räumen. Der Häuser-zu-Haus‑Kampf dauerte
+00:00:32,757 --> 00:00:35,045
+und zogen sich dann über die Grenze
 
 15
-00:00:36,633 --> 00:00:39,444
-sechs Wochen und stand dem Gefecht von Hue
+00:00:35,115 --> 00:00:37,403
+zurück. Italien hielt Kassala sechs
 
 16
-00:00:39,531 --> 00:00:41,070
-im Vietnamkrieg gleich.
+00:00:37,474 --> 00:00:39,435
+Monate, bis im Januar 1941 ein
+
+17
+00:00:39,495 --> 00:00:42,240
+strategischer Rückzug das Städtchen wieder
+
+18
+00:00:42,325 --> 00:00:44,940
+britisch‑indischen Truppen übergab. Eine
+
+19
+00:00:45,021 --> 00:00:47,635
+kleine Truppe verschaffte den Alliierten
+
+20
+00:00:47,716 --> 00:00:50,199
+wertvolle Zeit an der Ostafrikanischen
+
+21
+00:00:50,276 --> 00:00:50,668
+Front.
