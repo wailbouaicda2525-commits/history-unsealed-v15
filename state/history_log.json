@@ -3711,5 +3711,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:second_battle_of_tikrit",
+    "date": "2026-12-25",
+    "title": "30,000 Troops vs 13,000 ISIL: How Tikrit Was Won",
+    "video_id": "JqPfLGZfhyc",
+    "facebook_reel_id": "1332030755747501",
+    "voice": "en-GB-LibbyNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
