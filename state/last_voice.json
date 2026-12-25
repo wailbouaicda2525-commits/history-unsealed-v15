@@ -1,5 +1,5 @@
 {
-  "voice": "en-NZ-MollyNeural",
-  "event_id": "ww:battle_of_leipzig",
+  "voice": "en-US-AriaNeural",
+  "event_id": "ww:battle_of_the_dnieper",
   "pool_size": 20
 }

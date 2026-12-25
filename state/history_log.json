@@ -3801,5 +3801,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_the_dnieper",
+    "date": "2026-12-25",
+    "title": "Four Million Men, One River: The Dnieper Bloodbath",
+    "video_id": "EYIWh96q-EA",
+    "facebook_reel_id": "1675566646756844",
+    "voice": "en-US-AriaNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
