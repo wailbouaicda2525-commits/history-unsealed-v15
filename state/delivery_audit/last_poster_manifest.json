@@ -1,8 +1,8 @@
 {
-  "title": "THE TIKRIT",
-  "kicker": "MARCH\u2011APR 2015",
-  "subject": "/tmp/v20_daily_work/images/arch_02.jpg",
-  "seed": 1944800,
+  "title": "FOUR DAYS",
+  "kicker": "OCT 1813",
+  "subject": "/tmp/v20_daily_work/images/arch_04.jpg",
+  "seed": 1813800,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {

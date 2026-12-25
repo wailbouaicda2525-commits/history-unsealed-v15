@@ -958,5 +958,17 @@
     "run_id": "51785980319",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-25-16": {
+    "slot": "2026-12-25-16",
+    "published_utc": "2026-12-25T16:58:25Z",
+    "slot_start_utc": "2026-12-25T16:00:00Z",
+    "slot_end_utc": "2026-12-25T20:00:00Z",
+    "video_id": "L1efmfw_gLk",
+    "facebook_reel_id": "2707007423072131",
+    "title": "Half a Million Men, Four Days, and a Bridge Blown Too Early",
+    "run_id": "51815493371",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
