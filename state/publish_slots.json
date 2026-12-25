@@ -970,5 +970,17 @@
     "run_id": "51815493371",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-25-20": {
+    "slot": "2026-12-25-20",
+    "published_utc": "2026-12-25T20:54:47Z",
+    "slot_start_utc": "2026-12-25T20:00:00Z",
+    "slot_end_utc": "2026-12-26T00:00:00Z",
+    "video_id": "EYIWh96q-EA",
+    "facebook_reel_id": "1675566646756844",
+    "title": "Four Million Men, One River: The Dnieper Bloodbath",
+    "run_id": "51844435373",
+    "trigger": "api_cron",
+    "forced": false
   }
 }

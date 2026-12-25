@@ -1,8 +1,8 @@
 {
-  "title": "FOUR DAYS",
-  "kicker": "OCT 1813",
-  "subject": "/tmp/v20_daily_work/images/arch_04.jpg",
-  "seed": 1813800,
+  "title": "FOUR MILLION",
+  "kicker": "1943",
+  "subject": "/tmp/v20_daily_work/images/arch_03.jpg",
+  "seed": 1943800,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
