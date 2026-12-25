@@ -1,8 +1,8 @@
 {
-  "title": "30,000 MEN",
-  "kicker": "1557",
-  "subject": "/tmp/v20_daily_work/images/arch_01.jpg",
-  "seed": 1557768,
+  "title": "THE BATTLE OF",
+  "kicker": "OCT 1799",
+  "subject": "/tmp/v20_daily_work/images/arch_05.jpg",
+  "seed": 1944800,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {

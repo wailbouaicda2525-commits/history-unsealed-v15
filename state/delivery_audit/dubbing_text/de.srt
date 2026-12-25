@@ -1,75 +1,79 @@
 1
-00:00:00,549 --> 00:00:02,613
-Zwei Stunden, 30.000 spanische
+00:00:00,549 --> 00:00:02,485
+Drei Sekunden vom niederländischen
 
 2
-00:00:02,677 --> 00:00:05,085
-Infanteristen unter Herzog Emmanuel
+00:00:02,544 --> 00:00:04,822
+Desaster entfernt sammelte General Brune
 
 3
-00:00:05,160 --> 00:00:07,843
-Philibert rückten auf Saint‑Quentin zu.
+00:00:04,892 --> 00:00:06,942
+seine verstreuten Truppen und schlug
 
 4
-00:00:07,926 --> 00:00:10,541
-Der französische Befehlshaber Louis de
+00:00:07,006 --> 00:00:09,397
+zurück. Am 6. Oktober 1799 standen etwa 25
 
 5
-00:00:10,622 --> 00:00:13,305
-Gonzague und der Herzog von Montmorency
+00:00:09,471 --> 00:00:11,749
+000 französisch‑batavische Soldaten etwa
 
 6
-00:00:13,388 --> 00:00:15,866
-hatten 25.000 Mann auf den niedrigen
+00:00:11,819 --> 00:00:14,040
+20 000 britischen und russischen Mannen
 
 7
-00:00:15,942 --> 00:00:18,626
-Hügeln verschanzt, in der Hoffnung, der
+00:00:14,109 --> 00:00:16,329
+nahe den Dünen von Castricum gegenüber.
 
 8
-00:00:18,709 --> 00:00:21,393
-Fluss schütze sie. Philibert befahl ein
+00:00:16,398 --> 00:00:18,505
+Die Russen drängten die französischen
 
 9
-00:00:21,476 --> 00:00:24,090
-massives Kanonengefecht und ließ seine
+00:00:18,570 --> 00:00:20,734
+Vorkämpfer aus Bakkum zurück, doch ein
 
 10
-00:00:24,171 --> 00:00:26,373
-erfahrenen Tercios über das Moor
+00:00:20,801 --> 00:00:22,964
+plötzlicher Wind dämpfte das Feuer und
 
 11
-00:00:26,441 --> 00:00:29,194
-vorrücken. Die französische Linie brach;
+00:00:23,031 --> 00:00:25,309
+verzögerte die Verstärkungen von General
 
 12
-00:00:29,279 --> 00:00:31,756
-Montmorency wurde gefangen genommen,
+00:00:25,379 --> 00:00:27,600
+Essen. Brune bündelte frische Brigaden,
 
 13
-00:00:31,833 --> 00:00:34,310
-Gonzague floh. Innerhalb von neunzig
+00:00:27,669 --> 00:00:29,889
+eroberte das Dorf zurück und setzte ein
 
 14
-00:00:34,386 --> 00:00:36,864
-Minuten durchbrachen die Spanier das
+00:00:29,958 --> 00:00:31,723
+vernichtendes Salve ab, das das
 
 15
-00:00:36,940 --> 00:00:39,624
-französische Zentrum, töteten 8.000 und
+00:00:31,778 --> 00:00:33,600
+angelsächsisch‑russische Zentrum
 
 16
-00:00:39,707 --> 00:00:42,322
-nahmen 6.000 Gefangene. Die Niederlage
+00:00:33,656 --> 00:00:35,763
+zerschlug. Der britische Befehlshaber
 
 17
-00:00:42,403 --> 00:00:45,086
-zwang Frankreich, Frieden zu suchen und
+00:00:35,828 --> 00:00:37,821
+Abercromby kam zu spät, erlitt zwei
 
 18
-00:00:45,169 --> 00:00:47,509
-beendete das blutigste Kapitel des
+00:00:37,883 --> 00:00:40,217
+Rückschläge und die Alliierten zogen sich
 
 19
-00:00:47,581 --> 00:00:49,095
-Italienischen Krieges.
+00:00:40,290 --> 00:00:42,624
+zurück, ihre Hoffnungen auf eine Invasion
+
+20
+00:00:42,696 --> 00:00:43,778
+Hollands aufgebend.

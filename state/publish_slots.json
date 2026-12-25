@@ -934,5 +934,17 @@
     "run_id": "51662667480",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-25-00": {
+    "slot": "2026-12-25-00",
+    "published_utc": "2026-12-25T00:54:56Z",
+    "slot_start_utc": "2026-12-25T00:00:00Z",
+    "slot_end_utc": "2026-12-25T04:00:00Z",
+    "video_id": "C0s9b03ssQs",
+    "facebook_reel_id": "2285731562004008",
+    "title": "How a French Counterattack Crushed the Anglo‑Russian Invasion of Holland",
+    "run_id": "51695025124",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
