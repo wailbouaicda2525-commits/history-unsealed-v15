@@ -3666,5 +3666,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_castricum",
+    "date": "2026-12-25",
+    "title": "How a French Counterattack Crushed the Anglo\u2011Russian Invasion of Holland",
+    "video_id": "C0s9b03ssQs",
+    "facebook_reel_id": "2285731562004008",
+    "voice": "en-GB-RyanNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
