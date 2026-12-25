@@ -3756,5 +3756,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_leipzig",
+    "date": "2026-12-25",
+    "title": "Half a Million Men, Four Days, and a Bridge Blown Too Early",
+    "video_id": "L1efmfw_gLk",
+    "facebook_reel_id": "2707007423072131",
+    "voice": "en-NZ-MollyNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
