@@ -982,5 +982,17 @@
     "run_id": "51844435373",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-26-00": {
+    "slot": "2026-12-26-00",
+    "published_utc": "2026-12-26T00:53:13Z",
+    "slot_start_utc": "2026-12-26T00:00:00Z",
+    "slot_end_utc": "2026-12-26T04:00:00Z",
+    "video_id": "iNYWBBkT-LU",
+    "facebook_reel_id": "1704512741135459",
+    "title": "How a Tiny Beachhead Turned the Tide on Guam",
+    "run_id": "51871702478",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
