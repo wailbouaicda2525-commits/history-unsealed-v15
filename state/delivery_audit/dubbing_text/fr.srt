@@ -1,71 +1,75 @@
 1
-00:00:00,549 --> 00:00:02,674
-À trois secondes de l’anéantissement
+00:00:00,500 --> 00:00:02,560
+Le soleil de minuit brûlait l’Arctique
 
 2
-00:00:02,740 --> 00:00:05,161
-naval, l’amiral Sir George Rodney ordonne
+00:00:02,623 --> 00:00:04,792
+quand deux porte‑avions britanniques ont
 
 3
-00:00:05,236 --> 00:00:07,125
-à ses navires de percer la ligne
+00:00:04,859 --> 00:00:06,647
+lancé une frappe surprise. Le HMS
 
 4
-00:00:07,184 --> 00:00:09,132
-française. Du 9 au 12 avril 1782,
+00:00:06,703 --> 00:00:08,871
+Victorious et le Furious ont envoyé onze
 
 5
-00:00:09,193 --> 00:00:11,673
-trente‑six vaisseaux de ligne britanniques
+00:00:08,938 --> 00:00:11,160
+Albacores et quatre Fulmars vers Kirkenes
 
 6
-00:00:11,749 --> 00:00:13,698
-affrontent trente‑trois vaisseaux
+00:00:11,229 --> 00:00:13,343
+et Petsamo. Les chasseurs allemands les
 
 7
-00:00:13,758 --> 00:00:16,238
-français au large des Îles des Saintes. La
+00:00:13,408 --> 00:00:15,630
+ont repérés en premier, lançant treize Bf
 
 8
-00:00:16,315 --> 00:00:18,677
-manœuvre audacieuse de « casser la ligne
+00:00:15,699 --> 00:00:17,759
+109 et neuf Stukas. Dans le chaos, les
 
 9
-00:00:18,750 --> 00:00:20,817
-» divise la formation de de Grasse,
+00:00:17,822 --> 00:00:19,991
+Britanniques ont coulé un navire, en ont
 
 10
-00:00:20,880 --> 00:00:23,242
-permettant aux Britanniques de traverser
+00:00:20,058 --> 00:00:22,172
+incendié un autre, mais ont perdu douze
 
 11
-00:00:23,315 --> 00:00:25,618
-le flanc ennemi et de raser le pavillon
+00:00:22,237 --> 00:00:24,080
+avions et neuf membres d’équipage,
 
 12
-00:00:25,690 --> 00:00:28,170
-amiral ainsi que trois autres navires. Les
+00:00:24,137 --> 00:00:26,088
+vingt‑sept capturés. Un Fulmar s’est
 
 13
-00:00:28,246 --> 00:00:30,431
-Français perdent quatre vaisseaux, un
+00:00:26,148 --> 00:00:28,317
+écrasé à Petsamo, un autre a effectué un
 
 14
-00:00:30,499 --> 00:00:32,801
-cinquième est détruit, et jusqu’à 9 000
+00:00:28,384 --> 00:00:30,389
+amerrissage d’urgence après une panne
 
 15
-00:00:32,873 --> 00:00:35,057
-hommes meurent ou sont capturés, dont
+00:00:30,451 --> 00:00:32,619
+moteur. Le raid n’a causé que des dégâts
 
 16
-00:00:35,125 --> 00:00:37,546
-l’amiral de Grasse. La Grande‑Bretagne ne
+00:00:32,686 --> 00:00:34,746
+mineurs aux quais et aux réservoirs de
 
 17
-00:00:37,621 --> 00:00:39,924
-subit qu’un peu plus de 1 000 pertes et
+00:00:34,810 --> 00:00:36,815
+pétrole, mais il a suscité la crainte
 
 18
-00:00:39,995 --> 00:00:41,825
-aucun de ses navires ne sombre.
+00:00:36,877 --> 00:00:38,666
+d’Hitler d’une nouvelle ingérence
+
+19
+00:00:38,721 --> 00:00:40,835
+britannique dans le nord de la Norvège.

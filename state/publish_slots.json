@@ -1006,5 +1006,17 @@
     "run_id": "51948552248",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-26-16": {
+    "slot": "2026-12-26-16",
+    "published_utc": "2026-12-26T16:58:08Z",
+    "slot_start_utc": "2026-12-26T16:00:00Z",
+    "slot_end_utc": "2026-12-26T20:00:00Z",
+    "video_id": "k5nwdudFJs4",
+    "facebook_reel_id": "1148897244639893",
+    "title": "Why Britain’s Arctic Raid Failed Spectacularly",
+    "run_id": "51976263438",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
