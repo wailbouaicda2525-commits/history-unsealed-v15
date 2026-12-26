@@ -1,8 +1,8 @@
 {
-  "title": "GUAM 1944",
-  "kicker": "JUL 1944",
+  "title": "THE BATTLE OF",
+  "kicker": "APR 1782",
   "subject": "/tmp/v20_daily_work/images/arch_03.jpg",
-  "seed": 1941832,
+  "seed": 1782832,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {

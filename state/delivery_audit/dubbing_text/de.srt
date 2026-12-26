@@ -1,59 +1,67 @@
 1
-00:00:00,549 --> 00:00:03,138
-Drei Tage nach der Schlacht um Saipan
+00:00:00,549 --> 00:00:03,166
+Drei Sekunden vor der völligen Zerstörung
 
 2
-00:00:03,218 --> 00:00:06,017
-stürmten 21.000 Marines Guams Westküste.
+00:00:03,247 --> 00:00:05,737
+befahl Admiral Sir George Rodney seinen
 
 3
-00:00:06,103 --> 00:00:08,902
-Die 3. Marine Division traf in Asan, die
+00:00:05,814 --> 00:00:08,048
+Schiffen, die französische Linie zu
 
 4
-00:00:08,989 --> 00:00:11,718
-1. Provisorische Brigade in Agat, beide
+00:00:08,118 --> 00:00:10,735
+durchschneiden. Vom 9. bis 12. April 1782
 
 5
-00:00:11,803 --> 00:00:14,322
-von unnachgiebigem japanischem Feuer
+00:00:10,816 --> 00:00:13,306
+standen 36 britische Schlachtschiffe 33
 
 6
-00:00:14,400 --> 00:00:17,129
-bedrängt. Die Landungsboote konnten nur
+00:00:13,383 --> 00:00:15,873
+französischen Schiffen vor den Îles des
 
 7
-00:00:17,213 --> 00:00:20,082
-ein paar hundert Meter vom Riff absetzen,
+00:00:15,950 --> 00:00:18,504
+Saintes gegenüber. Rodneys kühner „Linie
 
 8
-00:00:20,171 --> 00:00:22,760
-sodass die Truppen durch Brandung und
+00:00:18,583 --> 00:00:21,009
+durchbrechen“-Stoß spaltete de Grasses
 
 9
-00:00:22,840 --> 00:00:25,709
-Dschungel waten mussten. Bis zum 25. Juli
+00:00:21,084 --> 00:00:23,701
+Formation und ermöglichte den Briten, das
 
 10
-00:00:25,798 --> 00:00:28,457
-war die Halbinsel Orote abgeschnitten,
+00:00:23,782 --> 00:00:26,464
+feindliche Flaggschiff und drei weitere zu
 
 11
-00:00:28,539 --> 00:00:31,268
-doch die Japaner starteten in der Nacht
+00:00:26,547 --> 00:00:28,781
+rammen. Die Franzosen verloren vier
 
 12
-00:00:31,353 --> 00:00:34,222
-einen Gegenangriff – der zurückgeschlagen
+00:00:28,850 --> 00:00:31,404
+Schiffe, ein fünftes wurde zerstört, und
 
 13
-00:00:34,311 --> 00:00:36,900
-wurde. Am 28. Juli verbanden sich die
+00:00:31,483 --> 00:00:33,845
+bis zu 9.000 Mann starben oder wurden
 
 14
-00:00:36,980 --> 00:00:39,709
-beiden Strandköpfe, und am 29. Juli war
+00:00:33,918 --> 00:00:36,344
+gefangen genommen, darunter Admiral de
 
 15
-00:00:39,793 --> 00:00:40,913
-Orote gesichert.
+00:00:36,419 --> 00:00:38,973
+Grasse. Großbritannien erlitt etwas über
+
+16
+00:00:39,052 --> 00:00:41,414
+1.000 Verluste, aber kein Schiff ging
+
+17
+00:00:41,487 --> 00:00:41,870
+unter.

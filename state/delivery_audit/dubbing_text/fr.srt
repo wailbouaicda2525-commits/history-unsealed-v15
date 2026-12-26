@@ -1,63 +1,71 @@
 1
-00:00:00,549 --> 00:00:03,135
-Trois jours après la bataille de Saipan,
+00:00:00,549 --> 00:00:02,674
+À trois secondes de l’anéantissement
 
 2
-00:00:03,215 --> 00:00:05,931
-21 000 Marines ont envahi la côte ouest de
+00:00:02,740 --> 00:00:05,161
+naval, l’amiral Sir George Rodney ordonne
 
 3
-00:00:06,015 --> 00:00:08,602
-Guam. La 3e Division de Marines a touché
+00:00:05,236 --> 00:00:07,125
+à ses navires de percer la ligne
 
 4
-00:00:08,682 --> 00:00:11,398
-Asan, tandis que la 1re Brigade Provisoire
+00:00:07,184 --> 00:00:09,132
+française. Du 9 au 12 avril 1782,
 
 5
-00:00:11,482 --> 00:00:14,133
-a atteint Agat, tous deux coincés sous un
+00:00:09,193 --> 00:00:11,673
+trente‑six vaisseaux de ligne britanniques
 
 6
-00:00:14,215 --> 00:00:16,801
-feu japonais incessant. Les embarcations
+00:00:11,749 --> 00:00:13,698
+affrontent trente‑trois vaisseaux
 
 7
-00:00:16,881 --> 00:00:19,468
-de débarquement ne pouvaient s'approcher
+00:00:13,758 --> 00:00:16,238
+français au large des Îles des Saintes. La
 
 8
-00:00:19,548 --> 00:00:21,876
-qu'à quelques centaines de mètres du
+00:00:16,315 --> 00:00:18,677
+manœuvre audacieuse de « casser la ligne
 
 9
-00:00:21,948 --> 00:00:24,535
-récif, obligeant les troupes à traverser
+00:00:18,750 --> 00:00:20,817
+» divise la formation de de Grasse,
 
 10
-00:00:24,615 --> 00:00:27,331
-la mer agitée et la jungle. Le 25 juillet,
+00:00:20,880 --> 00:00:23,242
+permettant aux Britanniques de traverser
 
 11
-00:00:27,415 --> 00:00:29,807
-la péninsule d’Orote était encerclée,
+00:00:23,315 --> 00:00:25,618
+le flanc ennemi et de raser le pavillon
 
 12
-00:00:29,881 --> 00:00:31,886
-mais les Japonais ont lancé une
+00:00:25,690 --> 00:00:28,170
+amiral ainsi que trois autres navires. Les
 
 13
-00:00:31,948 --> 00:00:34,082
-contre‑attaque nocturne qui a été
+00:00:28,246 --> 00:00:30,431
+Français perdent quatre vaisseaux, un
 
 14
-00:00:34,148 --> 00:00:36,864
-repoussée. Le 28 juillet les deux têtes de
+00:00:30,499 --> 00:00:32,801
+cinquième est détruit, et jusqu’à 9 000
 
 15
-00:00:36,948 --> 00:00:39,405
-pont se sont reliées, et le 29 juillet
+00:00:32,873 --> 00:00:35,057
+hommes meurent ou sont capturés, dont
 
 16
-00:00:39,481 --> 00:00:40,904
-Orote était sécurisée.
+00:00:35,125 --> 00:00:37,546
+l’amiral de Grasse. La Grande‑Bretagne ne
+
+17
+00:00:37,621 --> 00:00:39,924
+subit qu’un peu plus de 1 000 pertes et
+
+18
+00:00:39,995 --> 00:00:41,825
+aucun de ses navires ne sombre.
