@@ -3891,5 +3891,49 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_the_saintes",
+    "date": "2026-12-26",
+    "title": "How One Maneuver Sank France\u2019s Dream of Caribbean Empire",
+    "video_id": "3g7aFS0SbOE",
+    "facebook_reel_id": "1767733444770119",
+    "voice": "en-US-MichelleNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
