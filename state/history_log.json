@@ -3846,5 +3846,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_guam_1944_",
+    "date": "2026-12-26",
+    "title": "How a Tiny Beachhead Turned the Tide on Guam",
+    "video_id": "iNYWBBkT-LU",
+    "facebook_reel_id": "1704512741135459",
+    "voice": "en-US-ChristopherNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
