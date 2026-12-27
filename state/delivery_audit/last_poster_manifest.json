@@ -1,8 +1,8 @@
 {
-  "title": "BALTIMORE",
-  "kicker": "SEP 1814",
-  "subject": "/tmp/v20_daily_work/images/arch_02.jpg",
-  "seed": 1814864,
+  "title": "ALMA BATTLE",
+  "kicker": "SEP 1854",
+  "subject": "/tmp/v20_daily_work/images/arch_01.jpg",
+  "seed": 1854864,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
