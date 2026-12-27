@@ -4025,5 +4025,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_north_point",
+    "date": "2026-12-27",
+    "title": "How One Militia Stopped a British General at Baltimore",
+    "video_id": "yPXHw9Ly3GY",
+    "facebook_reel_id": "1169067662679332",
+    "voice": "en-NZ-MollyNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
