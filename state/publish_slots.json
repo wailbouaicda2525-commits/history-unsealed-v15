@@ -1030,5 +1030,17 @@
     "run_id": "52032354886",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-27-16": {
+    "slot": "2026-12-27-16",
+    "published_utc": "2026-12-27T16:58:23Z",
+    "slot_start_utc": "2026-12-27T16:00:00Z",
+    "slot_end_utc": "2026-12-27T20:00:00Z",
+    "video_id": "yPXHw9Ly3GY",
+    "facebook_reel_id": "1169067662679332",
+    "title": "How One Militia Stopped a British General at Baltimore",
+    "run_id": "52138596433",
+    "trigger": "api_cron",
+    "forced": false
   }
 }

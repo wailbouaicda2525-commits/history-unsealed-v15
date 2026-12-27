@@ -1,8 +1,8 @@
 {
-  "title": "UNION GUNBOAT",
-  "kicker": "1864",
-  "subject": "/tmp/v20_daily_work/images/arch_01.jpg",
-  "seed": 1864864,
+  "title": "BALTIMORE",
+  "kicker": "SEP 1814",
+  "subject": "/tmp/v20_daily_work/images/arch_02.jpg",
+  "seed": 1814864,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
