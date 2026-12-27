@@ -1018,5 +1018,17 @@
     "run_id": "51976263438",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-27-00": {
+    "slot": "2026-12-27-00",
+    "published_utc": "2026-12-27T00:56:29Z",
+    "slot_start_utc": "2026-12-27T00:00:00Z",
+    "slot_end_utc": "2026-12-27T04:00:00Z",
+    "video_id": "RT5h0vVUPKA",
+    "facebook_reel_id": "1838691230519619",
+    "title": "Union Gunboat Captures Confederate Cruiser in Neutral Brazil",
+    "run_id": "52032354886",
+    "trigger": "api_cron",
+    "forced": false
   }
 }

@@ -1,75 +1,75 @@
 1
-00:00:00,500 --> 00:00:02,560
-Le soleil de minuit brûlait l’Arctique
+00:00:00,549 --> 00:00:02,410
+À trois secondes d’une guerre
 
 2
-00:00:02,623 --> 00:00:04,792
-quand deux porte‑avions britanniques ont
+00:00:02,467 --> 00:00:04,906
+diplomatique, un canonier de l’Union a
 
 3
-00:00:04,859 --> 00:00:06,647
-lancé une frappe surprise. Le HMS
+00:00:04,982 --> 00:00:07,356
+fait irruption dans le port neutre de
 
 4
-00:00:06,703 --> 00:00:08,871
-Victorious et le Furious ont envoyé onze
+00:00:07,430 --> 00:00:10,125
+Salvador et a saisi un croiseur confédéré.
 
 5
-00:00:08,938 --> 00:00:11,160
-Albacores et quatre Fulmars vers Kirkenes
+00:00:10,209 --> 00:00:12,840
+Le navire confédéré, tentant de briser le
 
 6
-00:00:11,229 --> 00:00:13,343
-et Petsamo. Les chasseurs allemands les
+00:00:12,921 --> 00:00:15,360
+blocus, a glissé dans le port de Bahia
 
 7
-00:00:13,408 --> 00:00:15,630
-ont repérés en premier, lançant treize Bf
+00:00:15,436 --> 00:00:17,939
+lors d’une nuit sans lune. À 02 h00, le
 
 8
-00:00:15,699 --> 00:00:17,759
-109 et neuf Stukas. Dans le chaos, les
+00:00:18,016 --> 00:00:20,647
+canonier a ouvert le feu, a embarqué et a
 
 9
-00:00:17,822 --> 00:00:19,991
-Britanniques ont coulé un navire, en ont
+00:00:20,729 --> 00:00:23,296
+contraint les 200 marins à se rendre. Le
 
 10
-00:00:20,058 --> 00:00:22,172
-incendié un autre, mais ont perdu douze
+00:00:23,375 --> 00:00:25,558
+gouvernement brésilien a protesté,
 
 11
-00:00:22,237 --> 00:00:24,080
-avions et neuf membres d’équipage,
+00:00:25,625 --> 00:00:28,192
+invoquant la violation de sa neutralité,
 
 12
-00:00:24,137 --> 00:00:26,088
-vingt‑sept capturés. Un Fulmar s’est
+00:00:28,272 --> 00:00:30,518
+mais les États‑Unis ont déclaré une
 
 13
-00:00:26,148 --> 00:00:28,317
-écrasé à Petsamo, un autre a effectué un
+00:00:30,587 --> 00:00:32,962
+victoire décisive. Les pertes ont été
 
 14
-00:00:28,384 --> 00:00:30,389
-amerrissage d’urgence après une panne
+00:00:33,036 --> 00:00:35,218
+légères : quatre marins de l’Union
 
 15
-00:00:30,451 --> 00:00:32,619
-moteur. Le raid n’a causé que des dégâts
+00:00:35,285 --> 00:00:37,467
+blessés, huit Confédérés capturés.
 
 16
-00:00:32,686 --> 00:00:34,746
-mineurs aux quais et aux réservoirs de
+00:00:37,535 --> 00:00:39,974
+L’incident a déclenché une brève crise
 
 17
-00:00:34,810 --> 00:00:36,815
-pétrole, mais il a suscité la crainte
+00:00:40,049 --> 00:00:42,745
+diplomatique, obligeant les deux nations à
 
 18
-00:00:36,877 --> 00:00:38,666
-d’Hitler d’une nouvelle ingérence
+00:00:42,828 --> 00:00:45,267
+renégocier les règles d’engagement sur
 
 19
-00:00:38,721 --> 00:00:40,835
-britannique dans le nord de la Norvège.
+00:00:45,342 --> 00:00:46,177
+sol étranger.

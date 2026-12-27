@@ -1,71 +1,91 @@
 1
-00:00:00,500 --> 00:00:02,855
-Mitternachtssonne brannte über der Arktis,
+00:00:00,549 --> 00:00:02,483
+Drei Sekunden vom diplomatischen Krieg
 
 2
-00:00:02,927 --> 00:00:05,114
-als zwei britische Flugzeugträger einen
+00:00:02,543 --> 00:00:04,528
+entfernt stürmte eine Union‑Gunboat den
 
 3
-00:00:05,182 --> 00:00:07,144
-Überraschungsangriff starteten. HMS
+00:00:04,589 --> 00:00:06,625
+neutralen Hafen von Salvador und ergriff
 
 4
-00:00:07,205 --> 00:00:09,223
-Victorious und Furious schickten elf
+00:00:06,688 --> 00:00:08,368
+einen konföderierten Kreuzer. Das
 
 5
-00:00:09,285 --> 00:00:11,528
-Albacores und vier Fulmars nach Kirkenes
+00:00:08,420 --> 00:00:10,354
+konföderierte Schiff, das die Blockade
 
 6
-00:00:11,597 --> 00:00:13,671
-und Petsamo. Deutsche Jäger sahen sie
+00:00:10,414 --> 00:00:12,196
+durchbrechen wollte, glitt in einer
 
 7
-00:00:13,736 --> 00:00:15,978
-zuerst und starteten dreizehn Bf 109 und
+00:00:12,251 --> 00:00:14,388
+mondlosen Nacht in den Hafen von Bahia. Um
 
 8
-00:00:16,048 --> 00:00:18,066
-neun Stukas. Im Chaos versenkten die
+00:00:14,455 --> 00:00:16,491
+02:00 Uhr eröffnete das Union‑Schiff das
 
 9
-00:00:18,128 --> 00:00:20,483
-Briten ein Schiff, setzten ein weiteres in
+00:00:16,554 --> 00:00:18,590
+Feuer, stürmte an Bord und zwang die 200
 
 10
-00:00:20,556 --> 00:00:22,686
-Brand, verloren jedoch zwölf Flugzeuge
+00:00:18,653 --> 00:00:20,638
+Mann starke Besatzung zur Kapitulation.
 
 11
-00:00:22,752 --> 00:00:24,995
-und neun Besatzungsmitglieder, von denen
+00:00:20,699 --> 00:00:22,786
+Die brasilianische Regierung protestierte
 
 12
-00:00:25,064 --> 00:00:27,419
-siebenundzwanzig gefangen genommen wurden.
+00:00:22,851 --> 00:00:24,938
+und beanspruchte einen Verstoß gegen ihre
 
 13
-00:00:27,491 --> 00:00:29,566
-Ein Fulmar stürzte in Petsamo ab, ein
+00:00:25,002 --> 00:00:27,089
+Neutralität, doch die Vereinigten Staaten
 
 14
-00:00:29,630 --> 00:00:31,985
-anderer notlandete nach Triebwerksausfall.
+00:00:27,154 --> 00:00:29,292
+verkündeten einen entscheidenden Sieg. Die
 
 15
-00:00:32,057 --> 00:00:34,300
-Der Angriff richtete nur geringe Schäden
+00:00:29,358 --> 00:00:30,783
+Verluste waren gering – vier
 
 16
-00:00:34,369 --> 00:00:36,612
-an Kaianlagen und Öltanks an, löste aber
+00:00:30,827 --> 00:00:32,354
+Union‑Matrosen verwundet, acht
 
 17
-00:00:36,681 --> 00:00:38,756
-Hitlers Angst vor weiterer britischer
+00:00:32,401 --> 00:00:34,488
+Konföderierte gefangen. Der Vorfall löste
 
 18
-00:00:38,820 --> 00:00:40,838
-Einmischung im Norden Norwegens aus.
+00:00:34,553 --> 00:00:36,487
+eine kurze diplomatische Krise aus und
+
+19
+00:00:36,547 --> 00:00:38,532
+zwang beide Nationen, die Einsatzregeln
+
+20
+00:00:38,593 --> 00:00:40,731
+auf fremdem Boden neu zu verhandeln. Unser
+
+21
+00:00:40,797 --> 00:00:42,579
+illustriertes Offizialbuch "History
+
+22
+00:00:42,634 --> 00:00:44,721
+Unsealed" ist jetzt bei Amazon erhältlich
+
+23
+00:00:44,786 --> 00:00:46,160
+– Link in der Beschreibung.

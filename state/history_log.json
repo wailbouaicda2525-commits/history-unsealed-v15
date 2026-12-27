@@ -3980,5 +3980,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:bahia_incident",
+    "date": "2026-12-27",
+    "title": "Union Gunboat Captures Confederate Cruiser in Neutral Brazil",
+    "video_id": "RT5h0vVUPKA",
+    "facebook_reel_id": "1838691230519619",
+    "voice": "en-CA-ClaraNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
