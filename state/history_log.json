@@ -4160,5 +4160,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:siege_of_khartoum",
+    "date": "2026-12-28",
+    "title": "317 Days of Starvation: The Siege That Broke An Empire",
+    "video_id": "cJznC51EGLI",
+    "facebook_reel_id": "4545980565624543",
+    "voice": "en-GB-SoniaNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
