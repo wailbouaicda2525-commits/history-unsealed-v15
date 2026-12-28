@@ -1054,5 +1054,17 @@
     "run_id": "52195998956",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-28-12": {
+    "slot": "2026-12-28-12",
+    "published_utc": "2026-12-28T12:52:03Z",
+    "slot_start_utc": "2026-12-28T12:00:00Z",
+    "slot_end_utc": "2026-12-28T16:00:00Z",
+    "video_id": "OzQVqBoZnpU",
+    "facebook_reel_id": "1570490694915242",
+    "title": "When Radical Drag Crashed Britain's Moral Crusade (1971)",
+    "run_id": "52296187824",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
