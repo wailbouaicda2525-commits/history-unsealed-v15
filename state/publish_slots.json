@@ -1042,5 +1042,17 @@
     "run_id": "52138596433",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-28-00": {
+    "slot": "2026-12-28-00",
+    "published_utc": "2026-12-28T00:53:19Z",
+    "slot_start_utc": "2026-12-28T00:00:00Z",
+    "slot_end_utc": "2026-12-28T04:00:00Z",
+    "video_id": "mlVDLrWEP3c",
+    "facebook_reel_id": "1500755528870438",
+    "title": "Two Beaches, One Shock: How Hollandia Crumbled Japan's Pacific Hold",
+    "run_id": "52195998956",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
