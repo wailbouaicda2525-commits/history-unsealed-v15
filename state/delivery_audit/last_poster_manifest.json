@@ -1,8 +1,8 @@
 {
-  "title": "GLF ACTION",
-  "kicker": "SEP 1971",
-  "subject": "/tmp/v20_daily_work/images/arch_01.jpg",
-  "seed": 1971896,
+  "title": "317 DAYS",
+  "kicker": "1884-1885",
+  "subject": "/tmp/v20_daily_work/images/arch_04.jpg",
+  "seed": 1885896,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
