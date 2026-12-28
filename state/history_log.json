@@ -4205,5 +4205,49 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:1982_lebanon_war",
+    "date": "2026-12-28",
+    "title": "How One Assassination Plot Triggered a Full\u2011Scale Invasion",
+    "video_id": "2facvb8QXyI",
+    "facebook_reel_id": "1141708455536797",
+    "voice": "en-US-MichelleNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
