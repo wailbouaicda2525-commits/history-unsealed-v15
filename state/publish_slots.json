@@ -1078,5 +1078,17 @@
     "run_id": "52338266585",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-28-20": {
+    "slot": "2026-12-28-20",
+    "published_utc": "2026-12-28T20:53:10Z",
+    "slot_start_utc": "2026-12-28T20:00:00Z",
+    "slot_end_utc": "2026-12-29T00:00:00Z",
+    "video_id": "2facvb8QXyI",
+    "facebook_reel_id": "1141708455536797",
+    "title": "How One Assassination Plot Triggered a Full‑Scale Invasion",
+    "run_id": "52380407383",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
