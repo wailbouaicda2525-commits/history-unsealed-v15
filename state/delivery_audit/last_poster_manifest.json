@@ -1,8 +1,8 @@
 {
-  "title": "TRIGGERED",
-  "kicker": "JUNE 1982",
-  "subject": "/tmp/v20_daily_work/images/arch_04.jpg",
-  "seed": 1982896,
+  "title": "THE EBRO",
+  "kicker": "1938",
+  "subject": "/tmp/v20_daily_work/images/arch_02.jpg",
+  "seed": 1938928,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {

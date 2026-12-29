@@ -1090,5 +1090,17 @@
     "run_id": "52380407383",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-29-12": {
+    "slot": "2026-12-29-12",
+    "published_utc": "2026-12-29T12:53:28Z",
+    "slot_start_utc": "2026-12-29T12:00:00Z",
+    "slot_end_utc": "2026-12-29T16:00:00Z",
+    "video_id": "AWWSXUUUtN8",
+    "facebook_reel_id": "1052393560722027",
+    "title": "The River That Stopped an Army – Ebro 1938",
+    "run_id": "52521836480",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
