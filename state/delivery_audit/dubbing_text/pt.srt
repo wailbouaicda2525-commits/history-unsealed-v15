@@ -1,59 +1,71 @@
 1
-00:00:00,549 --> 00:00:03,221
-Quatro meses, 150 mil soldados, um rio. Em
+00:00:00,549 --> 00:00:03,583
+Quarenta e sete dias, 1,2 milhão de
 
 2
-00:00:03,303 --> 00:00:05,594
-julho de 1938 o exército republicano
+00:00:03,677 --> 00:00:07,145
+homens, uma floresta virou matadouro. De
 
 3
-00:00:05,665 --> 00:00:08,273
-lançou uma ousada travessia do Ebro perto
+00:00:07,252 --> 00:00:10,894
+26 de setembro a 11 de novembro de 1918, a
 
 4
-00:00:08,354 --> 00:00:10,962
-de La Fatarella, tentando mudar o rumo da
+00:00:11,006 --> 00:00:14,214
+Meuse‑Argonne se estendeu pela Frente
 
 5
-00:00:11,043 --> 00:00:13,142
-guerra. Desceram três divisões de
+00:00:14,313 --> 00:00:17,955
+Ocidental perto de Montfaucon‑d'Argonne. O
 
 6
-00:00:13,207 --> 00:00:15,752
-infantaria, dez baterias de artilharia e
+00:00:18,068 --> 00:00:21,015
+Exército Expedicionário Americano,
 
 7
-00:00:15,831 --> 00:00:18,376
-dois batalhões de tanques ao longo de um
+00:00:21,107 --> 00:00:24,141
+apoiado por 800 mil franceses e 850
 
 8
-00:00:18,455 --> 00:00:21,127
-frente de 30 quilômetros. Os nacionalistas
+00:00:24,235 --> 00:00:27,876
+soldados siameses, avançou contra divisões
 
 9
-00:00:21,209 --> 00:00:23,372
-responderam com bombardeios aéreos
+00:00:27,989 --> 00:00:30,677
+alemãs entrincheiradas. Terreno
 
 10
-00:00:23,439 --> 00:00:25,730
-incessantes, artilharia pesada e uma
+00:00:30,760 --> 00:00:33,968
+acidentado, bosques densos e chuva de
 
 11
-00:00:25,801 --> 00:00:28,473
-contra‑ofensiva que selou o monte Auts. Em
+00:00:34,067 --> 00:00:37,709
+artilharia forçaram assaltos de infantaria
 
 12
-00:00:28,555 --> 00:00:31,164
-novembro o rio ficou vermelho: mais de 30
+00:00:37,821 --> 00:00:41,029
+desesperados. Inexperiência e a gripe
 
 13
-00:00:31,245 --> 00:00:33,471
-mil mortos ou feridos de cada lado,
+00:00:41,128 --> 00:00:44,423
+espanhola aumentaram a carnificina. No
 
 14
-00:00:33,540 --> 00:00:36,021
-linhas de abastecimento destruídas, e a
+00:00:44,525 --> 00:00:48,166
+armistício, mais de 300 mil baixas aliadas
 
 15
-00:00:36,098 --> 00:00:38,707
-última esperança da República desmoronou.
+00:00:48,279 --> 00:00:51,487
+caíram, incluindo 26.277 americanos e
+
+16
+00:00:51,586 --> 00:00:54,534
+28.000 alemães. A ofensiva selou o
+
+17
+00:00:54,625 --> 00:00:58,267
+empurrão dos Cem Dias, encerrando a guerra
+
+18
+00:00:58,379 --> 00:01:00,287
+e remodelando o mundo.

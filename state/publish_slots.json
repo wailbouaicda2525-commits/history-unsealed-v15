@@ -1102,5 +1102,17 @@
     "run_id": "52521836480",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-29-16": {
+    "slot": "2026-12-29-16",
+    "published_utc": "2026-12-29T17:08:15Z",
+    "slot_start_utc": "2026-12-29T16:00:00Z",
+    "slot_end_utc": "2026-12-29T20:00:00Z",
+    "video_id": "E-BsZEllk24",
+    "facebook_reel_id": "2967243240326712",
+    "title": "The Deadliest WWI Offensive America Ever Fought",
+    "run_id": "52565237931",
+    "trigger": "api_cron",
+    "forced": false
   }
 }

@@ -1,67 +1,71 @@
 1
-00:00:00,549 --> 00:00:02,867
-Quatre mois, 150 000 soldats, un fleuve.
+00:00:00,549 --> 00:00:04,212
+Quarante‑sept jours, 1,2 million d’hommes,
 
 2
-00:00:02,938 --> 00:00:05,199
-En juillet 1938, l'armée républicaine a
+00:00:04,325 --> 00:00:07,204
+une forêt devenue abattoir. Du 26
 
 3
-00:00:05,269 --> 00:00:07,587
-lancé une traversée audacieuse de l'Ebre
+00:00:07,293 --> 00:00:10,171
+septembre au 11 novembre 1918, la
 
 4
-00:00:07,659 --> 00:00:09,977
-près de La Fatarella, espérant renverser
+00:00:10,260 --> 00:00:13,836
+Meuse‑Argonne s’étendait le long du Front
 
 5
-00:00:10,049 --> 00:00:12,425
-le cours de la guerre. Elle a fait passer
+00:00:13,947 --> 00:00:17,436
+occidental près de Montfaucon‑d’Argonne.
 
 6
-00:00:12,498 --> 00:00:14,411
-trois divisions d'infanterie, dix
+00:00:17,544 --> 00:00:21,120
+L'American Expeditionary Forces, soutenue
 
 7
-00:00:14,470 --> 00:00:16,846
-batteries d'artillerie et deux bataillons
+00:00:21,230 --> 00:00:24,283
+par 800 000 Français et 850 soldats
 
 8
-00:00:16,920 --> 00:00:19,180
-de chars sur un front de 30 kilomètres.
+00:00:24,377 --> 00:00:27,256
+siamois, a repoussé des divisions
 
 9
-00:00:19,250 --> 00:00:21,452
-Les nationalistes ont riposté avec des
+00:00:27,345 --> 00:00:31,008
+allemandes retranchées. Terrain accidenté,
 
 10
-00:00:21,520 --> 00:00:23,491
-frappes aériennes incessantes, des
+00:00:31,122 --> 00:00:34,349
+bois denses et pluie d’artillerie ont
 
 11
-00:00:23,552 --> 00:00:25,464
-bombardements d'artillerie et une
+00:00:34,449 --> 00:00:37,414
+contraint des assauts d’infanterie
 
 12
-00:00:25,523 --> 00:00:27,957
-contre‑offensive qui a scellé la crête des
+00:00:37,506 --> 00:00:40,908
+désespérés. L’inexpérience et la grippe
 
 13
-00:00:28,033 --> 00:00:30,351
-Auts. En novembre, le fleuve était rouge
+00:00:41,013 --> 00:00:44,066
+espagnole ont aggravé le carnage. À
 
 14
-00:00:30,423 --> 00:00:32,509
-: plus de 30 000 morts ou blessés de
+00:00:44,160 --> 00:00:47,213
+l’armistice, plus de 300 000 pertes
 
 15
-00:00:32,574 --> 00:00:33,907
-chaque côté, les lignes
+00:00:47,307 --> 00:00:50,883
+alliées, dont 26 277 Américains et 28 000
 
 16
-00:00:33,948 --> 00:00:36,382
-d'approvisionnement brisées, et le dernier
+00:00:50,994 --> 00:00:54,657
+Allemands. L’offensive a scellé la poussée
 
 17
-00:00:36,457 --> 00:00:38,717
-espoir de la République s'est effondré.
+00:00:54,771 --> 00:00:58,172
+des Cent Jours, mettant fin à la guerre
+
+18
+00:00:58,277 --> 00:01:00,284
+et remodelant le monde.
