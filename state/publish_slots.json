@@ -1114,5 +1114,17 @@
     "run_id": "52565237931",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-29-20": {
+    "slot": "2026-12-29-20",
+    "published_utc": "2026-12-29T20:55:27Z",
+    "slot_start_utc": "2026-12-29T20:00:00Z",
+    "slot_end_utc": "2026-12-30T00:00:00Z",
+    "video_id": "YANQhePa9Bo",
+    "facebook_reel_id": "4982962468657468",
+    "title": "How One Arab Defeat Saved Byzantium",
+    "run_id": "52608479483",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
