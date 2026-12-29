@@ -4249,5 +4249,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_the_ebro",
+    "date": "2026-12-29",
+    "title": "The River That Stopped an Army \u2013 Ebro 1938",
+    "video_id": "AWWSXUUUtN8",
+    "facebook_reel_id": "1052393560722027",
+    "voice": "en-US-GuyNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
