@@ -4429,5 +4429,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_cunaxa",
+    "date": "2026-12-30",
+    "title": "How One Greek Mercenary Saved an Army After a King's Death",
+    "video_id": "DeO5fcB04PQ",
+    "facebook_reel_id": "1580766460482767",
+    "voice": "en-US-EricNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
