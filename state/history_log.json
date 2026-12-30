@@ -4474,5 +4474,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:invasion_of_gozo_1551_",
+    "date": "2026-12-30",
+    "title": "How 7,000 Gozo Islanders Vanished in Two Days",
+    "video_id": "SWl0zjJX6oY",
+    "facebook_reel_id": "1725588915820527",
+    "voice": "en-NZ-MollyNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
