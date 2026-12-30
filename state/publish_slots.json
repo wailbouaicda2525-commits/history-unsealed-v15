@@ -1150,5 +1150,17 @@
     "run_id": "52751159437",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-30-20": {
+    "slot": "2026-12-30-20",
+    "published_utc": "2026-12-30T20:57:28Z",
+    "slot_start_utc": "2026-12-30T20:00:00Z",
+    "slot_end_utc": "2026-12-31T00:00:00Z",
+    "video_id": "SWl0zjJX6oY",
+    "facebook_reel_id": "1725588915820527",
+    "title": "How 7,000 Gozo Islanders Vanished in Two Days",
+    "run_id": "52834942448",
+    "trigger": "api_cron",
+    "forced": false
   }
 }

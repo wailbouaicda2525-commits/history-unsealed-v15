@@ -1,8 +1,8 @@
 {
-  "title": "THE TEN THOUSAND",
-  "kicker": "401 BC",
+  "title": "GOZO 1551",
+  "kicker": "JULY 1551",
   "subject": "/tmp/v20_daily_work/images/arch_05.jpg",
-  "seed": 1944960,
+  "seed": 1551960,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
