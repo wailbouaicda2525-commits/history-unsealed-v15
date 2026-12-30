@@ -1,8 +1,8 @@
 {
-  "title": "SITTANG",
-  "kicker": "FEB 1942",
-  "subject": "/tmp/v20_daily_work/images/arch_02.jpg",
-  "seed": 1942960,
+  "title": "THE TEN THOUSAND",
+  "kicker": "401 BC",
+  "subject": "/tmp/v20_daily_work/images/arch_05.jpg",
+  "seed": 1944960,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {

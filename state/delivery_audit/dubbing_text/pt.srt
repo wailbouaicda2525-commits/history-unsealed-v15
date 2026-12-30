@@ -1,67 +1,63 @@
 1
-00:00:00,549 --> 00:00:03,743
-Dois dias, uma ponte, um exército perdido.
+00:00:00,549 --> 00:00:03,837
+Um único dardo quebrou o pescoço de Ciro,
 
 2
-00:00:03,842 --> 00:00:06,884
-Em 22 e 23 de fevereiro de 1942, a ponte
+00:00:03,939 --> 00:00:06,987
+o Jovem, e o trono persa ficou com seu
 
 3
-00:00:06,978 --> 00:00:10,173
-de ferro de Sittang, com trezentos metros,
+00:00:07,081 --> 00:00:10,048
+irmão. No final do verão de 401 a.C.,
 
 4
-00:00:10,271 --> 00:00:13,390
-atravessava o rio perto de Bago, Mianmar.
+00:00:10,140 --> 00:00:13,509
+Artaxerxes II enfrentou a revolta do irmão
 
 5
-00:00:13,486 --> 00:00:15,768
-A exausta 17ª Divisão Indiana,
+00:00:13,613 --> 00:00:16,581
+em Cunaxa, vila no Eufrates, 70 km ao
 
 6
-00:00:15,838 --> 00:00:18,957
-recém‑chegada do rio Bilin, recuou trinta
+00:00:16,673 --> 00:00:19,961
+norte da Babilônia. Ciro comandava 15 mil
 
 7
-00:00:19,053 --> 00:00:21,943
-milhas sob cobertura noturna, tentando
+00:00:20,063 --> 00:00:23,030
+infantaria persa e 10 mil mercenários
 
 8
-00:00:22,033 --> 00:00:25,151
-cruzar. Os regimentos japoneses 214 e 215
+00:00:23,122 --> 00:00:25,769
+gregos, os Dez Mil, liderados por
 
 9
-00:00:25,248 --> 00:00:27,682
-avançaram, cortando a estrada. O
+00:00:25,851 --> 00:00:28,979
+Xenofonte. Os gregos despedaçaram a ala
 
 10
-00:00:27,757 --> 00:00:30,419
-brigadeiro Sir John Smyth ordenou a
+00:00:29,076 --> 00:00:32,204
+esquerda real, mas Ciro morreu na luta.
 
 11
-00:00:30,501 --> 00:00:33,239
-demolição, mas a carga explodiu cedo
+00:00:32,301 --> 00:00:35,669
+Artaxerxes perdoou as tropas persas, porém
 
 12
-00:00:33,324 --> 00:00:36,214
-demais, lançando metade da divisão nas
+00:00:35,773 --> 00:00:38,901
+os gregos, negada a rendição, iniciaram
 
 13
-00:00:36,303 --> 00:00:38,966
-correntezas. Mais de 5 mil soldados
+00:00:38,998 --> 00:00:41,565
+uma retirada de combate de 1.200
 
 14
-00:00:39,048 --> 00:00:41,786
-indianos foram mortos, capturados ou
+00:00:41,644 --> 00:00:44,933
+quilômetros por terras hostis. Sua marcha
 
 15
-00:00:41,871 --> 00:00:44,913
-afogados. O tenente‑general William Slim
+00:00:45,034 --> 00:00:48,403
+se tornou a lendária Anábase, um manual de
 
 16
-00:00:45,007 --> 00:00:47,593
-chamou isso de batalha decisiva da
-
-17
-00:00:47,673 --> 00:00:49,955
-primeira campanha da Birmânia.
+00:00:48,507 --> 00:00:50,192
+resistência sob fogo.

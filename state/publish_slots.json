@@ -1138,5 +1138,17 @@
     "run_id": "52647092565",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-30-12": {
+    "slot": "2026-12-30-12",
+    "published_utc": "2026-12-30T12:49:05Z",
+    "slot_start_utc": "2026-12-30T12:00:00Z",
+    "slot_end_utc": "2026-12-30T16:00:00Z",
+    "video_id": "DeO5fcB04PQ",
+    "facebook_reel_id": "1580766460482767",
+    "title": "How One Greek Mercenary Saved an Army After a King's Death",
+    "run_id": "52751159437",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
