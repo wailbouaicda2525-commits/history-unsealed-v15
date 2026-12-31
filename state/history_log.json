@@ -4609,5 +4609,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:dogger_bank_incident",
+    "date": "2026-12-31",
+    "title": "When Russian Guns Mistook British Boats for Torpedoes",
+    "video_id": "KICPBXh1Nfg",
+    "facebook_reel_id": "1064826512543453",
+    "voice": "en-NZ-MollyNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
