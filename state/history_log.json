@@ -4519,5 +4519,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:third_battle_of_winchester",
+    "date": "2026-12-31",
+    "title": "How One Flank Break Turned the Shenandoah Tide",
+    "video_id": "-C3HwaKJ79o",
+    "facebook_reel_id": "1745939103774762",
+    "voice": "en-US-AriaNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
