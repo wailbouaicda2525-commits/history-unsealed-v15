@@ -1186,5 +1186,17 @@
     "run_id": "52965666882",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-31-16": {
+    "slot": "2026-12-31-16",
+    "published_utc": "2026-12-31T16:55:49Z",
+    "slot_start_utc": "2026-12-31T16:00:00Z",
+    "slot_end_utc": "2026-12-31T20:00:00Z",
+    "video_id": "KICPBXh1Nfg",
+    "facebook_reel_id": "1064826512543453",
+    "title": "When Russian Guns Mistook British Boats for Torpedoes",
+    "run_id": "53000737258",
+    "trigger": "api_cron",
+    "forced": false
   }
 }

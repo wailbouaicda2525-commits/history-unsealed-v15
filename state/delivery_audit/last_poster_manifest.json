@@ -1,8 +1,8 @@
 {
-  "title": "THE 1944 LANDING",
-  "kicker": "MAY 1944",
+  "title": "FIRE ON",
+  "kicker": "OCT 1904",
   "subject": "/tmp/v20_daily_work/images/arch_02.jpg",
-  "seed": 1944992,
+  "seed": 1904992,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
