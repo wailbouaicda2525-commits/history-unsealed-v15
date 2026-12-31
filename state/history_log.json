@@ -4654,5 +4654,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:alexander_the_great",
+    "date": "2026-12-31",
+    "title": "How One 20\u2011Year\u2011Old Conquered Three Continents",
+    "video_id": "husf5PRK7x4",
+    "facebook_reel_id": "1752214139851726",
+    "voice": "en-US-ChristopherNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
