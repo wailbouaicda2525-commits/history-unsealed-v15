@@ -1198,5 +1198,17 @@
     "run_id": "53000737258",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-31-20": {
+    "slot": "2026-12-31-20",
+    "published_utc": "2026-12-31T20:57:30Z",
+    "slot_start_utc": "2026-12-31T20:00:00Z",
+    "slot_end_utc": "2027-01-01T00:00:00Z",
+    "video_id": "husf5PRK7x4",
+    "facebook_reel_id": "1752214139851726",
+    "title": "How One 20‑Year‑Old Conquered Three Continents",
+    "run_id": "53034358514",
+    "trigger": "api_cron",
+    "forced": false
   }
 }

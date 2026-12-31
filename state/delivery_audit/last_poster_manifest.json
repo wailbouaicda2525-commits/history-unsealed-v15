@@ -1,8 +1,8 @@
 {
-  "title": "FIRE ON",
-  "kicker": "OCT 1904",
+  "title": "THE GREAT",
+  "kicker": "336\u2011323 BC",
   "subject": "/tmp/v20_daily_work/images/arch_02.jpg",
-  "seed": 1904992,
+  "seed": 1944992,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
