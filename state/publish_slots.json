@@ -1162,5 +1162,17 @@
     "run_id": "52834942448",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2026-12-31-00": {
+    "slot": "2026-12-31-00",
+    "published_utc": "2026-12-31T00:56:37Z",
+    "slot_start_utc": "2026-12-31T00:00:00Z",
+    "slot_end_utc": "2026-12-31T04:00:00Z",
+    "video_id": "-C3HwaKJ79o",
+    "facebook_reel_id": "1745939103774762",
+    "title": "How One Flank Break Turned the Shenandoah Tide",
+    "run_id": "52871656149",
+    "trigger": "api_cron",
+    "forced": false
   }
 }

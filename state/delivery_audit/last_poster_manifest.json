@@ -1,8 +1,8 @@
 {
-  "title": "GOZO 1551",
-  "kicker": "JULY 1551",
-  "subject": "/tmp/v20_daily_work/images/arch_05.jpg",
-  "seed": 1551960,
+  "title": "WINCHESTER BATTLE",
+  "kicker": "SEP 1864",
+  "subject": "/tmp/v20_daily_work/images/arch_01.jpg",
+  "seed": 1864992,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {

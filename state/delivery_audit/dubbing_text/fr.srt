@@ -1,71 +1,67 @@
 1
-00:00:00,551 --> 00:00:03,154
-Deux jours de tirs d'artillerie ont
+00:00:00,549 --> 00:00:03,021
+Les forces de l'Union de Sheridan ont
 
 2
-00:00:03,234 --> 00:00:06,284
-déchiré les murs du Castello de Gozo. Les
+00:00:03,098 --> 00:00:05,905
+rassemblé trois corps d'infanterie et deux
 
 3
-00:00:06,378 --> 00:00:09,501
-forces ottomanes dirigées par Sinan Pasha,
+00:00:05,992 --> 00:00:08,197
+divisions de cavalerie à l'est de
 
 4
-00:00:09,598 --> 00:00:12,275
-Dragut, Kambil Bey et Salah Rais ont
+00:00:08,266 --> 00:00:11,006
+Winchester. Au petit matin, défendant les
 
 5
-00:00:12,358 --> 00:00:15,333
-débarqué après un bref raid sur Malte le
+00:00:11,090 --> 00:00:13,831
+crêtes escarpées du ruisseau Opequon, ils
 
 6
-00:00:15,425 --> 00:00:18,251
-18 juillet 1551. Elles ont bombardé la
+00:00:13,915 --> 00:00:16,722
+ont déversé 15 500 hommes dans la lutte. À
 
 7
-00:00:18,338 --> 00:00:20,569
-forteresse pendant huit heures
+00:00:16,809 --> 00:00:19,483
+midi, l'infanterie de Crook a percuté le
 
 8
-00:00:20,638 --> 00:00:23,762
-ininterrompues, contraignant la garnison à
+00:00:19,565 --> 00:00:21,971
+flanc gauche confédéré tandis que la
 
 9
-00:00:23,858 --> 00:00:26,536
-se rendre le 26 juillet. Après cela,
+00:00:22,046 --> 00:00:24,652
+cavalerie grondait du nord. La pression
 
 10
-00:00:26,619 --> 00:00:29,370
-entre cinq et sept mille insulaires –
+00:00:24,733 --> 00:00:27,473
+soudaine a rompu la ligne, envoyant 4 000
 
 11
-00:00:29,455 --> 00:00:32,207
-presque toute la population – ont été
+00:00:27,558 --> 00:00:30,098
+soldats confédérés fuir vers le sud le
 
 12
-00:00:32,292 --> 00:00:35,118
-traînés à bord de galères ottomanes et
+00:00:30,176 --> 00:00:32,983
+long du Valley Pike. Les pertes de l'Union
 
 13
-00:00:35,205 --> 00:00:37,511
-envoyés en Afrique du Nord ou à
+00:00:33,070 --> 00:00:35,810
+ont dépassé 5 000, dont un général tué et
 
 14
-00:00:37,582 --> 00:00:40,706
-Constantinople. L'île est restée vide, ses
+00:00:35,895 --> 00:00:38,435
+trois blessés. Deux futurs présidents,
 
 15
-00:00:40,802 --> 00:00:43,331
-champs à l'abandon, tandis que les
+00:00:38,513 --> 00:00:41,253
+deux futurs gouverneurs de Virginie et un
 
 16
-00:00:43,409 --> 00:00:46,309
-Hospitaliers rebâtissaient les défenses
+00:00:41,338 --> 00:00:43,744
+ancien vice‑président ont observé le
 
 17
-00:00:46,399 --> 00:00:49,523
-qui, plus tard, renverseraient le cours du
-
-18
-00:00:49,619 --> 00:00:51,107
-Grand Siège de 1565.
+00:00:43,819 --> 00:00:44,353
+carnage.
