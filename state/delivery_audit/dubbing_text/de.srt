@@ -1,71 +1,75 @@
 1
-00:00:00,551 --> 00:00:03,436
-Dreiundzwanzig Minuten. Ein Sandsturm
+00:00:00,549 --> 00:00:02,824
+Nehmen wir uns drei Sekunden vor dem
 
 2
-00:00:03,525 --> 00:00:06,253
-peitschte über die irakische Wüste,
+00:00:02,895 --> 00:00:04,918
+französischen Zusammenbruch: Ein
 
 3
-00:00:06,338 --> 00:00:09,456
-während thermisch gesteuerte M3 Bradleys
+00:00:04,980 --> 00:00:07,635
+russischer Kavallerieangriff zerschlug die
 
 4
-00:00:09,553 --> 00:00:12,048
-das 2nd Armored Cavalry Regiment
+00:00:07,717 --> 00:00:10,246
+Linie. Am 2. Oktober 1799 führte General
 
 5
-00:00:12,125 --> 00:00:15,165
-vorantrieben. Jede Truppe verfügte über
+00:00:10,324 --> 00:00:12,853
+Brune 15 000 französische und batavische
 
 6
-00:00:15,259 --> 00:00:18,144
-zwölf Bradleys und neun M1A1 Abrams –
+00:00:12,931 --> 00:00:15,081
+Truppen gegen eine anglo‑russische
 
 7
-00:00:18,233 --> 00:00:20,494
-insgesamt 4 500 Mann, die zur
+00:00:15,147 --> 00:00:17,612
+Streitmacht von 12 000 unter dem Herzog
 
 8
-00:00:20,564 --> 00:00:23,838
-73‑Easting-Linie vordrangen. Die irakische
+00:00:17,689 --> 00:00:19,964
+von York. Das Gefecht tobte über die
 
 9
-00:00:23,939 --> 00:00:27,136
-Republikgarde und die Tawakalna‑Division,
+00:00:20,035 --> 00:00:22,311
+niedrigen Dünen bei Alkmaar, Kanonen
 
 10
-00:00:27,235 --> 00:00:30,197
-200 Panzer stark, hielten hinter einem
+00:00:22,381 --> 00:00:24,530
+dröhnten und Musketen rauchten. Im
 
 11
-00:00:30,289 --> 00:00:33,329
-schmalen Erdhügel. Als die Bradleys die
+00:00:24,597 --> 00:00:26,873
+entscheidenden Moment stürmten 1 200
 
 12
-00:00:33,423 --> 00:00:36,620
-ersten Silhouetten erblickten, rasten die
+00:00:26,943 --> 00:00:29,535
+russische Dragoner vor und zerbrachen den
 
 13
-00:00:36,719 --> 00:00:39,369
-Abrams vorwärts und schlugen einen
+00:00:29,615 --> 00:00:32,270
+französischen linken Flügel. Die Franzosen
 
 14
-00:00:39,451 --> 00:00:42,570
-Korridor durch den Feind. In weniger als
+00:00:32,352 --> 00:00:34,755
+zogen sich zurück, und Brune befahl am
 
 15
-00:00:42,666 --> 00:00:45,317
-einer halben Stunde zerstörten die
+00:00:34,829 --> 00:00:37,421
+nächsten Tag den vollständigen Rückzug zu
 
 16
-00:00:45,399 --> 00:00:48,205
-Koalitionstruppen über 100 irakische
+00:00:37,501 --> 00:00:39,840
+einer Linie zwischen Monnickendam und
 
 17
-00:00:48,292 --> 00:00:51,567
-Panzer, erlitten 12 Verluste und sicherten
+00:00:39,912 --> 00:00:42,314
+Castricum. Der Sieg öffnete die Straße
 
 18
-00:00:51,668 --> 00:00:52,915
-die Phase‑Linie.
+00:00:42,389 --> 00:00:44,728
+nach Castricum, wo die Kampagne am 6.
+
+19
+00:00:44,800 --> 00:00:45,748
+Oktober endete.

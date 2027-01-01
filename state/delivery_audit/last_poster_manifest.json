@@ -1,8 +1,8 @@
 {
-  "title": "23 MINUTES",
-  "kicker": "FEB 1991",
-  "subject": "/tmp/v20_daily_work/images/arch_01.jpg",
-  "seed": 1991032,
+  "title": "TURNED THE TIDE",
+  "kicker": "1799",
+  "subject": "/tmp/v20_daily_work/images/arch_03.jpg",
+  "seed": 1799032,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {

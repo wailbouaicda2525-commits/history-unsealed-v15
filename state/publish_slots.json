@@ -1234,5 +1234,17 @@
     "run_id": "53166892019",
     "trigger": "api_cron",
     "forced": false
+  },
+  "2027-01-01-20": {
+    "slot": "2027-01-01-20",
+    "published_utc": "2027-01-01T20:47:18Z",
+    "slot_start_utc": "2027-01-01T20:00:00Z",
+    "slot_end_utc": "2027-01-02T00:00:00Z",
+    "video_id": "HNkf49iDejs",
+    "facebook_reel_id": "1747452050139714",
+    "title": "How a Russian Cavalry Charge Won Alkmaar in 1799",
+    "run_id": "53196017163",
+    "trigger": "api_cron",
+    "forced": false
   }
 }
