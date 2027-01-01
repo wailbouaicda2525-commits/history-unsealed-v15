@@ -4788,5 +4788,50 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:battle_of_alkmaar_1799_",
+    "date": "2027-01-01",
+    "title": "How a Russian Cavalry Charge Won Alkmaar in 1799",
+    "video_id": "HNkf49iDejs",
+    "facebook_reel_id": "1747452050139714",
+    "voice": "en-US-JennyNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
