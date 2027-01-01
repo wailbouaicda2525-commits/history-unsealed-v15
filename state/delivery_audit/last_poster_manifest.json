@@ -1,8 +1,8 @@
 {
-  "title": "THE GREAT",
-  "kicker": "336\u2011323 BC",
-  "subject": "/tmp/v20_daily_work/images/arch_02.jpg",
-  "seed": 1944992,
+  "title": "VERDUN",
+  "kicker": "1916 \u2192 1967",
+  "subject": "/tmp/v20_daily_work/images/arch_03.jpg",
+  "seed": 1916032,
   "engine": "thumbnail_procedural.render_poster",
   "mode": "continuous_values",
   "files": {
