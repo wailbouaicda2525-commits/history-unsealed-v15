@@ -4699,5 +4699,49 @@
       "pt",
       "ru"
     ]
+  },
+  {
+    "id": "ww:verdun_memorial",
+    "date": "2027-01-01",
+    "title": "Why a 1960s Monument Holds the Bloodiest WWI Secrets",
+    "video_id": "qPY8wbrD68c",
+    "facebook_reel_id": "1738189964356673",
+    "voice": "en-US-EricNeural",
+    "montage": "random",
+    "platforms": [
+      "youtube_shorts",
+      "facebook_reels"
+    ],
+    "format": "shorts_only",
+    "original_language": "en",
+    "seo_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ],
+    "dubbed_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt"
+    ],
+    "subtitle_languages": [
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "pt",
+      "ru"
+    ]
   }
 ]
